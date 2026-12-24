@@ -1,0 +1,31 @@
+# Data, databases, uploads & secrets
+**/data/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite*
+*.env
+!.env.example
+!deploy.env.example
+*.log
+*.zip
+*.exe
+*.xlsx
+*.xls
+*.pdf
+_sys_guard.*
+
+# Dependencies & builds
+node_modules/
+dist/
+.vite/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
