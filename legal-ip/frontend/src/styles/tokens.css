@@ -164,13 +164,21 @@
   background: #4F46E5;
 }
 
+table thead th {
+  text-align: center !important;
+}
 table.col-resizable-table th,
 table.col-resizable-table td {
   overflow: hidden;
   text-overflow: ellipsis;
 }
 table.col-resizable-table th {
-  padding-right: 16px;
+  padding-left: 14px !important;
+  padding-right: 14px !important;
+}
+table.col-resizable-table th:has(input[type="checkbox"]) {
+  padding-left: 8px !important;
+  padding-right: 8px !important;
 }
 
 .fit-select {
