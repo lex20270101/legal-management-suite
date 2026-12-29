@@ -348,7 +348,7 @@
               class="text-[12px] font-medium text-[#4F46E5] hover:underline cursor-pointer"
               @click="$emit('navigate', 'analytics')"
             >
-              交叉矩阵 →
+              主体分布 →
             </button>
           </div>
 
@@ -677,7 +677,7 @@ function renderTrendChart() {
       textStyle: { color: '#18181B', fontSize: 12 },
       extraCssText: 'border-radius: 12px; box-shadow: 0 12px 32px -12px rgba(79,70,229,0.18); padding: 10px 12px;',
     },
-    legend: { top: 0, right: 8, itemWidth: 10, itemHeight: 10, textStyle: { color: '#52525B', fontSize: 11.5 }, data: ['年度申请', '核准注册'] },
+    legend: { top: 0, right: 8, itemWidth: 10, itemHeight: 10, textStyle: { color: '#52525B', fontSize: 11 }, data: ['年度申请', '核准注册'] },
     grid: { top: 28, right: 16, bottom: 28, left: 38 },
     xAxis: { type: 'category', data: rows.map((r) => r.year), axisLine: { lineStyle: { color: '#E4E4E7' } }, axisTick: { show: false }, axisLabel: { color: '#71717A', fontSize: 11 } },
     yAxis: { type: 'value', splitLine: { lineStyle: { color: '#F4F4F5', type: 'dashed' } }, axisLabel: { color: '#71717A', fontSize: 11 } },

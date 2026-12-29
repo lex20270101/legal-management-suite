@@ -11,28 +11,37 @@ function applySavedWidths(table, key) {
   const ths = Array.from(table.querySelectorAll('thead th'));
   if (!ths.length) return;
   let colgroup = table.querySelector(':scope > colgroup');
+  if (colgroup && colgroup.hasAttribute('data-default-cols')) {
+    Array.from(colgroup.children).forEach((col) => {
+      if (!col.dataset.defaultW && col.style.width) {
+        col.dataset.defaultW = col.style.width;
+      }
+    });
+  }
+  if (!Array.isArray(saved) || saved.length !== ths.length) return;
   if (!colgroup) {
     colgroup = document.createElement('colgroup');
     ths.forEach(() => colgroup.appendChild(document.createElement('col')));
     table.insertBefore(colgroup, table.firstChild);
   }
   const cols = Array.from(colgroup.children);
-  if (Array.isArray(saved) && saved.length === ths.length) {
-    table.style.tableLayout = 'fixed';
-    let sum = 0;
-    cols.forEach((col, i) => {
-      const w = Math.max(40, Number(saved[i]) || 80);
-      col.style.width = `${w}px`;
-      sum += w;
-    });
-    table.style.minWidth = `${sum}px`;
-  }
+  table.style.tableLayout = 'fixed';
+  table.style.width = '100%';
+  let sum = 0;
+  cols.forEach((col, i) => {
+    const isCheckbox = i === 0 && Boolean(ths[0]?.querySelector('input[type="checkbox"]'));
+    const w = Math.max(isCheckbox ? 36 : 68, Number(saved[i]) || 90);
+    col.style.width = `${w}px`;
+    sum += w;
+  });
+  table.style.minWidth = `${sum}px`;
 }
 
 function setupResizeHandles(table, key) {
   const ths = Array.from(table.querySelectorAll('thead th'));
   if (!ths.length) return;
 
+  table.classList.add('col-resizable-table');
   applySavedWidths(table, key);
 
   ths.forEach((th, idx) => {
@@ -58,10 +67,20 @@ function setupResizeHandles(table, key) {
       } catch {
         // ignore
       }
-      table.style.tableLayout = '';
-      table.style.minWidth = '';
       const cg = table.querySelector(':scope > colgroup');
-      if (cg) cg.remove();
+      if (cg && cg.hasAttribute('data-default-cols')) {
+        Array.from(cg.children).forEach((col) => {
+          col.style.width = col.dataset.defaultW || '';
+        });
+        table.style.tableLayout = 'fixed';
+        table.style.width = '100%';
+        table.style.minWidth = '';
+      } else {
+        table.style.tableLayout = '';
+        table.style.minWidth = '';
+        table.style.width = '';
+        if (cg) cg.remove();
+      }
     });
 
     handle.addEventListener('mousedown', (e) => {
@@ -84,8 +103,15 @@ function setupResizeHandles(table, key) {
       } else {
         table.style.tableLayout = 'fixed';
         Array.from(colgroup.children).forEach((col, i) => {
-          if (!col.style.width && currentThs[i]) {
-            col.style.width = `${Math.max(40, Math.round(currentThs[i].getBoundingClientRect().width))}px`;
+          if (currentThs[i]) {
+            if (!col.dataset.defaultW && col.style.width) {
+              col.dataset.defaultW = col.style.width;
+            }
+            const rectW = Math.round(currentThs[i].getBoundingClientRect().width);
+            if (!col.style.width || col.style.width.endsWith('%')) {
+              const isCheckbox = i === 0 && Boolean(currentThs[0]?.querySelector('input[type="checkbox"]'));
+              col.style.width = `${Math.max(isCheckbox ? 36 : 68, rectW)}px`;
+            }
           }
         });
       }
@@ -104,9 +130,10 @@ function setupResizeHandles(table, key) {
 
       const onMove = (ev) => {
         const delta = ev.clientX - startX;
-        const nextWidth = Math.max(56, Math.round(startWidth + delta));
+        const nextWidth = Math.max(68, Math.round(startWidth + delta));
         targetCol.style.width = `${nextWidth}px`;
         const totalW = cols.reduce((acc, c) => acc + (parseFloat(c.style.width) || 80), 0);
+        table.style.width = '100%';
         table.style.minWidth = `${totalW}px`;
       };
 
@@ -117,7 +144,7 @@ function setupResizeHandles(table, key) {
         document.body.style.cursor = prevCursor;
         handle.classList.remove('is-resizing');
         try {
-          const widths = cols.map((c) => Math.max(40, Math.round(parseFloat(c.style.width) || 80)));
+          const widths = cols.map((c) => Math.max(36, Math.round(parseFloat(c.style.width) || 80)));
           localStorage.setItem(`colw:${key}`, JSON.stringify(widths));
         } catch {
           // ignore

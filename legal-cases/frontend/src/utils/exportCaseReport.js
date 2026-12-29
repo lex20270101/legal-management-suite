@@ -85,7 +85,7 @@ export async function exportCasePptReport(stats, filters = {}, chartImages = {})
   const off = stats.outcome?.off || {};
   const roleRows = [
     [
-      { text: '我方地位维度', options: { bold: true, fill: { color: BG } } },
+      { text: '我方诉讼地位', options: { bold: true, fill: { color: BG } } },
       { text: '案件数', options: { bold: true, fill: { color: BG } } },
       { text: '诉求标的', options: { bold: true, fill: { color: BG } } },
       { text: '判裁金额', options: { bold: true, fill: { color: BG } } },

@@ -616,7 +616,7 @@ function renderTrendChart() {
       right: 8,
       itemWidth: 10,
       itemHeight: 10,
-      textStyle: { color: '#52525B', fontSize: 11.5 },
+      textStyle: { color: '#52525B', fontSize: 11 },
       data: ['收案数', '结案数'],
     },
     xAxis: {

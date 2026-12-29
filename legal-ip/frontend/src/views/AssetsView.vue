@@ -173,7 +173,16 @@
     <!-- High-Density Adaptive List View -->
     <div v-else-if="viewMode === 'list'" class="apple-card overflow-hidden">
       <div class="overflow-x-auto">
-        <table v-col-resize="'8002_assets'" class="w-full text-left border-collapse">
+        <table v-col-resize="'8002_assets_v2'" class="w-full table-fixed min-w-[920px] text-left border-collapse">
+          <colgroup data-default-cols>
+            <col data-default-w="26%" style="width: 26%" />
+            <col data-default-w="13%" style="width: 13%" />
+            <col data-default-w="16%" style="width: 16%" />
+            <col data-default-w="12%" style="width: 12%" />
+            <col data-default-w="9%" style="width: 9%" />
+            <col data-default-w="13%" style="width: 13%" />
+            <col data-default-w="11%" style="width: 11%" />
+          </colgroup>
           <thead>
             <tr class="bg-[#FAFAFB] border-b border-zinc-200/80 text-[11px] font-medium tracking-[0.02em] text-[#6E6E73]">
               <th class="py-3 pl-5 pr-3 whitespace-nowrap">图样 / 资产名称 / 核心信息</th>
@@ -195,13 +204,13 @@
               @click="$emit('open-asset', row.id)"
             >
               <td class="py-3 pl-5 pr-3">
-                <div class="flex items-center gap-3 max-w-[300px]">
+                <div class="flex items-center gap-3 w-full min-w-0">
                   <div class="w-10 h-10 rounded-[10px] bg-white border border-[#E5E7EB] flex items-center justify-center overflow-hidden shrink-0">
                     <img v-if="row.image_url" :src="row.image_url" alt="" loading="lazy" class="w-full h-full object-contain p-0.5" />
                     <Stamp v-else class="w-4 h-4 text-[#C7C7CC]" :stroke-width="1.75" />
                   </div>
-                  <div class="min-w-0">
-                    <div class="flex items-center gap-1.5">
+                  <div class="min-w-0 flex-1">
+                    <div class="flex items-center gap-1.5 min-w-0">
                       <span class="font-semibold text-[#18181B] group-hover:text-[#4F46E5] transition truncate" :title="row.name || '未命名'">
                         {{ row.name || '未命名' }}
                       </span>
@@ -224,23 +233,23 @@
               </td>
 
               <td class="py-3 px-3 whitespace-nowrap num-tabular">
-                <div class="text-[#18181B] font-medium">{{ row.reg_no || '—' }}</div>
-                <div v-if="row.certificate" class="text-[11px] text-[#6E6E73] mt-0.5">证书 {{ row.certificate }}</div>
+                <div class="text-[#18181B] font-medium truncate" :title="row.reg_no || ''">{{ row.reg_no || '—' }}</div>
+                <div v-if="row.certificate" class="text-[11px] text-[#6E6E73] truncate mt-0.5" :title="`证书 ${row.certificate}`">证书 {{ row.certificate }}</div>
               </td>
 
-              <td class="py-3 px-3 max-w-[190px]">
+              <td class="py-3 px-3">
                 <div class="truncate text-[#18181B]" :title="row.owner || row.applicant || ''">{{ row.owner || row.applicant || '—' }}</div>
-                <div class="text-[11px] text-[#6E6E73] mt-0.5">{{ row.region || '中国大陆' }}</div>
+                <div class="text-[11px] text-[#6E6E73] truncate mt-0.5">{{ row.region || '中国大陆' }}</div>
               </td>
 
-              <td class="py-3 px-3 max-w-[160px] text-[#374151]">
+              <td class="py-3 px-3 text-[#374151]">
                 <template v-if="filters.type === 'patent'">
                   <div class="truncate">{{ row.patent_type || '—' }}</div>
-                  <div class="text-[11px] text-[#6E6E73] num-tabular">年费 {{ row.annual_fee_md || row.annual_fee_due || '—' }}</div>
+                  <div class="text-[11px] text-[#6E6E73] truncate num-tabular">年费 {{ row.annual_fee_md || row.annual_fee_due || '—' }}</div>
                 </template>
                 <template v-else-if="filters.type === 'software'">
                   <div class="truncate">{{ row.short_name || '—' }}</div>
-                  <div class="text-[11px] text-[#6E6E73] num-tabular">{{ row.version_no || '—' }}</div>
+                  <div class="text-[11px] text-[#6E6E73] truncate num-tabular">{{ row.version_no || '—' }}</div>
                 </template>
                 <template v-else-if="filters.type === 'domain'">
                   <div class="truncate num-tabular">{{ row.icp_no || '—' }}</div>
@@ -248,7 +257,7 @@
                 </template>
                 <template v-else>
                   <div class="truncate" :title="row.agency || ''">{{ row.agency || '—' }}</div>
-                  <div class="text-[11px] text-[#6E6E73]">{{ row.handling || '' }}</div>
+                  <div class="text-[11px] text-[#6E6E73] truncate">{{ row.handling || '' }}</div>
                 </template>
               </td>
 
@@ -259,8 +268,8 @@
               </td>
 
               <td class="py-3 px-3 whitespace-nowrap num-tabular">
-                <div class="text-[#6E6E73]">申 {{ formatDate(row.apply_date) }}</div>
-                <div class="mt-0.5" :class="expireClass(row.days_to_expire)">
+                <div class="text-[#6E6E73] truncate">申 {{ formatDate(row.apply_date) }}</div>
+                <div class="mt-0.5 truncate" :class="expireClass(row.days_to_expire)">
                   {{ formatDate(row.expire_date) }}
                   <span v-if="row.days_to_expire !== null && row.days_to_expire !== undefined && row.days_to_expire <= 180">
                     ({{ row.days_to_expire < 0 ? `逾期${Math.abs(row.days_to_expire)}天` : `${row.days_to_expire}天` }})

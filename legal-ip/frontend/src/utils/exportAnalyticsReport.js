@@ -305,7 +305,7 @@ export async function exportAnalyticsPptx({ stats, deadlines = [], chartImages =
     });
   });
 
-  s2.addText('法务管理洞察', {
+  s2.addText('核心管理结论', {
     x: 0.65,
     y: 4.02,
     w: 4.0,

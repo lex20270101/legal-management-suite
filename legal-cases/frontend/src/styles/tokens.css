@@ -161,6 +161,15 @@
   background: #2563EB;
 }
 
+table.col-resizable-table th,
+table.col-resizable-table td {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+table.col-resizable-table th {
+  padding-right: 16px;
+}
+
 .fit-select {
   appearance: none;
   -webkit-appearance: none;

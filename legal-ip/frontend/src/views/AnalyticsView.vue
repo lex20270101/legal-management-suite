@@ -59,7 +59,7 @@
           class="h-8 px-3 rounded-full bg-[#F5F5F7] hover:bg-[#ECEEF2] text-[12px] font-medium text-[#111111] cursor-pointer"
           @click="resetSlicer"
         >
-          重置切片
+          重置筛选
         </button>
       </div>
 
@@ -80,7 +80,7 @@
 
     <div v-if="loading" class="apple-card py-24 flex flex-col items-center justify-center gap-2.5 text-[#6E6E73] print:hidden">
       <Loader2 class="w-5 h-5 animate-spin text-[#4F46E5]" :stroke-width="1.75" />
-      <span class="text-[13px]">正在构建全量多维分析模型...</span>
+      <span class="text-[13px]">正在加载统计数据...</span>
     </div>
 
     <!-- Topic Views -->
@@ -243,7 +243,7 @@
         <div class="apple-card p-5 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div class="flex items-baseline gap-3">
-              <h2 class="text-[15px] font-semibold text-[#111111]">商标 1–45 类覆盖矩阵</h2>
+              <h2 class="text-[15px] font-semibold text-[#111111]">商标尼斯分类覆盖</h2>
               <span class="text-[12px] text-[#6E6E73] num-tabular">
                 确权 {{ nice45Summary.granted }} 类 · 在审 {{ nice45Summary.pending }} 类 · 全驳 {{ nice45Summary.rejected }} 类
               </span>
@@ -313,7 +313,7 @@
       <!-- TOPIC 3: Entity Cross Matrix & Jurisdictions -->
       <div v-show="activeTopic === 'entity'" class="space-y-5 print:hidden">
         <div class="apple-card p-5 space-y-4">
-          <h2 class="text-[15px] font-semibold text-[#111111]">集团权利主体 × 全类资产交叉矩阵（{{ entityCrossTable.length }} 家主体）</h2>
+          <h2 class="text-[15px] font-semibold text-[#111111]">各权利主体资产分布（{{ entityCrossTable.length }} 家）</h2>
           <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse text-[13px]">
               <thead>
@@ -382,11 +382,11 @@
       <!-- TOPIC 4: Agency Scorecard -->
       <div v-show="activeTopic === 'agency'" class="space-y-5 print:hidden">
         <div class="apple-card p-5">
-          <h2 class="text-[15px] font-semibold text-[#111111] mb-3">合作代理机构代理量与驳回率双轴对比</h2>
+          <h2 class="text-[15px] font-semibold text-[#111111] mb-3">代理机构代理量与驳回率</h2>
           <div ref="agencyEl" class="w-full h-[300px]"></div>
         </div>
         <div class="apple-card p-5 space-y-4">
-          <h2 class="text-[15px] font-semibold text-[#111111]">代理机构效能评分表（共 {{ agencyScorecard.length }} 家）</h2>
+          <h2 class="text-[15px] font-semibold text-[#111111]">代理机构表现汇总（共 {{ agencyScorecard.length }} 家）</h2>
           <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse text-[13px]">
               <thead>
@@ -598,8 +598,8 @@ const slicer = reactive({ type: '', owner: '', region: '', bucket: '' });
 const drill = reactive({ open: false, title: '', rows: [] });
 
 const topicTabs = [
-  { key: 'overview', label: '总览洞察' },
-  { key: 'trademark', label: '45类与品牌' },
+  { key: 'overview', label: '资产总览' },
+  { key: 'trademark', label: '类别与品牌' },
   { key: 'entity', label: '主体与法域' },
   { key: 'agency', label: '代理机构' },
   { key: 'ops', label: '程序与费用' },
@@ -883,8 +883,8 @@ function renderAllCharts() {
       tooltip: { trigger: 'axis', backgroundColor: 'rgba(29,29,31,0.92)', borderWidth: 0, textStyle: { color: '#FFFFFF', fontSize: 12 } },
       legend: { top: 0, right: 0, icon: 'circle', itemWidth: 8, itemHeight: 8, textStyle: { color: '#6E6E73', fontSize: 12 } },
       grid: { left: 38, right: 16, top: 34, bottom: 26 },
-      xAxis: { type: 'category', data: years, axisLine: { lineStyle: { color: '#E5E7EB' } }, axisLabel: { color: '#6E6E73', fontSize: 11.5 } },
-      yAxis: { type: 'value', splitLine: { lineStyle: { color: '#F2F2F7', type: 'dashed' } }, axisLabel: { color: '#8E8E93', fontSize: 11.5 } },
+      xAxis: { type: 'category', data: years, axisLine: { lineStyle: { color: '#E5E7EB' } }, axisLabel: { color: '#6E6E73', fontSize: 11 } },
+      yAxis: { type: 'value', splitLine: { lineStyle: { color: '#F2F2F7', type: 'dashed' } }, axisLabel: { color: '#8E8E93', fontSize: 11 } },
       series: [
         {
           name: '年度申请量',
@@ -921,8 +921,8 @@ function renderAllCharts() {
       textStyle: { fontFamily: FONT_FAMILY },
       color: APPLE_COLORS,
       tooltip: { trigger: 'item', backgroundColor: 'rgba(29,29,31,0.92)', borderWidth: 0, textStyle: { color: '#FFFFFF', fontSize: 12 }, formatter: '{b}: {c} 件 ({d}%)' },
-      legend: { bottom: 0, icon: 'circle', itemWidth: 8, itemHeight: 8, textStyle: { color: '#6E6E73', fontSize: 11 } },
-      series: [{ type: 'pie', radius: ['50%', '74%'], center: ['50%', '42%'], itemStyle: { borderRadius: 6, borderColor: '#FFFFFF', borderWidth: 2 }, label: { show: false }, data: entries }],
+      legend: { type: 'scroll', bottom: 4, icon: 'circle', itemWidth: 8, itemHeight: 8, pageIconSize: 10, textStyle: { color: '#6E6E73', fontSize: 11 } },
+      series: [{ type: 'pie', radius: ['44%', '66%'], center: ['50%', '41%'], itemStyle: { borderRadius: 6, borderColor: '#FFFFFF', borderWidth: 2 }, label: { show: false }, data: entries }],
     });
   }
 
@@ -932,7 +932,7 @@ function renderAllCharts() {
     cAgency.setOption({
       textStyle: { fontFamily: FONT_FAMILY },
       tooltip: { trigger: 'axis', backgroundColor: 'rgba(29,29,31,0.92)', borderWidth: 0, textStyle: { color: '#FFFFFF', fontSize: 12 } },
-      legend: { top: 0, right: 0, icon: 'circle', itemWidth: 8, itemHeight: 8, textStyle: { color: '#6E6E73', fontSize: 11.5 } },
+      legend: { top: 0, right: 0, icon: 'circle', itemWidth: 8, itemHeight: 8, textStyle: { color: '#6E6E73', fontSize: 11 } },
       grid: { left: 36, right: 44, top: 36, bottom: 40 },
       xAxis: {
         type: 'category',

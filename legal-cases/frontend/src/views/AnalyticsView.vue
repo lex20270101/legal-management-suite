@@ -81,7 +81,7 @@
 
     <div v-if="loading && !stats" class="bg-white rounded-2xl border border-zinc-200/80 py-20 flex flex-col items-center justify-center gap-2 text-zinc-500">
       <Loader2 class="w-5 h-5 animate-spin text-[#2563EB]" :stroke-width="1.75" />
-      <span class="text-[13px]">正在生成多维统计分析...</span>
+      <span class="text-[13px]">正在加载统计数据...</span>
     </div>
 
     <template v-else-if="stats">
@@ -380,7 +380,7 @@
           <template #right>
             <div class="h-full bg-white rounded-2xl border border-zinc-200/80 p-5 space-y-3">
               <div class="flex items-center justify-between gap-2">
-                <h2 class="text-[14px] font-semibold text-[#18181B]">数据质量与缺项体检</h2>
+                <h2 class="text-[14px] font-semibold text-[#18181B]">台账漏填与异常核查</h2>
                 <span class="text-[12px] text-[#6E6E73] num-tabular whitespace-nowrap" title="同一案件含一审、二审、执行等多个程序">
                   一案多程序 {{ stats.multi_cases || 0 }} 案
                 </span>
@@ -429,12 +429,12 @@ let chartPrimary = null;
 let chartSecondary = null;
 
 const topicTabs = [
-  { key: 'overview', label: '总览洞察' },
+  { key: 'overview', label: '案件总览' },
   { key: 'amounts', label: '标的与赔付' },
   { key: 'duration', label: '审限与积案' },
   { key: 'owners', label: '承办与部门' },
   { key: 'courts', label: '类型与法院' },
-  { key: 'quality', label: '地域与质检' },
+  { key: 'quality', label: '地域与核查' },
 ];
 
 const metaYears = computed(() => authState.meta?.years || []);
@@ -470,7 +470,7 @@ function renderCharts() {
       chartPrimary.setOption({
         color: ['#93C5FD', '#2563EB', '#10B981'],
         tooltip: { ...tooltipCfg, trigger: 'axis' },
-        legend: { top: 0, right: 8, textStyle: { color: '#52525B', fontSize: 11.5 }, data: ['新收', '已结', '结案率'] },
+        legend: { top: 0, right: 8, textStyle: { color: '#52525B', fontSize: 11 }, data: ['新收', '已结', '结案率'] },
         grid: { top: 34, right: 44, bottom: 26, left: 40 },
         xAxis: { type: 'category', data: yrs.map((y) => `${y.year}`), axisLine: { lineStyle: { color: '#E4E4E7' } }, axisTick: { show: false } },
         yAxis: [
@@ -490,11 +490,11 @@ function renderCharts() {
       chartSecondary.setOption({
         color: CASE_PALETTE,
         tooltip: { ...tooltipCfg, trigger: 'item', formatter: '{b}: {c} ({d}%)' },
-        legend: { bottom: 0, textStyle: { color: '#52525B', fontSize: 11 }, itemWidth: 10, itemHeight: 10 },
+        legend: { type: 'scroll', bottom: 4, icon: 'circle', itemWidth: 8, itemHeight: 8, pageIconSize: 10, textStyle: { color: '#52525B', fontSize: 11 } },
         series: [{
           type: 'pie',
-          radius: ['52%', '74%'],
-          center: ['50%', '44%'],
+          radius: ['44%', '66%'],
+          center: ['50%', '41%'],
           itemStyle: { borderRadius: 4, borderColor: '#FFFFFF', borderWidth: 2 },
           label: { show: false },
           data: st.map((x) => ({ name: x.k, value: x.n })),
@@ -530,11 +530,11 @@ function renderCharts() {
       chartSecondary.setOption({
         color: ['#10B981', '#2563EB', '#6366F1', '#F59E0B', '#EC4899', '#EF4444'],
         tooltip: { ...tooltipCfg, trigger: 'item', formatter: '{b}: {c} ({d}%)' },
-        legend: { bottom: 0, textStyle: { color: '#52525B', fontSize: 11 } },
+        legend: { type: 'scroll', bottom: 4, icon: 'circle', itemWidth: 8, itemHeight: 8, pageIconSize: 10, textStyle: { color: '#52525B', fontSize: 11 } },
         series: [{
           type: 'pie',
-          radius: ['52%', '74%'],
-          center: ['50%', '44%'],
+          radius: ['44%', '66%'],
+          center: ['50%', '41%'],
           itemStyle: { borderRadius: 4, borderColor: '#FFFFFF', borderWidth: 2 },
           label: { show: false },
           data: rb.map((b) => ({ name: b.k, value: b.n })),
@@ -630,11 +630,11 @@ function renderCharts() {
       chartSecondary.setOption({
         color: CASE_PALETTE,
         tooltip: { ...tooltipCfg, trigger: 'item', formatter: '{b}: {c} ({d}%)' },
-        legend: { bottom: 0, textStyle: { color: '#52525B', fontSize: 11 } },
+        legend: { type: 'scroll', bottom: 4, icon: 'circle', itemWidth: 8, itemHeight: 8, pageIconSize: 10, textStyle: { color: '#52525B', fontSize: 11 } },
         series: [{
           type: 'pie',
-          radius: ['52%', '74%'],
-          center: ['50%', '44%'],
+          radius: ['44%', '66%'],
+          center: ['50%', '41%'],
           itemStyle: { borderRadius: 4, borderColor: '#FFFFFF', borderWidth: 2 },
           label: { show: false },
           data: cl.map((x) => ({ name: x.k, value: x.n })),
