@@ -48,64 +48,25 @@
     </div>
 
     <template v-else-if="stats">
-      <!-- Actionable Focus Strip (本周关注) -->
-      <section class="space-y-2.5">
-        <div class="flex items-center justify-between">
-          <h2 class="text-[13px] font-semibold text-zinc-800 tracking-[-0.01em]">本周关注</h2>
-          <button
-            type="button"
-            class="text-[12px] font-medium text-[#4F46E5] hover:underline cursor-pointer"
-            @click="$emit('navigate', 'assets')"
-          >
-            进入权利台账 →
-          </button>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3.5">
-          <button
-            v-for="item in focusItems"
-            :key="item.key"
-            type="button"
-            class="group bg-white rounded-2xl border border-zinc-200/80 p-4 text-left hover:border-indigo-300/80 hover:shadow-[0_6px_20px_-10px_rgba(79,70,229,0.16)] transition cursor-pointer press-detent"
-            @click="item.action()"
-          >
-            <div class="flex items-start justify-between gap-2">
-              <div class="flex items-center gap-2">
-                <span class="w-2 h-2 rounded-full shrink-0" :style="{ backgroundColor: item.dot }"></span>
-                <span class="text-[13px] font-semibold text-[#18181B]">{{ item.title }}</span>
-              </div>
-              <span class="w-6 h-6 rounded-full bg-zinc-100 group-hover:bg-[#4F46E5] group-hover:text-white text-zinc-500 flex items-center justify-center transition shrink-0">
-                <ChevronRight class="w-3.5 h-3.5" :stroke-width="1.75" />
+      <!-- Hero Overview Card (Unified Hierarchy: Left Total Assets + Right 3 Metrics) -->
+      <section class="bg-white rounded-2xl border border-zinc-200/80 shadow-[0_1px_3px_rgba(0,0,0,0.03)] overflow-hidden grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-zinc-100">
+        <!-- Left Hero Wing: Total IP Assets -->
+        <div class="lg:col-span-4 p-6 flex flex-col justify-between bg-gradient-to-b from-white to-[#FAFAFC]">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[13px] font-medium text-[#424245]">纳管资产总量</span>
+              <span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-indigo-50 text-[#4F46E5] num-tabular">
+                {{ stats.by_owner?.length || 0 }} 主体
               </span>
             </div>
-            <div class="mt-2.5 flex items-baseline gap-2 num-tabular">
-              <span class="text-[22px] font-semibold tracking-[-0.02em] text-[#18181B]">{{ item.value }}</span>
-              <span class="text-[12px] font-medium px-2 py-0.5 rounded-full" :class="item.pillClass">{{ item.note }}</span>
+            <div class="mt-3 text-[34px] font-semibold tracking-[-0.03em] leading-none text-[#18181B] num-tabular">
+              {{ stats.total || 0 }}
             </div>
-          </button>
-        </div>
-      </section>
-
-      <!-- 4 Colorful Micro-Viz KPI Cards -->
-      <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-        <!-- 1. Total IP Assets + Indigo Area Sparkline -->
-        <div class="bg-white rounded-2xl border border-zinc-200/80 p-5 shadow-[0_1px_2px_rgba(0,0,0,0.03)] flex flex-col justify-between">
-          <div class="flex items-center justify-between">
-            <div class="flex items-center gap-2 text-zinc-700 text-[13px] font-medium">
-              <span class="w-6.5 h-6.5 rounded-lg bg-indigo-50 text-[#4F46E5] flex items-center justify-center">
-                <Layers class="w-3.5 h-3.5" :stroke-width="1.75" />
-              </span>
-              <span>资产总量</span>
+            <div class="mt-2 text-[12px] text-[#6E6E73] num-tabular truncate">
+              覆盖 {{ Object.keys(stats.by_type || {}).length }} 类资产 · 有效商标 {{ stats.valid_trademarks || 0 }} 件
             </div>
-            <span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-indigo-50 text-[#4F46E5] num-tabular">
-              {{ stats.by_owner?.length || 0 }} 主体
-            </span>
           </div>
-          <div class="mt-3 flex items-baseline gap-1.5 num-tabular">
-            <span class="text-[26px] font-semibold tracking-[-0.03em] text-[#18181B]">{{ stats.total || 0 }}</span>
-            <span class="text-[12px] text-[#6E6E73]">/ {{ Object.keys(stats.by_type || {}).length }} 类资产</span>
-          </div>
-          <svg viewBox="0 0 180 42" class="w-full h-11 mt-3 overflow-visible">
+          <svg viewBox="0 0 180 42" class="w-full h-12 mt-4 overflow-visible">
             <defs>
               <linearGradient id="sparkFillIpIndigo" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0%" stop-color="#4F46E5" stop-opacity="0.22" />
@@ -118,90 +79,107 @@
           </svg>
         </div>
 
-        <!-- 2. Valid Trademarks + Blue Micro Bars -->
-        <div class="bg-white rounded-2xl border border-zinc-200/80 p-5 shadow-[0_1px_2px_rgba(0,0,0,0.03)] flex flex-col justify-between">
-          <div class="flex items-center justify-between">
-            <div class="flex items-center gap-2 text-zinc-700 text-[13px] font-medium">
-              <span class="w-6.5 h-6.5 rounded-lg bg-blue-50 text-[#2563EB] flex items-center justify-center">
-                <ShieldCheck class="w-3.5 h-3.5" :stroke-width="1.75" />
-              </span>
-              <span>有效注册商标</span>
+        <!-- Right 3-Column Metrics -->
+        <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-zinc-100">
+          <!-- 1. Valid Trademarks -->
+          <div class="p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[13px] font-medium text-[#424245]">有效注册商标</span>
+                <span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-blue-50 text-[#2563EB] num-tabular">
+                  在审 {{ pendingTmCount }}
+                </span>
+              </div>
+              <div class="mt-3 flex items-baseline gap-1.5 num-tabular">
+                <span class="text-[24px] font-semibold tracking-[-0.03em] text-[#18181B]">{{ stats.valid_trademarks || 0 }}</span>
+                <span class="text-[12px] text-[#6E6E73]">/ {{ tmTotalCount }} 商标</span>
+              </div>
             </div>
-            <span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-blue-50 text-[#2563EB] num-tabular">
-              在审 {{ pendingTmCount }}
-            </span>
+            <svg viewBox="0 0 180 42" class="w-full h-11 mt-3">
+              <g v-for="(bar, idx) in yearApplyBars" :key="idx">
+                <rect
+                  :x="bar.x"
+                  :y="bar.y"
+                  :width="bar.w"
+                  :height="bar.h"
+                  rx="3"
+                  :fill="idx >= yearApplyBars.length - 3 ? '#2563EB' : '#BFDBFE'"
+                />
+              </g>
+            </svg>
           </div>
-          <div class="mt-3 flex items-baseline gap-1.5 num-tabular">
-            <span class="text-[26px] font-semibold tracking-[-0.03em] text-[#18181B]">{{ stats.valid_trademarks || 0 }}</span>
-            <span class="text-[12px] text-[#6E6E73]">/ {{ tmTotalCount }} 商标</span>
-          </div>
-          <svg viewBox="0 0 180 42" class="w-full h-11 mt-3">
-            <g v-for="(bar, idx) in yearApplyBars" :key="idx">
-              <rect
-                :x="bar.x"
-                :y="bar.y"
-                :width="bar.w"
-                :height="bar.h"
-                rx="3"
-                :fill="idx >= yearApplyBars.length - 3 ? '#2563EB' : '#BFDBFE'"
+
+          <!-- 2. Trademark Grant Rate -->
+          <div class="p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[13px] font-medium text-[#424245]">已结商标确权率</span>
+                <span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 num-tabular">
+                  胜诉率 {{ Math.round((stats.procedures?.our_win_rate || 0) * 100) }}%
+                </span>
+              </div>
+              <div class="mt-3 flex items-baseline gap-1.5 num-tabular">
+                <span class="text-[24px] font-semibold tracking-[-0.03em] text-[#18181B]">{{ tmGrantPct }}%</span>
+                <span class="text-[12px] text-[#6E6E73]">/ {{ stats.valid_trademarks || 0 }} 确权</span>
+              </div>
+            </div>
+            <svg viewBox="0 0 180 42" class="w-full h-11 mt-3">
+              <circle
+                v-for="dot in waffleDots"
+                :key="dot.idx"
+                :cx="dot.cx"
+                :cy="dot.cy"
+                r="3.2"
+                :fill="dot.active ? '#10B981' : '#E5E7EB'"
               />
-            </g>
-          </svg>
-        </div>
+            </svg>
+          </div>
 
-        <!-- 3. Trademark Grant Rate + Emerald Waffle Dot Matrix (4x15) -->
-        <div class="bg-white rounded-2xl border border-zinc-200/80 p-5 shadow-[0_1px_2px_rgba(0,0,0,0.03)] flex flex-col justify-between">
-          <div class="flex items-center justify-between">
-            <div class="flex items-center gap-2 text-zinc-700 text-[13px] font-medium">
-              <span class="w-6.5 h-6.5 rounded-lg bg-emerald-50 text-[#10B981] flex items-center justify-center">
-                <CheckCircle2 class="w-3.5 h-3.5" :stroke-width="1.75" />
-              </span>
-              <span>已结商标确权率</span>
+          <!-- 3. Cumulative IP Fees -->
+          <div class="p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[13px] font-medium text-[#424245]">累计知产费用</span>
+                <span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 num-tabular">
+                  到期 {{ (stats.expiring?.d180 || 0) + (stats.expiring?.overdue || 0) }} 件
+                </span>
+              </div>
+              <div class="mt-3 flex items-baseline gap-1.5 num-tabular">
+                <span class="text-[24px] font-semibold tracking-[-0.03em] text-[#18181B]">¥{{ formatMoney(stats.fees_total) }}</span>
+                <span class="text-[12px] text-[#6E6E73] truncate">/ {{ (stats.fees_by_year || []).length }} 年度</span>
+              </div>
             </div>
-            <span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 num-tabular">
-              胜诉率 {{ Math.round((stats.procedures?.our_win_rate || 0) * 100) }}%
-            </span>
+            <svg viewBox="0 0 180 42" class="w-full h-11 mt-3">
+              <g v-for="(slot, idx) in feeSlots" :key="idx">
+                <rect :x="slot.x" y="6" :width="slot.w" height="30" rx="2.5" fill="#FEF3C7" opacity="0.65" />
+                <rect :x="slot.x" :y="slot.fillY" :width="slot.w" height="slot.fillH" rx="2.5" :fill="slot.highlight ? '#F59E0B' : '#4F46E5'" />
+              </g>
+            </svg>
           </div>
-          <div class="mt-3 flex items-baseline gap-1.5 num-tabular">
-            <span class="text-[26px] font-semibold tracking-[-0.03em] text-[#18181B]">{{ tmGrantPct }}%</span>
-            <span class="text-[12px] text-[#6E6E73]">/ {{ stats.valid_trademarks || 0 }} 确权</span>
-          </div>
-          <svg viewBox="0 0 180 42" class="w-full h-11 mt-3">
-            <circle
-              v-for="dot in waffleDots"
-              :key="dot.idx"
-              :cx="dot.cx"
-              :cy="dot.cy"
-              r="3.2"
-              :fill="dot.active ? '#10B981' : '#E5E7EB'"
-            />
-          </svg>
         </div>
+      </section>
 
-        <!-- 4. Cumulative IP Fees + Amber/Indigo Vertical Tick Gauge -->
-        <div class="bg-white rounded-2xl border border-zinc-200/80 p-5 shadow-[0_1px_2px_rgba(0,0,0,0.03)] flex flex-col justify-between">
-          <div class="flex items-center justify-between">
-            <div class="flex items-center gap-2 text-zinc-700 text-[13px] font-medium">
-              <span class="w-6.5 h-6.5 rounded-lg bg-amber-50 text-[#F59E0B] flex items-center justify-center">
-                <Wallet class="w-3.5 h-3.5" :stroke-width="1.75" />
-              </span>
-              <span>累计知产费用</span>
+      <!-- Compact Action Strip (本周关注) -->
+      <section class="bg-white rounded-2xl border border-zinc-200/80 shadow-[0_1px_2px_rgba(0,0,0,0.02)] grid grid-cols-2 xl:grid-cols-4 divide-y xl:divide-y-0 divide-x divide-zinc-100 overflow-hidden">
+        <button
+          v-for="item in focusItems"
+          :key="item.key"
+          type="button"
+          class="group px-4 py-3 flex items-center justify-between gap-3 hover:bg-zinc-50/90 transition cursor-pointer text-left"
+          @click="item.action()"
+        >
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full shrink-0" :style="{ backgroundColor: item.dot }"></span>
+              <span class="text-[13px] font-medium text-[#18181B] truncate">{{ item.title }}</span>
             </div>
-            <span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 num-tabular">
-              到期 {{ (stats.expiring?.d180 || 0) + (stats.expiring?.overdue || 0) }} 件
-            </span>
+            <div class="text-[11px] text-[#6E6E73] truncate pl-4 mt-0.5">{{ item.note }}</div>
           </div>
-          <div class="mt-3 flex items-baseline gap-1.5 num-tabular">
-            <span class="text-[24px] font-semibold tracking-[-0.03em] text-[#18181B]">¥{{ formatMoney(stats.fees_total) }}</span>
-            <span class="text-[12px] text-[#6E6E73] truncate">/ {{ (stats.fees_by_year || []).length }} 年度</span>
+          <div class="flex items-center gap-1.5 shrink-0 num-tabular">
+            <span class="text-[18px] font-semibold text-[#18181B]">{{ item.value }}</span>
+            <ChevronRight class="w-3.5 h-3.5 text-[#6E6E73] opacity-40 group-hover:opacity-100 group-hover:translate-x-0.5 transition" :stroke-width="1.75" />
           </div>
-          <svg viewBox="0 0 180 42" class="w-full h-11 mt-3">
-            <g v-for="(slot, idx) in feeSlots" :key="idx">
-              <rect :x="slot.x" y="6" :width="slot.w" height="30" rx="2.5" fill="#FEF3C7" opacity="0.65" />
-              <rect :x="slot.x" :y="slot.fillY" :width="slot.w" height="slot.fillH" rx="2.5" :fill="slot.highlight ? '#F59E0B' : '#4F46E5'" />
-            </g>
-          </svg>
-        </div>
+        </button>
       </section>
 
       <!-- Main 2-Col Chart Row -->

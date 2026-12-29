@@ -48,64 +48,25 @@
     </div>
 
     <template v-else-if="stats">
-      <!-- Actionable Focus Strip (本周关注) -->
-      <section class="space-y-2.5">
-        <div class="flex items-center justify-between">
-          <h2 class="text-[13px] font-semibold text-zinc-800 tracking-[-0.01em]">本周关注</h2>
-          <button
-            type="button"
-            class="text-[12px] font-medium text-[#2563EB] hover:underline cursor-pointer"
-            @click="$emit('navigate', 'cases', { status: 'active' })"
-          >
-            查看在办案件 →
-          </button>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3.5">
-          <button
-            v-for="item in focusItems"
-            :key="item.key"
-            type="button"
-            class="group bg-white rounded-2xl border border-zinc-200/80 p-4 text-left hover:border-blue-300/80 hover:shadow-[0_6px_20px_-10px_rgba(37,99,235,0.16)] transition cursor-pointer press-detent"
-            @click="item.action()"
-          >
-            <div class="flex items-start justify-between gap-2">
-              <div class="flex items-center gap-2">
-                <span class="w-2 h-2 rounded-full shrink-0" :style="{ backgroundColor: item.dot }"></span>
-                <span class="text-[13px] font-semibold text-[#18181B]">{{ item.title }}</span>
-              </div>
-              <span class="w-6 h-6 rounded-full bg-zinc-100 group-hover:bg-[#2563EB] group-hover:text-white text-zinc-500 flex items-center justify-center transition shrink-0">
-                <ChevronRight class="w-3.5 h-3.5" :stroke-width="1.75" />
+      <!-- Hero Overview Card (Unified Hierarchy: Left Primary Balance + Right 3 Metrics) -->
+      <section class="bg-white rounded-2xl border border-zinc-200/80 shadow-[0_1px_3px_rgba(0,0,0,0.03)] overflow-hidden grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-zinc-100">
+        <!-- Left Hero Wing: Active Claim Amount -->
+        <div class="lg:col-span-4 p-6 flex flex-col justify-between bg-gradient-to-b from-white to-[#FAFAFC]">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[13px] font-medium text-[#424245]">在办标的额</span>
+              <span v-if="stats.amounts?.avg_ratio != null" class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 num-tabular">
+                判诉比 {{ (stats.amounts.avg_ratio * 100).toFixed(1) }}%
               </span>
             </div>
-            <div class="mt-2.5 flex items-baseline gap-2 num-tabular">
-              <span class="text-[22px] font-semibold tracking-[-0.02em] text-[#18181B]">{{ item.value }}</span>
-              <span class="text-[12px] font-medium px-2 py-0.5 rounded-full" :class="item.pillClass">{{ item.note }}</span>
+            <div class="mt-3 text-[34px] font-semibold tracking-[-0.03em] leading-none text-[#18181B] num-tabular">
+              {{ formatAmount(stats.amounts?.active?.claim) }}
             </div>
-          </button>
-        </div>
-      </section>
-
-      <!-- 4 Colorful Micro-Viz KPI Cards -->
-      <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-        <!-- 1. Total Cases + Blue Area Sparkline -->
-        <div class="bg-white rounded-2xl border border-zinc-200/80 p-5 shadow-[0_1px_2px_rgba(0,0,0,0.03)] flex flex-col justify-between">
-          <div class="flex items-center justify-between">
-            <div class="flex items-center gap-2 text-zinc-700 text-[13px] font-medium">
-              <span class="w-6.5 h-6.5 rounded-lg bg-blue-50 text-[#2563EB] flex items-center justify-center">
-                <Folder class="w-3.5 h-3.5" :stroke-width="1.75" />
-              </span>
-              <span>案件总数</span>
+            <div class="mt-2 text-[12px] text-[#6E6E73] num-tabular truncate">
+              累计 {{ formatAmount(stats.amounts?.overall?.claim) }}
             </div>
-            <span v-if="stats.yoy" class="text-[11px] font-medium px-2 py-0.5 rounded-full num-tabular" :class="stats.yoy.rate >= 0 ? 'bg-blue-50 text-[#2563EB]' : 'bg-emerald-50 text-emerald-700'">
-              同比 {{ stats.yoy.rate >= 0 ? '+' : '' }}{{ (stats.yoy.rate * 100).toFixed(0) }}%
-            </span>
           </div>
-          <div class="mt-3 flex items-baseline gap-1.5 num-tabular">
-            <span class="text-[26px] font-semibold tracking-[-0.03em] text-[#18181B]">{{ stats.total || 0 }}</span>
-            <span class="text-[12px] text-[#6E6E73]">/ 今年 +{{ stats.this_year_new || 0 }}</span>
-          </div>
-          <svg viewBox="0 0 180 42" class="w-full h-11 mt-3 overflow-visible">
+          <svg viewBox="0 0 180 42" class="w-full h-12 mt-4 overflow-visible">
             <defs>
               <linearGradient id="sparkFillCasesBlue" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0%" stop-color="#2563EB" stop-opacity="0.22" />
@@ -118,90 +79,107 @@
           </svg>
         </div>
 
-        <!-- 2. Active Cases + Indigo Rounded Micro Bars -->
-        <div class="bg-white rounded-2xl border border-zinc-200/80 p-5 shadow-[0_1px_2px_rgba(0,0,0,0.03)] flex flex-col justify-between">
-          <div class="flex items-center justify-between">
-            <div class="flex items-center gap-2 text-zinc-700 text-[13px] font-medium">
-              <span class="w-6.5 h-6.5 rounded-lg bg-indigo-50 text-[#4F46E5] flex items-center justify-center">
-                <Scale class="w-3.5 h-3.5" :stroke-width="1.75" />
-              </span>
-              <span>在办案件</span>
+        <!-- Right 3-Column Metrics -->
+        <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-zinc-100">
+          <!-- 1. Total Cases -->
+          <div class="p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[13px] font-medium text-[#424245]">案件总数</span>
+                <span v-if="stats.yoy" class="text-[11px] font-medium px-2 py-0.5 rounded-full num-tabular" :class="stats.yoy.rate >= 0 ? 'bg-blue-50 text-[#2563EB]' : 'bg-emerald-50 text-emerald-700'">
+                  同比 {{ stats.yoy.rate >= 0 ? '+' : '' }}{{ (stats.yoy.rate * 100).toFixed(0) }}%
+                </span>
+              </div>
+              <div class="mt-3 flex items-baseline gap-1.5 num-tabular">
+                <span class="text-[24px] font-semibold tracking-[-0.03em] text-[#18181B]">{{ stats.total || 0 }}</span>
+                <span class="text-[12px] text-[#6E6E73]">/ 今年 +{{ stats.this_year_new || 0 }}</span>
+              </div>
             </div>
-            <span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-indigo-50 text-[#4F46E5] num-tabular">
-              {{ stats.procs || 0 }} 程序
-            </span>
+            <svg viewBox="0 0 180 42" class="w-full h-11 mt-3">
+              <g v-for="(bar, idx) in monthlyBars" :key="idx">
+                <rect
+                  :x="bar.x"
+                  :y="bar.y"
+                  :width="bar.w"
+                  :height="bar.h"
+                  rx="3"
+                  :fill="idx >= monthlyBars.length - 3 ? '#2563EB' : '#BFDBFE'"
+                />
+              </g>
+            </svg>
           </div>
-          <div class="mt-3 flex items-baseline gap-1.5 num-tabular">
-            <span class="text-[26px] font-semibold tracking-[-0.03em] text-[#18181B]">{{ stats.active_count || 0 }}</span>
-            <span class="text-[12px] text-[#6E6E73]">/ {{ stats.total || 0 }} 案</span>
+
+          <!-- 2. Active Cases -->
+          <div class="p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[13px] font-medium text-[#424245]">在办案件</span>
+                <span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-indigo-50 text-[#4F46E5] num-tabular">
+                  {{ stats.procs || 0 }} 程序
+                </span>
+              </div>
+              <div class="mt-3 flex items-baseline gap-1.5 num-tabular">
+                <span class="text-[24px] font-semibold tracking-[-0.03em] text-[#18181B]">{{ stats.active_count || 0 }}</span>
+                <span class="text-[12px] text-[#6E6E73]">/ {{ stats.total || 0 }} 案</span>
+              </div>
+            </div>
+            <svg viewBox="0 0 180 42" class="w-full h-11 mt-3">
+              <g v-for="(slot, idx) in amountSlots" :key="idx">
+                <rect :x="slot.x" y="6" :width="slot.w" height="30" rx="2.5" fill="#FEF3C7" opacity="0.65" />
+                <rect :x="slot.x" :y="slot.fillY" :width="slot.w" :height="slot.fillH" rx="2.5" :fill="slot.highlight ? '#F59E0B' : '#2563EB'" />
+              </g>
+            </svg>
           </div>
-          <svg viewBox="0 0 180 42" class="w-full h-11 mt-3">
-            <g v-for="(bar, idx) in monthlyBars" :key="idx">
-              <rect
-                :x="bar.x"
-                :y="bar.y"
-                :width="bar.w"
-                :height="bar.h"
-                rx="3"
-                :fill="idx >= monthlyBars.length - 3 ? '#4F46E5' : '#C7D2FE'"
+
+          <!-- 3. Close Rate -->
+          <div class="p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[13px] font-medium text-[#424245]">总体结案率</span>
+                <span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 num-tabular">
+                  中位 {{ stats.duration?.median ?? '—' }} 天
+                </span>
+              </div>
+              <div class="mt-3 flex items-baseline gap-1.5 num-tabular">
+                <span class="text-[24px] font-semibold tracking-[-0.03em] text-[#18181B]">{{ closeRatePct }}%</span>
+                <span class="text-[12px] text-[#6E6E73]">/ {{ stats.closed_count || 0 }} 已结</span>
+              </div>
+            </div>
+            <svg viewBox="0 0 180 42" class="w-full h-11 mt-3">
+              <circle
+                v-for="dot in waffleDots"
+                :key="dot.idx"
+                :cx="dot.cx"
+                :cy="dot.cy"
+                r="3.2"
+                :fill="dot.active ? '#10B981' : '#E5E7EB'"
               />
-            </g>
-          </svg>
+            </svg>
+          </div>
         </div>
+      </section>
 
-        <!-- 3. Close Rate + Emerald Waffle Dot Matrix (4x15) -->
-        <div class="bg-white rounded-2xl border border-zinc-200/80 p-5 shadow-[0_1px_2px_rgba(0,0,0,0.03)] flex flex-col justify-between">
-          <div class="flex items-center justify-between">
-            <div class="flex items-center gap-2 text-zinc-700 text-[13px] font-medium">
-              <span class="w-6.5 h-6.5 rounded-lg bg-emerald-50 text-[#10B981] flex items-center justify-center">
-                <CheckCircle2 class="w-3.5 h-3.5" :stroke-width="1.75" />
-              </span>
-              <span>总体结案率</span>
+      <!-- Compact Action Strip (本周关注) -->
+      <section class="bg-white rounded-2xl border border-zinc-200/80 shadow-[0_1px_2px_rgba(0,0,0,0.02)] grid grid-cols-2 xl:grid-cols-4 divide-y xl:divide-y-0 divide-x divide-zinc-100 overflow-hidden">
+        <button
+          v-for="item in focusItems"
+          :key="item.key"
+          type="button"
+          class="group px-4 py-3 flex items-center justify-between gap-3 hover:bg-zinc-50/90 transition cursor-pointer text-left"
+          @click="item.action()"
+        >
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full shrink-0" :style="{ backgroundColor: item.dot }"></span>
+              <span class="text-[13px] font-medium text-[#18181B] truncate">{{ item.title }}</span>
             </div>
-            <span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 num-tabular">
-              中位 {{ stats.duration?.median ?? '—' }} 天
-            </span>
+            <div class="text-[11px] text-[#6E6E73] truncate pl-4 mt-0.5">{{ item.note }}</div>
           </div>
-          <div class="mt-3 flex items-baseline gap-1.5 num-tabular">
-            <span class="text-[26px] font-semibold tracking-[-0.03em] text-[#18181B]">{{ closeRatePct }}%</span>
-            <span class="text-[12px] text-[#6E6E73]">/ {{ stats.closed_count || 0 }} 已结</span>
+          <div class="flex items-center gap-1.5 shrink-0 num-tabular">
+            <span class="text-[18px] font-semibold text-[#18181B]">{{ item.value }}</span>
+            <ChevronRight class="w-3.5 h-3.5 text-[#6E6E73] opacity-40 group-hover:opacity-100 group-hover:translate-x-0.5 transition" :stroke-width="1.75" />
           </div>
-          <svg viewBox="0 0 180 42" class="w-full h-11 mt-3">
-            <circle
-              v-for="dot in waffleDots"
-              :key="dot.idx"
-              :cx="dot.cx"
-              :cy="dot.cy"
-              r="3.2"
-              :fill="dot.active ? '#10B981' : '#E5E7EB'"
-            />
-          </svg>
-        </div>
-
-        <!-- 4. Active Claim Amount + Amber/Blue Vertical Tick Gauge -->
-        <div class="bg-white rounded-2xl border border-zinc-200/80 p-5 shadow-[0_1px_2px_rgba(0,0,0,0.03)] flex flex-col justify-between">
-          <div class="flex items-center justify-between">
-            <div class="flex items-center gap-2 text-zinc-700 text-[13px] font-medium">
-              <span class="w-6.5 h-6.5 rounded-lg bg-amber-50 text-[#F59E0B] flex items-center justify-center">
-                <Wallet class="w-3.5 h-3.5" :stroke-width="1.75" />
-              </span>
-              <span>在办标的额</span>
-            </div>
-            <span v-if="stats.amounts?.avg_ratio != null" class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 num-tabular">
-              判诉比 {{ (stats.amounts.avg_ratio * 100).toFixed(1) }}%
-            </span>
-          </div>
-          <div class="mt-3 flex items-baseline gap-1.5 num-tabular">
-            <span class="text-[24px] font-semibold tracking-[-0.03em] text-[#18181B]">{{ formatAmount(stats.amounts?.active?.claim) }}</span>
-            <span class="text-[12px] text-[#6E6E73] truncate">/ 累计 {{ formatAmount(stats.amounts?.overall?.claim) }}</span>
-          </div>
-          <svg viewBox="0 0 180 42" class="w-full h-11 mt-3">
-            <g v-for="(slot, idx) in amountSlots" :key="idx">
-              <rect :x="slot.x" y="6" :width="slot.w" height="30" rx="2.5" fill="#FEF3C7" opacity="0.65" />
-              <rect :x="slot.x" :y="slot.fillY" :width="slot.w" :height="slot.fillH" rx="2.5" :fill="slot.highlight ? '#F59E0B' : '#2563EB'" />
-            </g>
-          </svg>
-        </div>
+        </button>
       </section>
 
       <!-- Main 2-Col Chart Row -->

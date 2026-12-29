@@ -7,66 +7,102 @@
     >
       <Transition name="drawer-slide" appear>
         <aside class="w-full max-w-[660px] h-full bg-white border border-[#E5E7EB] rounded-[20px] shadow-[0_24px_70px_-20px_rgba(17,17,17,0.22)] flex flex-col overflow-hidden">
-          <!-- Header -->
-          <div class="flex items-center justify-between gap-3 px-6 py-4 border-b border-[#EFEFF4] shrink-0">
-            <div class="flex items-center gap-2.5 min-w-0">
-              <span class="w-2 h-2 rounded-full bg-[#4F46E5] shrink-0"></span>
-              <h2 class="text-[16px] font-semibold text-[#111111] truncate">
-                {{ detail?.asset?.name || '资产详情' }}
-              </h2>
-            </div>
+          <!-- Dossier Header (Two-Row Hierarchy) -->
+          <div class="px-6 pt-4 pb-3.5 border-b border-zinc-200/70 shrink-0 space-y-3">
+            <div class="flex items-center justify-between gap-3">
+              <div class="flex flex-wrap items-center gap-1.5 min-w-0">
+                <template v-if="detail?.asset">
+                  <span class="text-[11px] font-medium px-2.5 py-0.5 rounded-full border" :class="statusPillClass(detail.asset.status)">
+                    {{ detail.asset.status || '未标注' }}
+                  </span>
+                  <span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-zinc-100 text-[#424245]">
+                    {{ assetTypeLabel(detail.asset.type) }}
+                  </span>
+                  <span v-if="detail.asset.tm_class" class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-zinc-100 text-[#6E6E73] num-tabular">
+                    第 {{ detail.asset.tm_class }} 类 {{ detail.asset.tm_class_label || '' }}
+                  </span>
+                  <span v-if="detail.asset.nonuse_risk" class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-[#FEF3F2] text-[#B42318] border border-[#FECDCA]">
+                    撤三风险
+                  </span>
+                </template>
+                <span v-else class="text-[12px] text-[#6E6E73]">资产档案</span>
+              </div>
 
-            <div class="flex items-center gap-1.5 shrink-0">
-              <button
-                v-if="detail?.asset"
-                type="button"
-                class="h-8 px-3 rounded-full bg-[#F5F5F7] hover:bg-[#ECEEF2] text-[12px] font-medium text-[#111111] inline-flex items-center gap-1.5 press-detent cursor-pointer"
-                @click="printAssetDossierA4(detail)"
-              >
-                <Printer class="w-3.5 h-3.5" :stroke-width="1.75" />
-                <span>打印</span>
-              </button>
-              <template v-if="editable && detail?.asset">
+              <div class="flex items-center gap-1.5 shrink-0">
                 <button
+                  v-if="detail?.asset"
                   type="button"
                   class="h-8 px-3 rounded-full bg-[#F5F5F7] hover:bg-[#ECEEF2] text-[12px] font-medium text-[#111111] inline-flex items-center gap-1.5 press-detent cursor-pointer"
-                  @click="$emit('edit', detail.asset)"
+                  @click="printAssetDossierA4(detail)"
                 >
-                  <Pencil class="w-3.5 h-3.5" :stroke-width="1.75" />
-                  <span>编辑</span>
+                  <Printer class="w-3.5 h-3.5" :stroke-width="1.75" />
+                  <span>打印</span>
                 </button>
+                <template v-if="editable && detail?.asset">
+                  <button
+                    type="button"
+                    class="h-8 px-3 rounded-full bg-[#F5F5F7] hover:bg-[#ECEEF2] text-[12px] font-medium text-[#111111] inline-flex items-center gap-1.5 press-detent cursor-pointer"
+                    @click="$emit('edit', detail.asset)"
+                  >
+                    <Pencil class="w-3.5 h-3.5" :stroke-width="1.75" />
+                    <span>编辑</span>
+                  </button>
+                  <button
+                    type="button"
+                    :disabled="deleting"
+                    class="h-8 px-3 rounded-full bg-[#FEF3F2] hover:bg-[#FEE4E2] text-[12px] font-medium text-[#B42318] inline-flex items-center gap-1.5 press-detent cursor-pointer"
+                    @click="handleDeleteAsset"
+                  >
+                    <Trash2 class="w-3.5 h-3.5" :stroke-width="1.75" />
+                    <span>{{ deleting ? '删除中' : '删除' }}</span>
+                  </button>
+                </template>
                 <button
                   type="button"
-                  :disabled="deleting"
-                  class="h-8 px-3 rounded-full bg-[#FEF3F2] hover:bg-[#FEE4E2] text-[12px] font-medium text-[#B42318] inline-flex items-center gap-1.5 press-detent cursor-pointer"
-                  @click="handleDeleteAsset"
+                  class="w-8 h-8 rounded-full hover:bg-[#F5F5F7] flex items-center justify-center text-[#6E6E73] hover:text-[#111111] transition cursor-pointer press-detent"
+                  @click="$emit('close')"
                 >
-                  <Trash2 class="w-3.5 h-3.5" :stroke-width="1.75" />
-                  <span>{{ deleting ? '删除中' : '删除' }}</span>
+                  <X class="w-4 h-4" :stroke-width="1.75" />
                 </button>
-              </template>
-              <button
-                type="button"
-                class="w-8 h-8 rounded-full hover:bg-[#F5F5F7] flex items-center justify-center text-[#6E6E73] hover:text-[#111111] transition cursor-pointer press-detent"
-                @click="$emit('close')"
-              >
-                <X class="w-4 h-4" :stroke-width="1.75" />
-              </button>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3.5 min-w-0">
+              <div v-if="detail?.asset" class="relative group w-14 h-14 rounded-xl bg-[#F9FAFB] border border-[#E5E7EB] flex items-center justify-center overflow-hidden shrink-0">
+                <img v-if="detail.asset.image_url" :src="detail.asset.image_url" :alt="detail.asset.name" class="w-full h-full object-contain p-1" />
+                <Stamp v-else class="w-6 h-6 text-[#C7C7CC]" :stroke-width="1.75" />
+                <label
+                  v-if="editable"
+                  title="点击更换图样"
+                  class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition flex items-center justify-center text-white text-[10px] cursor-pointer"
+                >
+                  <Upload class="w-3.5 h-3.5" :stroke-width="1.75" />
+                  <input type="file" accept="image/*" class="hidden" @change="handleImageUpload" />
+                </label>
+              </div>
+              <div class="min-w-0 flex-1">
+                <h2 class="text-[18px] font-semibold tracking-[-0.02em] text-[#18181B] leading-snug truncate">
+                  {{ detail?.asset?.name || '资产详情' }}
+                </h2>
+                <div v-if="detail?.asset" class="mt-0.5 text-[13px] text-[#424245] num-tabular truncate">
+                  {{ detail.asset.reg_no || '无注册号' }} · {{ detail.asset.owner || detail.asset.applicant || '未标注主体' }}
+                </div>
+              </div>
             </div>
           </div>
 
-          <!-- Drawer Tabs -->
-          <div v-if="detail?.asset" class="px-6 pt-3 pb-2 border-b border-[#F2F2F7] flex items-center gap-1.5 overflow-x-auto shrink-0">
+          <!-- Underline Tabs -->
+          <div v-if="detail?.asset" class="px-6 border-b border-zinc-200/80 flex items-center gap-5 overflow-x-auto shrink-0">
             <button
               v-for="tab in drawerTabs"
               :key="tab.key"
               type="button"
-              class="px-3 py-1.5 rounded-full text-[12px] font-medium whitespace-nowrap transition cursor-pointer num-tabular"
-              :class="activeTab === tab.key ? 'bg-[#4F46E5] text-white' : 'bg-[#F5F5F7] text-[#6E6E73] hover:text-[#111111]'"
+              class="border-b-2 -mb-px pb-2.5 pt-2.5 text-[13px] font-medium whitespace-nowrap transition cursor-pointer num-tabular"
+              :class="activeTab === tab.key ? 'text-[#4F46E5] border-[#4F46E5]' : 'text-[#6E6E73] border-transparent hover:text-[#18181B]'"
               @click="activeTab = tab.key"
             >
               {{ tab.label }}
-              <span v-if="tab.count !== undefined" class="ml-1 opacity-75">{{ tab.count }}</span>
+              <span v-if="tab.count !== undefined" class="ml-1 text-[11px] opacity-75">{{ tab.count }}</span>
             </button>
           </div>
 
@@ -82,45 +118,24 @@
             </div>
 
             <template v-else-if="detail?.asset">
-              <!-- Tab 1: 基础档案 -->
+              <!-- Tab 1: 基础档案 (Dossier Layout: 3-Cell Summary Strip + 2-Col Ruled List + Left-Border Quote) -->
               <template v-if="activeTab === 'basic'">
-                <div class="flex items-start gap-4 p-4 rounded-2xl bg-[#F9FAFB] border border-[#EFEFF4]">
-                  <div class="relative group w-20 h-20 rounded-2xl bg-white border border-[#E5E7EB] flex items-center justify-center overflow-hidden shrink-0">
-                    <img v-if="detail.asset.image_url" :src="detail.asset.image_url" :alt="detail.asset.name" class="w-full h-full object-contain p-1.5" />
-                    <Stamp v-else class="w-8 h-8 text-[#C7C7CC]" :stroke-width="1.75" />
-                    <label
-                      v-if="editable"
-                      title="点击更换图样"
-                      class="absolute inset-0 bg-black/45 opacity-0 group-hover:opacity-100 transition flex flex-col items-center justify-center text-white text-[11px] cursor-pointer"
-                    >
-                      <Upload class="w-4 h-4 mb-0.5" :stroke-width="1.75" />
-                      <span>上传图样</span>
-                      <input type="file" accept="image/*" class="hidden" @change="handleImageUpload" />
-                    </label>
+                <div class="grid grid-cols-3 divide-x divide-zinc-200/70 rounded-xl bg-[#F8F9FA] border border-zinc-200/80">
+                  <div class="px-4 py-3 num-tabular">
+                    <div class="text-[11px] text-[#6E6E73]">注册 / 申请号</div>
+                    <div class="text-[14px] font-semibold text-[#18181B] mt-0.5 truncate">{{ detail.asset.reg_no || '—' }}</div>
                   </div>
-                  <div class="flex-1 min-w-0">
-                    <div class="flex flex-wrap items-center gap-2">
-                      <span class="text-[12px] font-medium px-2.5 py-0.5 rounded-full bg-white border border-[#E5E7EB] text-[#111111]">
-                        {{ assetTypeLabel(detail.asset.type) }}
-                      </span>
-                      <span class="text-[12px] font-medium px-2.5 py-0.5 rounded-full border" :class="statusPillClass(detail.asset.status)">
-                        {{ detail.asset.status || '未标注' }}
-                      </span>
-                      <span v-if="detail.asset.tm_class" class="text-[12px] font-medium px-2.5 py-0.5 rounded-full bg-[#F5F5F7] text-[#6E6E73] num-tabular">
-                        第 {{ detail.asset.tm_class }} 类 {{ detail.asset.tm_class_label || '' }}
-                      </span>
-                      <span v-if="detail.asset.nonuse_risk" class="text-[12px] font-medium px-2.5 py-0.5 rounded-full bg-[#FEF3F2] text-[#B42318] border border-[#FECDCA]">
-                        撤三风险
-                      </span>
-                    </div>
-                    <div class="mt-2.5 text-[13px] text-[#6E6E73] space-y-1 num-tabular">
-                      <div>注册 / 申请号：<span class="text-[#111111] font-medium">{{ detail.asset.reg_no || '—' }}</span></div>
-                      <div>权利主体：<span class="text-[#111111] font-medium">{{ detail.asset.owner || detail.asset.applicant || '—' }}</span></div>
-                    </div>
+                  <div class="px-4 py-3 num-tabular">
+                    <div class="text-[11px] text-[#6E6E73]">专用权到期日</div>
+                    <div class="text-[14px] font-semibold text-[#18181B] mt-0.5 truncate">{{ formatDate(detail.asset.expire_date) }}</div>
+                  </div>
+                  <div class="px-4 py-3 num-tabular">
+                    <div class="text-[11px] text-[#6E6E73]">类别 / 法域</div>
+                    <div class="text-[14px] font-semibold text-[#18181B] mt-0.5 truncate">{{ assetTypeLabel(detail.asset.type) }} · {{ detail.asset.region || '中国大陆' }}</div>
                   </div>
                 </div>
 
-                <div v-if="assetDetailAudit.anomalies.length || assetDetailAudit.missing.length" class="p-3.5 rounded-2xl bg-[#FFFAEB] border border-[#FEDF89] text-[12px] text-[#92400E] space-y-1">
+                <div v-if="assetDetailAudit.anomalies.length || assetDetailAudit.missing.length" class="p-3.5 rounded-xl bg-[#FFFAEB] border border-[#FEDF89] text-[12px] text-[#92400E] space-y-1">
                   <div v-for="(item, idx) in assetDetailAudit.anomalies" :key="idx" class="font-medium text-[#B45309]">· {{ item.msg }}</div>
                   <div v-if="assetDetailAudit.missing.length">
                     <span class="font-semibold text-[#B45309]">漏填项：</span>{{ assetDetailAudit.missing.join('、') }}
@@ -128,25 +143,25 @@
                 </div>
 
                 <div>
-                  <div class="text-[12px] font-semibold text-[#6E6E73] tracking-wide mb-3">核心档案与期限节点</div>
-                  <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                    <div v-for="field in metaFields" :key="field.label" class="p-3 rounded-[10px] bg-[#F9FAFB] border border-[#EFEFF4]">
-                      <div class="text-[11px] text-[#6E6E73]">{{ field.label }}</div>
-                      <div class="text-[13px] font-medium text-[#111111] mt-1 num-tabular break-all">{{ field.value }}</div>
+                  <div class="text-[12px] font-semibold text-[#6E6E73] mb-1">核心档案与期限节点</div>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-8">
+                    <div v-for="field in metaFields" :key="field.label" class="py-2.5 border-b border-zinc-100 flex items-baseline justify-between gap-4">
+                      <span class="text-[12px] text-[#6E6E73] shrink-0">{{ field.label }}</span>
+                      <span class="text-[13px] font-medium text-[#18181B] text-right num-tabular break-all">{{ field.value }}</span>
                     </div>
                   </div>
                 </div>
 
-                <div v-if="detail.asset.goods || detail.asset.goods_services || detail.asset.latest || detail.asset.remark" class="space-y-3">
-                  <div v-if="detail.asset.goods || detail.asset.goods_services">
-                    <div class="text-[12px] font-semibold text-[#6E6E73] mb-1.5">核准商品 / 服务项</div>
-                    <div class="p-3.5 rounded-[10px] bg-[#F9FAFB] border border-[#EFEFF4] text-[13px] text-[#374151] leading-relaxed whitespace-pre-wrap">
+                <div v-if="detail.asset.goods || detail.asset.goods_services || detail.asset.latest || detail.asset.remark" class="space-y-4 pt-1">
+                  <div v-if="detail.asset.goods || detail.asset.goods_services" class="space-y-1.5">
+                    <div class="text-[12px] font-semibold text-[#6E6E73]">核准商品 / 服务项</div>
+                    <div class="pl-3.5 border-l-2 border-zinc-200 text-[13px] text-[#27272A] leading-[1.7] whitespace-pre-wrap">
                       {{ detail.asset.goods || detail.asset.goods_services }}
                     </div>
                   </div>
-                  <div v-if="detail.asset.latest || detail.asset.remark">
-                    <div class="text-[12px] font-semibold text-[#6E6E73] mb-1.5">最新动态与备注</div>
-                    <div class="p-3.5 rounded-[10px] bg-[#F9FAFB] border border-[#EFEFF4] text-[13px] text-[#374151] leading-relaxed whitespace-pre-wrap">
+                  <div v-if="detail.asset.latest || detail.asset.remark" class="space-y-1.5">
+                    <div class="text-[12px] font-semibold text-[#6E6E73]">最新动态与备注</div>
+                    <div class="pl-3.5 border-l-2 border-zinc-200 text-[13px] text-[#27272A] leading-[1.7] whitespace-pre-wrap">
                       {{ [detail.asset.latest, detail.asset.remark].filter(Boolean).join('\n') }}
                     </div>
                   </div>

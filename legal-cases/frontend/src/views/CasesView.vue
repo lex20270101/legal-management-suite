@@ -123,7 +123,7 @@
       <div class="overflow-x-auto">
         <table v-col-resize="'8001_cases'" class="w-full text-left border-collapse">
           <thead>
-            <tr class="bg-[#F9FAFB] border-b border-[#EFEFF4] text-[12px] font-medium text-[#6E6E73]">
+            <tr class="bg-[#FAFAFB] border-b border-zinc-200/80 text-[11px] font-medium tracking-[0.02em] text-[#6E6E73]">
               <th v-if="editable" class="py-3 pl-4 pr-1 w-8 whitespace-nowrap">
                 <input type="checkbox" :checked="allSelected" class="w-3.5 h-3.5 rounded cursor-pointer" @change="toggleSelectAll" />
               </th>
@@ -138,13 +138,13 @@
             </tr>
           </thead>
           <tbody class="divide-y divide-[#F2F2F7] text-[13px]">
-            <tr v-for="c in displayRows" :key="c.id" class="hover:bg-[#F8FAFC] transition cursor-pointer" @click="$emit('open-case', c.id)">
-              <td v-if="editable" class="py-2.5 pl-4 pr-1" @click.stop>
+            <tr v-for="c in displayRows" :key="c.id" class="hover:bg-blue-50/40 transition cursor-pointer group" @click="$emit('open-case', c.id)">
+              <td v-if="editable" class="py-3 pl-4 pr-1" @click.stop>
                 <input v-model="selectedIds" type="checkbox" :value="c.id" class="w-3.5 h-3.5 rounded cursor-pointer" />
               </td>
-              <td class="py-2.5 pl-4 pr-3 max-w-[240px]">
+              <td class="py-3 pl-4 pr-3 max-w-[240px]">
                 <div class="flex items-center gap-1.5">
-                  <span class="font-medium text-[#111111] truncate num-tabular" :title="c.case_no || `序号 #${c.legacy_no || c.id}`">{{ c.case_no || `序号 #${c.legacy_no || c.id}` }}</span>
+                  <span class="font-semibold text-[#18181B] group-hover:text-[#2563EB] transition truncate num-tabular" :title="c.case_no || `序号 #${c.legacy_no || c.id}`">{{ c.case_no || `序号 #${c.legacy_no || c.id}` }}</span>
                   <span
                     v-if="caseIssueMap[c.id]"
                     :title="caseIssueMap[c.id].tooltip"
@@ -154,31 +154,31 @@
                     <AlertTriangle class="w-3.5 h-3.5" :stroke-width="1.75" />
                   </span>
                 </div>
-                <div class="text-[12px] text-[#6E6E73] truncate" :title="c.cause || ''">{{ c.cause || '—' }}</div>
+                <div class="text-[12px] text-[#6E6E73] truncate mt-0.5" :title="c.cause || ''">{{ c.cause || '—' }}</div>
               </td>
-              <td class="py-2.5 px-3 whitespace-nowrap">
-                <div class="text-[#111111]">{{ c.case_type || '—' }}</div>
-                <div class="text-[11px] text-[#6E6E73]">{{ c.stage || '' }} {{ c.role ? `· ${c.role}` : '' }}</div>
+              <td class="py-3 px-3 whitespace-nowrap">
+                <div class="text-[#18181B]">{{ c.case_type || '—' }}</div>
+                <div class="text-[11px] text-[#6E6E73] mt-0.5">{{ c.stage || '' }} {{ c.role ? `· ${c.role}` : '' }}</div>
               </td>
-              <td class="py-2.5 px-3 max-w-[220px]">
-                <div class="truncate text-[#111111]" :title="c.plaintiff || ''">{{ c.plaintiff || '—' }}</div>
-                <div class="truncate text-[12px] text-[#6E6E73]" :title="c.defendant || ''">{{ c.defendant || '—' }}</div>
+              <td class="py-3 px-3 max-w-[220px]">
+                <div class="truncate text-[#18181B]" :title="c.plaintiff || ''">{{ c.plaintiff || '—' }}</div>
+                <div class="truncate text-[12px] text-[#6E6E73] mt-0.5" :title="c.defendant || ''">{{ c.defendant || '—' }}</div>
               </td>
-              <td class="py-2.5 px-3 max-w-[170px]">
+              <td class="py-3 px-3 max-w-[170px]">
                 <div class="truncate text-[#374151]" :title="c.authority || ''">{{ c.authority || '—' }}</div>
-                <div class="truncate text-[11px] text-[#6E6E73]" :title="c.dept || ''">{{ c.dept || '' }}</div>
+                <div class="truncate text-[11px] text-[#6E6E73] mt-0.5" :title="c.dept || ''">{{ c.dept || '' }}</div>
               </td>
-              <td class="py-2.5 px-3 text-right whitespace-nowrap num-tabular">
-                <div class="font-medium text-[#111111]">{{ formatAmount(c.claim_amount) }}</div>
-                <div v-if="c.award_amount" class="text-[11px] text-[#067647]">判 {{ formatAmount(c.award_amount) }}</div>
+              <td class="py-3 px-3 text-right whitespace-nowrap num-tabular">
+                <div class="font-semibold text-[#18181B]">{{ formatAmount(c.claim_amount) }}</div>
+                <div v-if="c.award_amount" class="text-[11px] text-[#067647] mt-0.5">判 {{ formatAmount(c.award_amount) }}</div>
               </td>
-              <td class="py-2.5 px-3 whitespace-nowrap text-[#374151]">{{ c.owner || c.handler || '—' }}</td>
-              <td class="py-2.5 px-3 whitespace-nowrap">
+              <td class="py-3 px-3 whitespace-nowrap text-[#374151]">{{ c.owner || c.handler || '—' }}</td>
+              <td class="py-3 px-3 whitespace-nowrap">
                 <span class="px-2.5 py-0.5 rounded-full text-[11px] font-medium border" :class="statusPillClass(c.status)">{{ c.status || '进行中' }}</span>
               </td>
-              <td class="py-2.5 pl-3 pr-5 text-right whitespace-nowrap num-tabular">
+              <td class="py-3 pl-3 pr-5 text-right whitespace-nowrap num-tabular">
                 <div class="text-[#6E6E73]">{{ formatDate(c.received_date) }}</div>
-                <div v-if="c.hearing_date" class="text-[11px] text-[#2563EB]">庭 {{ formatDate(c.hearing_date) }}</div>
+                <div v-if="c.hearing_date" class="text-[11px] text-[#2563EB] mt-0.5">庭 {{ formatDate(c.hearing_date) }}</div>
               </td>
             </tr>
             <tr v-if="!displayRows.length"><td :colspan="editable ? 9 : 8" class="py-12 text-center text-[#6E6E73]">暂无匹配案件</td></tr>

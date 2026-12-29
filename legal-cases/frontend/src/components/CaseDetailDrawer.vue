@@ -3,51 +3,66 @@
     <div v-if="caseId" class="fixed inset-0 z-40 bg-black/20 backdrop-blur-[4px] flex justify-end p-3" @click.self="$emit('close')">
       <Transition name="drawer-slide" appear>
         <aside class="w-full max-w-[680px] h-full bg-white border border-[#E5E7EB] rounded-[20px] shadow-2xl flex flex-col overflow-hidden">
-          <!-- Header -->
-          <div class="flex items-center justify-between gap-3 px-6 py-4 border-b border-[#EFEFF4] shrink-0">
-            <div class="flex items-center gap-2.5 min-w-0">
-              <span class="w-2 h-2 rounded-full bg-[#2563EB] shrink-0"></span>
-              <h2 class="text-[16px] font-semibold text-[#111111] truncate">
-                {{ detail?.case_no || `序号 #${detail?.legacy_no || caseId}` }} · {{ detail?.cause || detail?.case_type || '案件详情' }}
-              </h2>
+          <!-- Dossier Header (Two-Row Hierarchy) -->
+          <div class="px-6 pt-4 pb-3.5 border-b border-zinc-200/70 shrink-0 space-y-2.5">
+            <div class="flex items-center justify-between gap-3">
+              <div class="flex flex-wrap items-center gap-1.5 min-w-0">
+                <template v-if="detail">
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-medium border" :class="statusPillClass(detail.status)">{{ detail.status || '进行中' }}</span>
+                  <span v-if="detail.case_type" class="px-2 py-0.5 rounded-full bg-zinc-100 text-[11px] font-medium text-[#424245]">{{ detail.case_type }}</span>
+                  <span v-if="detail.stage" class="px-2 py-0.5 rounded-full bg-zinc-100 text-[11px] text-[#6E6E73]">{{ detail.stage }}</span>
+                  <span v-if="detail.role" class="px-2 py-0.5 rounded-full bg-[#EFF6FF] text-[#1D4ED8] text-[11px] font-medium">我方：{{ detail.role }}</span>
+                  <span v-if="detail.legacy_no" class="px-2 py-0.5 rounded-full bg-zinc-100 text-[#6E6E73] text-[11px] num-tabular">#{{ detail.legacy_no }}</span>
+                </template>
+                <span v-else class="text-[12px] text-[#6E6E73]">案件档案</span>
+              </div>
+
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button v-if="detail" type="button" class="h-8 px-3 rounded-full bg-[#F5F5F7] hover:bg-[#ECEEF2] text-[12px] font-medium text-[#111111] inline-flex items-center gap-1 cursor-pointer" @click="printCaseDossierA4(detail)">
+                  <Printer class="w-3.5 h-3.5" :stroke-width="1.75" />
+                  <span>打印</span>
+                </button>
+                <template v-if="editable && detail">
+                  <button type="button" class="h-8 px-3 rounded-full bg-[#EFF6FF] hover:bg-[#DBEAFE] text-[12px] font-medium text-[#1D4ED8] cursor-pointer" @click="$emit('next-stage', detail)">
+                    + 续审程序
+                  </button>
+                  <button type="button" class="h-8 px-3 rounded-full bg-[#F5F5F7] hover:bg-[#ECEEF2] text-[12px] font-medium text-[#111111] inline-flex items-center gap-1 cursor-pointer" @click="$emit('edit', detail)">
+                    <Pencil class="w-3.5 h-3.5" :stroke-width="1.75" />
+                    <span>编辑</span>
+                  </button>
+                  <button type="button" class="h-8 px-3 rounded-full bg-[#FEF3F2] hover:bg-[#FEE4E2] text-[12px] font-medium text-[#B42318] inline-flex items-center gap-1 cursor-pointer" @click="handleDelete">
+                    <Trash2 class="w-3.5 h-3.5" :stroke-width="1.75" />
+                    <span>删除</span>
+                  </button>
+                </template>
+                <button type="button" class="w-8 h-8 rounded-full hover:bg-[#F5F5F7] flex items-center justify-center text-[#6E6E73] hover:text-[#111111] cursor-pointer" @click="$emit('close')">
+                  <X class="w-4 h-4" :stroke-width="1.75" />
+                </button>
+              </div>
             </div>
 
-            <div class="flex items-center gap-1.5 shrink-0">
-              <button v-if="detail" type="button" class="h-8 px-3 rounded-full bg-[#F5F5F7] hover:bg-[#ECEEF2] text-[12px] font-medium text-[#111111] inline-flex items-center gap-1 cursor-pointer" @click="printCaseDossierA4(detail)">
-                <Printer class="w-3.5 h-3.5" :stroke-width="1.75" />
-                <span>打印</span>
-              </button>
-              <template v-if="editable && detail">
-                <button type="button" class="h-8 px-3 rounded-full bg-[#EFF6FF] text-[12px] font-medium text-[#1D4ED8] cursor-pointer" @click="$emit('next-stage', detail)">
-                  + 续审程序
-                </button>
-                <button type="button" class="h-8 px-3 rounded-full bg-[#F5F5F7] hover:bg-[#ECEEF2] text-[12px] font-medium text-[#111111] inline-flex items-center gap-1 cursor-pointer" @click="$emit('edit', detail)">
-                  <Pencil class="w-3.5 h-3.5" :stroke-width="1.75" />
-                  <span>编辑</span>
-                </button>
-                <button type="button" class="h-8 px-3 rounded-full bg-[#FEF3F2] text-[12px] font-medium text-[#B42318] inline-flex items-center gap-1 cursor-pointer" @click="handleDelete">
-                  <Trash2 class="w-3.5 h-3.5" :stroke-width="1.75" />
-                  <span>删除</span>
-                </button>
-              </template>
-              <button type="button" class="w-8 h-8 rounded-full hover:bg-[#F5F5F7] flex items-center justify-center cursor-pointer" @click="$emit('close')">
-                <X class="w-4 h-4" :stroke-width="1.75" />
-              </button>
+            <div>
+              <h2 class="text-[18px] font-semibold tracking-[-0.02em] text-[#18181B] leading-snug truncate">
+                {{ detail?.case_no || `序号 #${detail?.legacy_no || caseId}` }}{{ detail?.cause ? ` · ${detail.cause}` : '' }}
+              </h2>
+              <div v-if="detail" class="mt-1 text-[13px] text-[#424245] truncate">
+                {{ detail.plaintiff || '—' }} <span class="text-[#6E6E73] mx-1">vs</span> {{ detail.defendant || '—' }}
+              </div>
             </div>
           </div>
 
-          <!-- Tabs -->
-          <div v-if="detail" class="px-6 pt-3 pb-2 border-b border-[#F2F2F7] flex items-center gap-1.5 overflow-x-auto shrink-0">
+          <!-- Underline Tabs -->
+          <div v-if="detail" class="px-6 border-b border-zinc-200/80 flex items-center gap-5 overflow-x-auto shrink-0">
             <button
               v-for="tab in tabs"
               :key="tab.key"
               type="button"
-              class="px-3 py-1.5 rounded-full text-[12px] font-medium whitespace-nowrap cursor-pointer num-tabular"
-              :class="activeTab === tab.key ? 'bg-[#2563EB] text-white' : 'bg-[#F5F5F7] text-[#6E6E73] hover:text-[#111111]'"
+              class="border-b-2 -mb-px pb-2.5 pt-2.5 text-[13px] font-medium whitespace-nowrap transition cursor-pointer num-tabular"
+              :class="activeTab === tab.key ? 'text-[#2563EB] border-[#2563EB]' : 'text-[#6E6E73] border-transparent hover:text-[#18181B]'"
               @click="activeTab = tab.key"
             >
               {{ tab.label }}
-              <span v-if="tab.count !== undefined" class="ml-1 opacity-75">{{ tab.count }}</span>
+              <span v-if="tab.count !== undefined" class="ml-1 text-[11px] opacity-75">{{ tab.count }}</span>
             </button>
           </div>
 
@@ -59,48 +74,53 @@
             </div>
 
             <template v-else-if="detail">
-              <!-- Tab 1: Basic -->
+              <!-- Tab 1: Basic (Dossier Layout: 3-Cell Summary Strip + 2-Col Ruled List + Left-Border Quote) -->
               <template v-if="activeTab === 'basic'">
-                <div class="p-4 rounded-2xl bg-[#F9FAFB] border border-[#EFEFF4] space-y-2.5">
-                  <div class="flex flex-wrap items-center gap-2">
-                    <span class="px-2.5 py-0.5 rounded-full bg-white border border-[#E5E7EB] text-[12px] font-medium">{{ detail.case_type }}</span>
-                    <span v-if="detail.stage" class="px-2.5 py-0.5 rounded-full bg-white border border-[#E5E7EB] text-[12px]">{{ detail.stage }}</span>
-                    <span class="px-2.5 py-0.5 rounded-full text-[12px] font-medium border" :class="statusPillClass(detail.status)">{{ detail.status || '进行中' }}</span>
-                    <span v-if="detail.role" class="px-2.5 py-0.5 rounded-full bg-[#EFF6FF] text-[#1D4ED8] text-[12px]">我方：{{ detail.role }}</span>
-                    <span v-if="detail.legacy_no" class="px-2.5 py-0.5 rounded-full bg-[#F5F5F7] text-[#6E6E73] text-[12px] num-tabular">序号 #{{ detail.legacy_no }}</span>
+                <div class="grid grid-cols-3 divide-x divide-zinc-200/70 rounded-xl bg-[#F8F9FA] border border-zinc-200/80">
+                  <div class="px-4 py-3 num-tabular">
+                    <div class="text-[11px] text-[#6E6E73]">诉求标的额</div>
+                    <div class="text-[15px] font-semibold text-[#18181B] mt-0.5 truncate">{{ formatAmount(detail.claim_amount) }}</div>
                   </div>
-                  <div class="text-[14px] text-[#111111] font-medium">
-                    {{ detail.plaintiff || '—' }} <span class="text-[#6E6E73] font-normal mx-1">vs</span> {{ detail.defendant || '—' }}
+                  <div class="px-4 py-3 num-tabular">
+                    <div class="text-[11px] text-[#6E6E73]">判裁金额</div>
+                    <div class="text-[15px] font-semibold text-[#18181B] mt-0.5 truncate">
+                      {{ formatAmount(detail.award_amount) }}
+                      <span v-if="detail.award_ratio !== null && detail.award_ratio !== undefined" class="text-[12px] font-normal text-[#6E6E73] ml-0.5">({{ Math.round(detail.award_ratio * 100) }}%)</span>
+                    </div>
+                  </div>
+                  <div class="px-4 py-3 num-tabular">
+                    <div class="text-[11px] text-[#6E6E73]">{{ detail.closed_date ? '结案日期' : '开庭日期' }}</div>
+                    <div class="text-[15px] font-semibold text-[#18181B] mt-0.5 truncate">{{ formatDate(detail.closed_date || detail.hearing_date) }}</div>
                   </div>
                 </div>
 
-                <div v-if="detailAudit.anomalies.length || detailAudit.missing.length" class="p-3.5 rounded-2xl bg-[#FFFAEB] border border-[#FEDF89] text-[12px] text-[#92400E] space-y-1">
+                <div v-if="detailAudit.anomalies.length || detailAudit.missing.length" class="p-3.5 rounded-xl bg-[#FFFAEB] border border-[#FEDF89] text-[12px] text-[#92400E] space-y-1">
                   <div v-for="(item, idx) in detailAudit.anomalies" :key="idx" class="font-medium text-[#B45309]">· {{ item.msg }}</div>
                   <div v-if="detailAudit.missing.length">
                     <span class="font-semibold text-[#B45309]">漏填项：</span>{{ detailAudit.missing.join('、') }}
                   </div>
                 </div>
 
-                <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                  <div v-for="f in metaFields" :key="f.label" class="p-3 rounded-[10px] bg-[#F9FAFB] border border-[#EFEFF4]">
-                    <div class="text-[11px] text-[#6E6E73]">{{ f.label }}</div>
-                    <div class="text-[13px] font-medium text-[#111111] mt-1 num-tabular break-all">{{ f.value }}</div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-8">
+                  <div v-for="f in metaFields" :key="f.label" class="py-2.5 border-b border-zinc-100 flex items-baseline justify-between gap-4">
+                    <span class="text-[12px] text-[#6E6E73] shrink-0">{{ f.label }}</span>
+                    <span class="text-[13px] font-medium text-[#18181B] text-right num-tabular break-all">{{ f.value }}</span>
                   </div>
                 </div>
 
-                <div v-if="detail.claim" class="space-y-1.5">
+                <div v-if="detail.claim" class="space-y-1.5 pt-1">
                   <div class="text-[12px] font-semibold text-[#6E6E73]">诉讼请求</div>
-                  <div class="p-3.5 rounded-[10px] bg-[#F9FAFB] border border-[#EFEFF4] text-[13px] text-[#374151] whitespace-pre-wrap">{{ detail.claim }}</div>
+                  <div class="pl-3.5 border-l-2 border-zinc-200 text-[13px] text-[#27272A] leading-[1.7] whitespace-pre-wrap">{{ detail.claim }}</div>
                 </div>
 
-                <div v-if="detail.result" class="space-y-1.5">
+                <div v-if="detail.result" class="space-y-1.5 pt-1">
                   <div class="text-[12px] font-semibold text-[#6E6E73]">裁判结果</div>
-                  <div class="p-3.5 rounded-[10px] bg-[#F9FAFB] border border-[#EFEFF4] text-[13px] text-[#374151] whitespace-pre-wrap">{{ detail.result }}</div>
+                  <div class="pl-3.5 border-l-2 border-zinc-200 text-[13px] text-[#27272A] leading-[1.7] whitespace-pre-wrap">{{ detail.result }}</div>
                 </div>
 
-                <div v-if="detail.remark" class="space-y-1.5">
+                <div v-if="detail.remark" class="space-y-1.5 pt-1">
                   <div class="text-[12px] font-semibold text-[#6E6E73]">备注</div>
-                  <div class="p-3.5 rounded-[10px] bg-[#F9FAFB] border border-[#EFEFF4] text-[13px] text-[#374151] whitespace-pre-wrap">{{ detail.remark }}</div>
+                  <div class="pl-3.5 border-l-2 border-zinc-200 text-[13px] text-[#27272A] leading-[1.7] whitespace-pre-wrap">{{ detail.remark }}</div>
                 </div>
               </template>
 

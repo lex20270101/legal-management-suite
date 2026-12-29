@@ -175,7 +175,7 @@
       <div class="overflow-x-auto">
         <table v-col-resize="'8002_assets'" class="w-full text-left border-collapse">
           <thead>
-            <tr class="bg-[#F9FAFB] border-b border-[#EFEFF4] text-[12px] font-medium text-[#6E6E73]">
+            <tr class="bg-[#FAFAFB] border-b border-zinc-200/80 text-[11px] font-medium tracking-[0.02em] text-[#6E6E73]">
               <th class="py-3 pl-5 pr-3 whitespace-nowrap">图样 / 资产名称 / 核心信息</th>
               <th class="py-3 px-3 whitespace-nowrap">注册 / 申请号</th>
               <th class="py-3 px-3 whitespace-nowrap">权利人 / 法域</th>
@@ -191,10 +191,10 @@
             <tr
               v-for="row in displayRows"
               :key="row.id"
-              class="hover:bg-[#F8FAFC] transition cursor-pointer group"
+              class="hover:bg-indigo-50/40 transition cursor-pointer group"
               @click="$emit('open-asset', row.id)"
             >
-              <td class="py-2.5 pl-5 pr-3">
+              <td class="py-3 pl-5 pr-3">
                 <div class="flex items-center gap-3 max-w-[300px]">
                   <div class="w-10 h-10 rounded-[10px] bg-white border border-[#E5E7EB] flex items-center justify-center overflow-hidden shrink-0">
                     <img v-if="row.image_url" :src="row.image_url" alt="" loading="lazy" class="w-full h-full object-contain p-0.5" />
@@ -202,7 +202,7 @@
                   </div>
                   <div class="min-w-0">
                     <div class="flex items-center gap-1.5">
-                      <span class="font-medium text-[#111111] group-hover:text-[#4F46E5] transition truncate" :title="row.name || '未命名'">
+                      <span class="font-semibold text-[#18181B] group-hover:text-[#4F46E5] transition truncate" :title="row.name || '未命名'">
                         {{ row.name || '未命名' }}
                       </span>
                       <span
@@ -214,7 +214,7 @@
                         <AlertTriangle class="w-3.5 h-3.5" :stroke-width="1.75" />
                       </span>
                     </div>
-                    <div class="text-[12px] text-[#6E6E73] num-tabular truncate" :title="[assetTypeLabel(row.type), row.tm_class ? `第${row.tm_class}类 ${row.tm_class_label || ''}` : '', row.goods].filter(Boolean).join(' · ')">
+                    <div class="text-[12px] text-[#6E6E73] num-tabular truncate mt-0.5" :title="[assetTypeLabel(row.type), row.tm_class ? `第${row.tm_class}类 ${row.tm_class_label || ''}` : '', row.goods].filter(Boolean).join(' · ')">
                       {{ assetTypeLabel(row.type) }}
                       <span v-if="row.tm_class">· 第{{ row.tm_class }}类 {{ row.tm_class_label || '' }}</span>
                       <span v-if="row.goods"> · {{ row.goods }}</span>
@@ -223,17 +223,17 @@
                 </div>
               </td>
 
-              <td class="py-2.5 px-3 whitespace-nowrap num-tabular">
-                <div class="text-[#111111] font-medium">{{ row.reg_no || '—' }}</div>
-                <div v-if="row.certificate" class="text-[11px] text-[#6E6E73]">证书 {{ row.certificate }}</div>
+              <td class="py-3 px-3 whitespace-nowrap num-tabular">
+                <div class="text-[#18181B] font-medium">{{ row.reg_no || '—' }}</div>
+                <div v-if="row.certificate" class="text-[11px] text-[#6E6E73] mt-0.5">证书 {{ row.certificate }}</div>
               </td>
 
-              <td class="py-2.5 px-3 max-w-[190px]">
-                <div class="truncate text-[#111111]" :title="row.owner || row.applicant || ''">{{ row.owner || row.applicant || '—' }}</div>
-                <div class="text-[11px] text-[#6E6E73]">{{ row.region || '中国大陆' }}</div>
+              <td class="py-3 px-3 max-w-[190px]">
+                <div class="truncate text-[#18181B]" :title="row.owner || row.applicant || ''">{{ row.owner || row.applicant || '—' }}</div>
+                <div class="text-[11px] text-[#6E6E73] mt-0.5">{{ row.region || '中国大陆' }}</div>
               </td>
 
-              <td class="py-2.5 px-3 max-w-[160px] text-[#374151]">
+              <td class="py-3 px-3 max-w-[160px] text-[#374151]">
                 <template v-if="filters.type === 'patent'">
                   <div class="truncate">{{ row.patent_type || '—' }}</div>
                   <div class="text-[11px] text-[#6E6E73] num-tabular">年费 {{ row.annual_fee_md || row.annual_fee_due || '—' }}</div>
@@ -252,15 +252,15 @@
                 </template>
               </td>
 
-              <td class="py-2.5 px-3 whitespace-nowrap">
+              <td class="py-3 px-3 whitespace-nowrap">
                 <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-medium border" :class="statusPillClass(row.status)">
                   {{ row.status || '未标注' }}
                 </span>
               </td>
 
-              <td class="py-2.5 px-3 whitespace-nowrap num-tabular">
+              <td class="py-3 px-3 whitespace-nowrap num-tabular">
                 <div class="text-[#6E6E73]">申 {{ formatDate(row.apply_date) }}</div>
-                <div :class="expireClass(row.days_to_expire)">
+                <div class="mt-0.5" :class="expireClass(row.days_to_expire)">
                   {{ formatDate(row.expire_date) }}
                   <span v-if="row.days_to_expire !== null && row.days_to_expire !== undefined && row.days_to_expire <= 180">
                     ({{ row.days_to_expire < 0 ? `逾期${Math.abs(row.days_to_expire)}天` : `${row.days_to_expire}天` }})
@@ -268,7 +268,7 @@
                 </div>
               </td>
 
-              <td class="py-2.5 pl-3 pr-5 whitespace-nowrap text-right">
+              <td class="py-3 pl-3 pr-5 whitespace-nowrap text-right">
                 <div class="inline-flex flex-wrap items-center justify-end gap-1 num-tabular">
                   <span v-if="row.nonuse_risk" class="px-2 py-0.5 rounded-full bg-[#FEF3F2] text-[#B42318] border border-[#FECDCA] text-[11px] font-medium">撤三风险</span>
                   <span v-if="row.procedure_count" class="px-2 py-0.5 rounded-full bg-[#EFF6FF] text-[#1D4ED8] text-[11px]">程序 {{ row.procedure_count }}</span>
