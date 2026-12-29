@@ -7,38 +7,38 @@
         <button
           type="button"
           :disabled="downloadingKey !== ''"
-          class="h-8.5 px-3.5 rounded-full bg-white border border-zinc-200/90 text-[12px] font-medium text-zinc-700 hover:bg-zinc-50 disabled:opacity-60 inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
+          class="h-8 px-3.5 rounded-full bg-white border border-zinc-200/90 text-[12px] font-medium text-zinc-700 hover:bg-zinc-50 disabled:opacity-60 inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
           @click="downloadSystemFile('desktop', '/api/system/desktop-client', '知识产权管理系统.exe')"
         >
-          <Loader2 v-if="downloadingKey === 'desktop'" class="w-3.5 h-3.5 animate-spin text-[#4F46E5]" :stroke-width="1.8" />
-          <Monitor v-else class="w-3.5 h-3.5 text-[#4F46E5]" :stroke-width="1.8" />
+          <Loader2 v-if="downloadingKey === 'desktop'" class="w-3.5 h-3.5 animate-spin text-[#4F46E5]" :stroke-width="1.75" />
+          <Monitor v-else class="w-3.5 h-3.5 text-[#4F46E5]" :stroke-width="1.75" />
           <span>{{ downloadingKey === 'desktop' ? '下载中...' : '下载桌面端' }}</span>
         </button>
         <button
           type="button"
           :disabled="downloadingKey !== ''"
-          class="h-8.5 px-3.5 rounded-full bg-white border border-zinc-200/90 text-[12px] font-medium text-zinc-700 hover:bg-zinc-50 disabled:opacity-60 inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
+          class="h-8 px-3.5 rounded-full bg-white border border-zinc-200/90 text-[12px] font-medium text-zinc-700 hover:bg-zinc-50 disabled:opacity-60 inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
           @click="downloadSystemFile('bundle', '/api/system/oa-migration-bundle', '知产OA迁移热备包.zip')"
         >
-          <Loader2 v-if="downloadingKey === 'bundle'" class="w-3.5 h-3.5 animate-spin text-[#4F46E5]" :stroke-width="1.8" />
-          <Package v-else class="w-3.5 h-3.5 text-zinc-500" :stroke-width="1.8" />
+          <Loader2 v-if="downloadingKey === 'bundle'" class="w-3.5 h-3.5 animate-spin text-[#4F46E5]" :stroke-width="1.75" />
+          <Package v-else class="w-3.5 h-3.5 text-zinc-500" :stroke-width="1.75" />
           <span>{{ downloadingKey === 'bundle' ? '打包中...' : 'OA 迁移包' }}</span>
         </button>
         <button
           type="button"
           :disabled="downloadingKey !== ''"
-          class="h-8.5 px-3.5 rounded-full bg-white border border-zinc-200/90 text-[12px] font-medium text-zinc-700 hover:bg-zinc-50 disabled:opacity-60 inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
+          class="h-8 px-3.5 rounded-full bg-white border border-zinc-200/90 text-[12px] font-medium text-zinc-700 hover:bg-zinc-50 disabled:opacity-60 inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
           @click="downloadSystemFile('doc', '/api/system/oa-migration-doc', 'OA迁移技术规范.md')"
         >
-          <Loader2 v-if="downloadingKey === 'doc'" class="w-3.5 h-3.5 animate-spin text-[#4F46E5]" :stroke-width="1.8" />
-          <FileText v-else class="w-3.5 h-3.5 text-zinc-500" :stroke-width="1.8" />
+          <Loader2 v-if="downloadingKey === 'doc'" class="w-3.5 h-3.5 animate-spin text-[#4F46E5]" :stroke-width="1.75" />
+          <FileText v-else class="w-3.5 h-3.5 text-zinc-500" :stroke-width="1.75" />
           <span>{{ downloadingKey === 'doc' ? '读取中...' : 'OA 迁移文档' }}</span>
         </button>
       </div>
     </div>
 
     <div v-if="!adminRole" class="bg-white rounded-2xl border border-zinc-200/80 p-10 text-center">
-      <ShieldAlert class="w-6 h-6 text-zinc-400 mx-auto mb-2" :stroke-width="1.7" />
+      <ShieldAlert class="w-6 h-6 text-[#6E6E73] mx-auto mb-2" :stroke-width="1.75" />
       <h2 class="text-[15px] font-semibold text-[#18181B]">仅管理员可操作后台诊断、成员、同步与恢复功能</h2>
     </div>
 
@@ -49,7 +49,7 @@
           v-for="t in tabs"
           :key="t.key"
           type="button"
-          class="px-3.5 py-1.5 rounded-xl text-[12.5px] font-medium transition cursor-pointer"
+          class="px-3.5 py-1.5 rounded-xl text-[13px] font-medium transition cursor-pointer"
           :class="activeTab === t.key ? 'bg-[#4F46E5] text-white shadow-xs' : 'text-zinc-600 hover:text-[#18181B] hover:bg-zinc-100'"
           @click="switchTab(t.key)"
         >
@@ -58,7 +58,7 @@
       </div>
 
       <div v-if="loading" class="bg-white rounded-2xl border border-zinc-200/80 py-20 flex flex-col items-center justify-center gap-2 text-zinc-500">
-        <Loader2 class="w-5 h-5 animate-spin text-[#4F46E5]" :stroke-width="1.8" />
+        <Loader2 class="w-5 h-5 animate-spin text-[#4F46E5]" :stroke-width="1.75" />
         <span class="text-[13px]">正在加载后台数据...</span>
       </div>
 
@@ -88,11 +88,11 @@
 
         <div class="grid grid-cols-1 xl:grid-cols-12 gap-4">
           <section class="xl:col-span-4 bg-white rounded-2xl border border-zinc-200/80 p-5 space-y-3">
-            <h2 class="text-[14.5px] font-semibold text-[#18181B]">系统巡检</h2>
+            <h2 class="text-[14px] font-semibold text-[#18181B]">系统巡检</h2>
             <div class="space-y-2">
               <div v-for="(c, idx) in diag?.checks || []" :key="idx" class="p-3 rounded-xl bg-zinc-50 border border-zinc-100 flex items-start justify-between gap-3">
                 <div class="min-w-0">
-                  <div class="text-[12.5px] font-medium text-[#18181B]">{{ c.name }}</div>
+                  <div class="text-[13px] font-medium text-[#18181B]">{{ c.name }}</div>
                   <div class="text-[11px] text-zinc-500 mt-0.5 break-all">{{ c.detail }}</div>
                 </div>
                 <span class="shrink-0 px-2 py-0.5 rounded-full text-[11px] font-medium" :class="c.ok ? 'bg-emerald-50 text-emerald-700' : 'bg-red-50 text-red-700'">
@@ -105,11 +105,11 @@
           <section class="xl:col-span-8 bg-white rounded-2xl border border-zinc-200/80 p-5 space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="flex items-baseline gap-2">
-                <h2 class="text-[14.5px] font-semibold text-[#18181B]">数据库快照与恢复</h2>
-                <span class="text-[11.5px] text-zinc-400 num-tabular">{{ backups.length }} 份 · {{ formatKb(backupTotalSize) }}</span>
+                <h2 class="text-[14px] font-semibold text-[#18181B]">数据库快照与恢复</h2>
+                <span class="text-[12px] text-[#6E6E73] num-tabular">{{ backups.length }} 份 · {{ formatKb(backupTotalSize) }}</span>
               </div>
-              <button type="button" :disabled="creatingBackup" class="h-8.5 px-3.5 rounded-full bg-[#4F46E5] hover:bg-[#4338CA] text-white text-[12px] font-medium inline-flex items-center gap-1.5 cursor-pointer" @click="createBackup">
-                <DatabaseBackup class="w-3.5 h-3.5" :stroke-width="1.8" />
+              <button type="button" :disabled="creatingBackup" class="h-8 px-3.5 rounded-full bg-[#4F46E5] hover:bg-[#4338CA] text-white text-[12px] font-medium inline-flex items-center gap-1.5 cursor-pointer" @click="createBackup">
+                <DatabaseBackup class="w-3.5 h-3.5" :stroke-width="1.75" />
                 <span>{{ creatingBackup ? '生成中...' : '创建快照' }}</span>
               </button>
             </div>
@@ -123,7 +123,7 @@
             </div>
 
             <div class="overflow-x-auto">
-              <table v-col-resize="'ip_admin_bak'" class="w-full text-left border-collapse text-[12px]">
+              <table v-col-resize="'8002_admin_bak'" class="w-full text-left border-collapse text-[12px]">
                 <thead>
                   <tr class="bg-zinc-50 border-b border-zinc-100 text-zinc-500 font-medium">
                     <th class="py-2 pl-2.5 pr-1.5 whitespace-nowrap">快照文件名</th>
@@ -154,7 +154,7 @@
       <template v-else-if="activeTab === 'sync'">
         <div class="grid grid-cols-1 xl:grid-cols-12 gap-4">
           <section class="xl:col-span-5 bg-white rounded-2xl border border-zinc-200/80 p-5 space-y-4">
-            <h2 class="text-[14.5px] font-semibold text-[#18181B]">内网台账同步配置</h2>
+            <h2 class="text-[14px] font-semibold text-[#18181B]">内网台账同步配置</h2>
             <div class="p-3.5 rounded-xl bg-zinc-50 border border-zinc-100 text-[12px] space-y-1.5">
               <div><span class="text-zinc-500">当前源表：</span><span class="font-medium text-[#18181B]">{{ syncState?.ledger_name || '未检测到源台账' }}</span></div>
               <div><span class="text-zinc-500">源表修改：</span><span class="num-tabular text-[#18181B]">{{ syncState?.ledger_mtime || '—' }}</span></div>
@@ -162,19 +162,19 @@
             </div>
 
             <div class="flex flex-wrap items-center gap-3">
-              <label class="inline-flex items-center gap-2 text-[12.5px] cursor-pointer">
+              <label class="inline-flex items-center gap-2 text-[13px] cursor-pointer">
                 <input v-model="syncCfg.enabled" type="checkbox" class="w-4 h-4 rounded" />
                 启用每日定时同步
               </label>
-              <input v-model="syncCfg.at" type="time" class="h-8.5 px-2.5 rounded-xl bg-zinc-50 border border-zinc-200 text-[12.5px] num-tabular" />
-              <button type="button" class="h-8.5 px-3.5 rounded-full bg-zinc-100 hover:bg-zinc-200 text-[12px] font-medium cursor-pointer" @click="saveSyncConfig">保存设置</button>
+              <input v-model="syncCfg.at" type="time" class="h-8 px-2.5 rounded-xl bg-zinc-50 border border-zinc-200 text-[13px] num-tabular" />
+              <button type="button" class="h-8 px-3.5 rounded-full bg-zinc-100 hover:bg-zinc-200 text-[12px] font-medium cursor-pointer" @click="saveSyncConfig">保存设置</button>
             </div>
 
             <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-zinc-100">
-              <button type="button" :disabled="previewingSync" class="h-9 px-4 rounded-full bg-white border border-zinc-200 text-[12.5px] font-medium hover:bg-zinc-50 cursor-pointer" @click="previewImport">
+              <button type="button" :disabled="previewingSync" class="h-9 px-4 rounded-full bg-white border border-zinc-200 text-[13px] font-medium hover:bg-zinc-50 cursor-pointer" @click="previewImport">
                 {{ previewingSync ? '比对中...' : '预览导入差异' }}
               </button>
-              <button type="button" :disabled="runningSync" class="h-9 px-4 rounded-full bg-[#4F46E5] hover:bg-[#4338CA] text-white text-[12.5px] font-medium cursor-pointer" @click="runSyncNow">
+              <button type="button" :disabled="runningSync" class="h-9 px-4 rounded-full bg-[#4F46E5] hover:bg-[#4338CA] text-white text-[13px] font-medium cursor-pointer" @click="runSyncNow">
                 {{ runningSync ? '同步中...' : '立即同步入库' }}
               </button>
             </div>
@@ -186,9 +186,9 @@
           </section>
 
           <section class="xl:col-span-7 bg-white rounded-2xl border border-zinc-200/80 p-5 space-y-3">
-            <h2 class="text-[14.5px] font-semibold text-[#18181B]">同步与回滚历史</h2>
+            <h2 class="text-[14px] font-semibold text-[#18181B]">同步与回滚历史</h2>
             <div class="overflow-x-auto">
-              <table v-col-resize="'ip_admin_sync'" class="w-full text-left border-collapse text-[12.5px]">
+              <table v-col-resize="'8002_admin_sync'" class="w-full text-left border-collapse text-[13px]">
                 <thead>
                   <tr class="bg-zinc-50 border-b border-zinc-100 text-zinc-500 font-medium">
                     <th class="py-2 pl-3 pr-2 whitespace-nowrap">时间</th>
@@ -212,10 +212,10 @@
                       <button v-if="r.status === 'ok' && r.safety && !r.reverted" type="button" class="text-red-600 hover:underline cursor-pointer" @click="undoSync(r.run_id)">
                         撤销同步
                       </button>
-                      <span v-else class="text-zinc-300">—</span>
+                      <span v-else class="text-[#6E6E73]">—</span>
                     </td>
                   </tr>
-                  <tr v-if="!(syncState?.runs || []).length"><td colspan="5" class="py-8 text-center text-zinc-400">暂无同步记录</td></tr>
+                  <tr v-if="!(syncState?.runs || []).length"><td colspan="5" class="py-8 text-center text-[#6E6E73]">暂无同步记录</td></tr>
                 </tbody>
               </table>
             </div>
@@ -227,25 +227,25 @@
       <template v-else-if="activeTab === 'users'">
         <div class="grid grid-cols-1 xl:grid-cols-12 gap-4">
           <section class="xl:col-span-4 bg-white rounded-2xl border border-zinc-200/80 p-5 space-y-4">
-            <h2 class="text-[14.5px] font-semibold text-[#18181B]">新建成员</h2>
+            <h2 class="text-[14px] font-semibold text-[#18181B]">新建成员</h2>
             <form class="space-y-2.5" @submit.prevent="createUser">
-              <input v-model.trim="newUser.display_name" type="text" required placeholder="成员姓名" class="w-full h-9 px-3 rounded-xl bg-zinc-50 border border-zinc-200 text-[12.5px]" />
-              <input v-model.trim="newUser.username" type="text" placeholder="登录账号（留空默认同姓名）" class="w-full h-9 px-3 rounded-xl bg-zinc-50 border border-zinc-200 text-[12.5px]" />
+              <input v-model.trim="newUser.display_name" type="text" required placeholder="成员姓名" class="w-full h-9 px-3 rounded-xl bg-zinc-50 border border-zinc-200 text-[13px]" />
+              <input v-model.trim="newUser.username" type="text" placeholder="登录账号（留空默认同姓名）" class="w-full h-9 px-3 rounded-xl bg-zinc-50 border border-zinc-200 text-[13px]" />
               <div class="grid grid-cols-2 gap-2">
-                <select v-model="newUser.role" class="h-9 px-2.5 rounded-xl bg-zinc-50 border border-zinc-200 text-[12.5px]">
+                <select v-model="newUser.role" class="h-9 px-2.5 rounded-xl bg-zinc-50 border border-zinc-200 text-[13px]">
                   <option value="editor">经办人</option>
                   <option value="viewer">只读成员</option>
                   <option value="admin">管理员</option>
                 </select>
                 <input v-model="newUser.password" type="password" placeholder="初始口令（可留空）" class="h-9 px-2.5 rounded-xl bg-zinc-50 border border-zinc-200 text-[12px]" />
               </div>
-              <button type="submit" class="w-full h-9 rounded-full bg-[#4F46E5] hover:bg-[#4338CA] text-white text-[12.5px] font-medium cursor-pointer">创建账号</button>
+              <button type="submit" class="w-full h-9 rounded-full bg-[#4F46E5] hover:bg-[#4338CA] text-white text-[13px] font-medium cursor-pointer">创建账号</button>
             </form>
 
             <div class="pt-3 border-t border-zinc-100 space-y-2">
-              <div class="text-[12.5px] font-semibold text-[#18181B]">批量建号（每行一个姓名）</div>
+              <div class="text-[13px] font-semibold text-[#18181B]">批量建号（每行一个姓名）</div>
               <textarea v-model="batchNames" rows="3" placeholder="张三&#10;李四" class="w-full p-2.5 rounded-xl bg-zinc-50 border border-zinc-200 text-[12px]"></textarea>
-              <button type="button" class="h-8.5 px-4 rounded-full bg-zinc-100 hover:bg-zinc-200 text-[12px] font-medium cursor-pointer" @click="createBatchUsers">批量生成经办账号</button>
+              <button type="button" class="h-8 px-4 rounded-full bg-zinc-100 hover:bg-zinc-200 text-[12px] font-medium cursor-pointer" @click="createBatchUsers">批量生成经办账号</button>
             </div>
 
             <div v-if="pwdBanner" class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-[12px] text-emerald-900 break-all">
@@ -255,11 +255,11 @@
 
           <section class="xl:col-span-8 bg-white rounded-2xl border border-zinc-200/80 p-5 space-y-3">
             <div class="flex items-center justify-between">
-              <h2 class="text-[14.5px] font-semibold text-[#18181B]">成员列表</h2>
-              <span class="text-[12px] text-zinc-400 num-tabular">{{ users.length }} 人</span>
+              <h2 class="text-[14px] font-semibold text-[#18181B]">成员列表</h2>
+              <span class="text-[12px] text-[#6E6E73] num-tabular">{{ users.length }} 人</span>
             </div>
             <div class="overflow-x-auto">
-              <table v-col-resize="'ip_admin_users'" class="w-full text-left border-collapse text-[12.5px]">
+              <table v-col-resize="'8002_admin_users'" class="w-full text-left border-collapse text-[13px]">
                 <thead>
                   <tr class="bg-zinc-50 border-b border-zinc-100 text-zinc-500 font-medium">
                     <th class="py-2 pl-3 pr-2 whitespace-nowrap">姓名 / 账号</th>
@@ -273,7 +273,7 @@
                   <tr v-for="u in users" :key="u.id" class="hover:bg-zinc-50">
                     <td class="py-2 pl-3 pr-2 whitespace-nowrap">
                       <div class="font-medium text-[#18181B]">{{ u.display_name }}</div>
-                      <div class="text-[11px] text-zinc-400 num-tabular">{{ u.username }}</div>
+                      <div class="text-[11px] text-[#6E6E73] num-tabular">{{ u.username }}</div>
                     </td>
                     <td class="py-2 px-2 whitespace-nowrap">
                       <select :value="u.role" class="h-7.5 px-2 rounded-lg bg-zinc-50 border border-zinc-200 text-[12px]" @change="updateUser(u, { role: $event.target.value })">
@@ -287,7 +287,7 @@
                         {{ u.active ? '启用' : '停用' }}
                       </button>
                     </td>
-                    <td class="py-2 px-2 text-zinc-500 text-[11.5px] num-tabular whitespace-nowrap">{{ u.last_login_at || '从未' }}</td>
+                    <td class="py-2 px-2 text-zinc-500 text-[12px] num-tabular whitespace-nowrap">{{ u.last_login_at || '从未' }}</td>
                     <td class="py-2 pl-2 pr-3 text-right whitespace-nowrap">
                       <button type="button" class="text-[12px] text-[#4F46E5] hover:underline cursor-pointer" @click="resetUserPwd(u)">重置口令</button>
                     </td>
@@ -304,16 +304,16 @@
         <div class="bg-white rounded-2xl border border-zinc-200/80 p-5 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div class="flex flex-wrap items-center gap-2">
-              <input v-model.trim="auditFilter.actor" type="text" placeholder="按操作人筛选" class="h-8.5 px-3 rounded-xl bg-zinc-50 border border-zinc-200 text-[12px]" @keyup.enter="loadAudit" />
-              <input v-model.trim="auditFilter.action" type="text" placeholder="动作筛选" class="h-8.5 px-3 rounded-xl bg-zinc-50 border border-zinc-200 text-[12px]" @keyup.enter="loadAudit" />
-              <button type="button" class="h-8.5 px-3.5 rounded-full bg-zinc-100 hover:bg-zinc-200 text-[12px] font-medium cursor-pointer" @click="loadAudit">查询</button>
+              <input v-model.trim="auditFilter.actor" type="text" placeholder="按操作人筛选" class="h-8 px-3 rounded-xl bg-zinc-50 border border-zinc-200 text-[12px]" @keyup.enter="loadAudit" />
+              <input v-model.trim="auditFilter.action" type="text" placeholder="动作筛选" class="h-8 px-3 rounded-xl bg-zinc-50 border border-zinc-200 text-[12px]" @keyup.enter="loadAudit" />
+              <button type="button" class="h-8 px-3.5 rounded-full bg-zinc-100 hover:bg-zinc-200 text-[12px] font-medium cursor-pointer" @click="loadAudit">查询</button>
             </div>
             <div class="flex items-center gap-2">
-              <button type="button" class="h-8.5 px-3.5 rounded-full bg-white border border-zinc-200 hover:bg-zinc-50 text-[12px] font-medium text-zinc-700 inline-flex items-center gap-1.5 cursor-pointer" @click="printAuditLogs">
-                <Printer class="w-3.5 h-3.5" :stroke-width="1.8" />
+              <button type="button" class="h-8 px-3.5 rounded-full bg-white border border-zinc-200 hover:bg-zinc-50 text-[12px] font-medium text-zinc-700 inline-flex items-center gap-1.5 cursor-pointer" @click="printAuditLogs">
+                <Printer class="w-3.5 h-3.5" :stroke-width="1.75" />
                 <span>打印日志</span>
               </button>
-              <button type="button" class="h-8.5 px-4 rounded-full bg-[#4F46E5] text-white text-[12px] font-medium cursor-pointer" @click="verifyAuditChain">校验防篡改哈希链</button>
+              <button type="button" class="h-8 px-4 rounded-full bg-[#4F46E5] text-white text-[12px] font-medium cursor-pointer" @click="verifyAuditChain">校验防篡改哈希链</button>
             </div>
           </div>
 
@@ -322,7 +322,7 @@
           </div>
 
           <div class="overflow-x-auto">
-            <table v-col-resize="'ip_admin_audit'" class="w-full text-left border-collapse text-[12.5px]">
+            <table v-col-resize="'8002_admin_audit'" class="w-full text-left border-collapse text-[13px]">
               <thead>
                 <tr class="bg-zinc-50 border-b border-zinc-100 text-zinc-500 font-medium">
                   <th class="py-2 pl-3 pr-2 whitespace-nowrap">时间</th>
@@ -338,7 +338,7 @@
                   <td class="py-2 px-2 font-medium text-[#18181B] whitespace-nowrap">{{ a.actor_name }}</td>
                   <td class="py-2 px-2 text-zinc-600 whitespace-nowrap">{{ a.action }} / {{ a.entity }}</td>
                   <td class="py-2 px-2 text-zinc-700 max-w-[460px] truncate" :title="a.summary">{{ a.summary }}</td>
-                  <td class="py-2 pl-2 pr-3 text-right text-zinc-400 num-tabular whitespace-nowrap">{{ a.ip || '—' }}</td>
+                  <td class="py-2 pl-2 pr-3 text-right text-[#6E6E73] num-tabular whitespace-nowrap">{{ a.ip || '—' }}</td>
                 </tr>
               </tbody>
             </table>
@@ -351,8 +351,8 @@
         <div class="grid grid-cols-1 xl:grid-cols-12 gap-4">
           <section class="xl:col-span-6 bg-white rounded-2xl border border-zinc-200/80 p-5 space-y-4">
             <div class="flex items-center justify-between">
-              <h2 class="text-[14.5px] font-semibold text-[#18181B]">字段词典维护</h2>
-              <span class="text-[12px] text-zinc-400 num-tabular">{{ dictDomainsList.length }} 类字段</span>
+              <h2 class="text-[14px] font-semibold text-[#18181B]">字段词典维护</h2>
+              <span class="text-[12px] text-[#6E6E73] num-tabular">{{ dictDomainsList.length }} 类字段</span>
             </div>
 
             <div class="flex flex-wrap gap-1.5">
@@ -369,8 +369,8 @@
             </div>
 
             <div class="flex items-center gap-2">
-              <input v-model.trim="newDictVal" type="text" placeholder="新增词条值" class="flex-1 min-w-[140px] h-9 px-3 rounded-xl bg-zinc-50 border border-zinc-200 text-[12.5px]" @keyup.enter="addDictVal" />
-              <button type="button" class="h-9 px-4 rounded-full bg-[#4F46E5] hover:bg-[#4338CA] text-white text-[12.5px] font-medium whitespace-nowrap cursor-pointer" @click="addDictVal">添加</button>
+              <input v-model.trim="newDictVal" type="text" placeholder="新增词条值" class="flex-1 min-w-[140px] h-9 px-3 rounded-xl bg-zinc-50 border border-zinc-200 text-[13px]" @keyup.enter="addDictVal" />
+              <button type="button" class="h-9 px-4 rounded-full bg-[#4F46E5] hover:bg-[#4338CA] text-white text-[13px] font-medium whitespace-nowrap cursor-pointer" @click="addDictVal">添加</button>
             </div>
 
             <div class="flex flex-wrap gap-1.5 max-h-[280px] overflow-y-auto pt-1">
@@ -388,51 +388,51 @@
                   @click="delDictVal(val)"
                 >×</button>
               </span>
-              <div v-if="!(dictData?.values?.[dictDomain] || []).length" class="w-full py-6 text-center text-[12px] text-zinc-400">该字段暂无词条</div>
+              <div v-if="!(dictData?.values?.[dictDomain] || []).length" class="w-full py-6 text-center text-[12px] text-[#6E6E73]">该字段暂无词条</div>
             </div>
           </section>
 
           <section class="xl:col-span-6 bg-white rounded-2xl border border-zinc-200/80 p-5 space-y-4">
-            <h2 class="text-[14.5px] font-semibold text-[#18181B]">法定期限计算参数</h2>
+            <h2 class="text-[14px] font-semibold text-[#18181B]">法定期限计算参数</h2>
             <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-[12px]">
               <div>
                 <label class="block text-zinc-500 mb-1">续展窗口(月)</label>
-                <input v-model.number="ipSettings.renew_window_months" type="number" class="w-full h-9 px-3 rounded-xl bg-zinc-50 border border-zinc-200 text-[12.5px] num-tabular" />
+                <input v-model.number="ipSettings.renew_window_months" type="number" class="w-full h-9 px-3 rounded-xl bg-zinc-50 border border-zinc-200 text-[13px] num-tabular" />
               </div>
               <div>
                 <label class="block text-zinc-500 mb-1">宽展期(月)</label>
-                <input v-model.number="ipSettings.grace_months" type="number" class="w-full h-9 px-3 rounded-xl bg-zinc-50 border border-zinc-200 text-[12.5px] num-tabular" />
+                <input v-model.number="ipSettings.grace_months" type="number" class="w-full h-9 px-3 rounded-xl bg-zinc-50 border border-zinc-200 text-[13px] num-tabular" />
               </div>
               <div>
                 <label class="block text-zinc-500 mb-1">撤三满年限</label>
-                <input v-model.number="ipSettings.nonuse_years" type="number" class="w-full h-9 px-3 rounded-xl bg-zinc-50 border border-zinc-200 text-[12.5px] num-tabular" />
+                <input v-model.number="ipSettings.nonuse_years" type="number" class="w-full h-9 px-3 rounded-xl bg-zinc-50 border border-zinc-200 text-[13px] num-tabular" />
               </div>
               <div>
                 <label class="block text-zinc-500 mb-1">外观专利新制(年)</label>
-                <input v-model.number="ipSettings.design_term_new" type="number" class="w-full h-9 px-3 rounded-xl bg-zinc-50 border border-zinc-200 text-[12.5px] num-tabular" />
+                <input v-model.number="ipSettings.design_term_new" type="number" class="w-full h-9 px-3 rounded-xl bg-zinc-50 border border-zinc-200 text-[13px] num-tabular" />
               </div>
               <div>
                 <label class="block text-zinc-500 mb-1">外观专利旧制(年)</label>
-                <input v-model.number="ipSettings.design_term_old" type="number" class="w-full h-9 px-3 rounded-xl bg-zinc-50 border border-zinc-200 text-[12.5px] num-tabular" />
+                <input v-model.number="ipSettings.design_term_old" type="number" class="w-full h-9 px-3 rounded-xl bg-zinc-50 border border-zinc-200 text-[13px] num-tabular" />
               </div>
               <div>
                 <label class="block text-zinc-500 mb-1">发明专利(年)</label>
-                <input v-model.number="ipSettings.invention_term" type="number" class="w-full h-9 px-3 rounded-xl bg-zinc-50 border border-zinc-200 text-[12.5px] num-tabular" />
+                <input v-model.number="ipSettings.invention_term" type="number" class="w-full h-9 px-3 rounded-xl bg-zinc-50 border border-zinc-200 text-[13px] num-tabular" />
               </div>
               <div>
                 <label class="block text-zinc-500 mb-1">实用新型(年)</label>
-                <input v-model.number="ipSettings.utility_term" type="number" class="w-full h-9 px-3 rounded-xl bg-zinc-50 border border-zinc-200 text-[12.5px] num-tabular" />
+                <input v-model.number="ipSettings.utility_term" type="number" class="w-full h-9 px-3 rounded-xl bg-zinc-50 border border-zinc-200 text-[13px] num-tabular" />
               </div>
             </div>
             <div>
-              <button type="button" class="h-9 px-4 rounded-full bg-[#4F46E5] hover:bg-[#4338CA] text-white text-[12.5px] font-medium whitespace-nowrap cursor-pointer" @click="saveIpSettings">保存期限参数</button>
+              <button type="button" class="h-9 px-4 rounded-full bg-[#4F46E5] hover:bg-[#4338CA] text-white text-[13px] font-medium whitespace-nowrap cursor-pointer" @click="saveIpSettings">保存期限参数</button>
             </div>
           </section>
         </div>
       </template>
     </template>
 
-    <div class="pt-2 text-center text-[11.5px] text-zinc-400">
+    <div class="pt-2 text-center text-[12px] text-[#6E6E73]">
       © 2026 示例科技有限公司 · 内部专有软件系统 · 严禁外传
     </div>
   </div>

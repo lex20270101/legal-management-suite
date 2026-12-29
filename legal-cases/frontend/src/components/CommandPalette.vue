@@ -13,13 +13,13 @@
           aria-label="全局检索"
         >
           <div class="flex items-center gap-3 px-4 h-14 border-b border-[#EFEFF4]">
-            <Search class="w-[18px] h-[18px] text-[#6E6E73] shrink-0" :stroke-width="1.7" />
+            <Search class="w-[18px] h-[18px] text-[#6E6E73] shrink-0" :stroke-width="1.75" />
             <input
               ref="inputRef"
               v-model="query"
               type="text"
               placeholder="搜索案号、当事人、案由、承办人，或输入模块名跳转..."
-              class="flex-1 bg-transparent text-[14.5px] text-[#111111] placeholder:text-[#9CA3AF] focus:outline-none"
+              class="flex-1 bg-transparent text-[14px] text-[#111111] placeholder:text-[#6E6E73] focus:outline-none"
               @keydown="onKeydown"
             />
             <button
@@ -30,32 +30,32 @@
             >
               清空
             </button>
-            <kbd class="px-2 py-0.5 text-[11px] font-medium text-[#8E8E93] bg-[#F5F5F7] border border-[#E5E7EB] rounded-md">
+            <kbd class="px-2 py-0.5 text-[11px] font-medium text-[#6E6E73] bg-[#F5F5F7] border border-[#E5E7EB] rounded-md">
               ESC
             </kbd>
           </div>
 
           <div ref="listRef" class="max-h-[400px] overflow-y-auto p-3 space-y-3">
             <div v-if="loading" class="py-8 flex items-center justify-center gap-2 text-[13px] text-[#6E6E73]">
-              <Loader2 class="w-4 h-4 animate-spin" :stroke-width="1.7" />
+              <Loader2 class="w-4 h-4 animate-spin" :stroke-width="1.75" />
               <span>正在检索案件...</span>
             </div>
 
             <template v-else>
               <div v-if="results.length">
-                <div class="px-2 pb-1.5 text-[11px] font-medium text-[#8E8E93]">匹配案件</div>
+                <div class="px-2 pb-1.5 text-[11px] font-medium text-[#6E6E73]">匹配案件</div>
                 <button
                   v-for="(c, idx) in results"
                   :key="c.id"
                   :data-cmdk-idx="idx"
                   type="button"
-                  class="w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-[12px] text-left transition cursor-pointer"
+                  class="w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-[10px] text-left transition cursor-pointer"
                   :class="activeIndex === idx ? 'bg-[#EFEFF4] ring-1 ring-[#D1D5DB]' : 'hover:bg-[#F5F5F7]'"
                   @mouseenter="activeIndex = idx"
                   @click="pickCase(c)"
                 >
                   <div class="min-w-0">
-                    <div class="text-[13.5px] font-medium text-[#111111] truncate">
+                    <div class="text-[14px] font-medium text-[#111111] truncate">
                       {{ c.case_no || `序号 #${c.legacy_no || c.id}` }} · {{ c.cause || c.case_type || '诉讼案件' }}
                     </div>
                     <div class="text-[12px] text-[#6E6E73] truncate num-tabular">
@@ -74,10 +74,10 @@
 
               <div v-if="!query.trim() && recentCases.length">
                 <div class="flex items-center justify-between px-2 pb-1.5">
-                  <span class="text-[11px] font-medium text-[#8E8E93]">最近访问</span>
+                  <span class="text-[11px] font-medium text-[#6E6E73]">最近访问</span>
                   <button
                     type="button"
-                    class="text-[11px] text-[#8E8E93] hover:text-[#111111] cursor-pointer"
+                    class="text-[11px] text-[#6E6E73] hover:text-[#111111] cursor-pointer"
                     @click="clearRecent"
                   >
                     清除记录
@@ -88,18 +88,18 @@
                   :key="`recent-${c.id}`"
                   :data-cmdk-idx="idx"
                   type="button"
-                  class="w-full flex items-center justify-between gap-3 px-3 py-2 rounded-[12px] text-left transition cursor-pointer"
+                  class="w-full flex items-center justify-between gap-3 px-3 py-2 rounded-[10px] text-left transition cursor-pointer"
                   :class="activeIndex === idx ? 'bg-[#EFEFF4] ring-1 ring-[#D1D5DB]' : 'hover:bg-[#F5F5F7]'"
                   @mouseenter="activeIndex = idx"
                   @click="pickCase(c)"
                 >
                   <div class="flex items-center gap-2.5 min-w-0">
-                    <Clock class="w-3.5 h-3.5 text-[#8E8E93] shrink-0" :stroke-width="1.7" />
+                    <Clock class="w-3.5 h-3.5 text-[#6E6E73] shrink-0" :stroke-width="1.75" />
                     <div class="min-w-0">
                       <div class="text-[13px] font-medium text-[#111111] truncate">
                         {{ c.title }}
                       </div>
-                      <div class="text-[11.5px] text-[#6E6E73] truncate num-tabular">
+                      <div class="text-[12px] text-[#6E6E73] truncate num-tabular">
                         {{ c.subtitle }}
                       </div>
                     </div>
@@ -111,19 +111,19 @@
               </div>
 
               <div v-if="filteredNavs.length">
-                <div class="px-2 pb-1.5 text-[11px] font-medium text-[#8E8E93]">快捷导航</div>
+                <div class="px-2 pb-1.5 text-[11px] font-medium text-[#6E6E73]">快捷导航</div>
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
                   <button
                     v-for="(nav, nIdx) in filteredNavs"
                     :key="nav.key"
                     :data-cmdk-idx="navBaseIndex + nIdx"
                     type="button"
-                    class="flex items-center gap-2 px-3 py-2.5 rounded-[12px] text-[13px] font-medium text-[#111111] transition cursor-pointer press-detent"
+                    class="flex items-center gap-2 px-3 py-2.5 rounded-[10px] text-[13px] font-medium text-[#111111] transition cursor-pointer press-detent"
                     :class="activeIndex === navBaseIndex + nIdx ? 'bg-[#E5E7EB]/90 ring-1 ring-[#D1D5DB]' : 'bg-[#F9FAFB] hover:bg-[#EFEFF4]'"
                     @mouseenter="activeIndex = navBaseIndex + nIdx"
                     @click="pickNav(nav.key)"
                   >
-                    <component :is="nav.icon" class="w-4 h-4 text-[#6E6E73] shrink-0" :stroke-width="1.7" />
+                    <component :is="nav.icon" class="w-4 h-4 text-[#6E6E73] shrink-0" :stroke-width="1.75" />
                     <span class="truncate">{{ nav.label }}</span>
                   </button>
                 </div>
@@ -131,7 +131,7 @@
             </template>
           </div>
 
-          <div class="flex items-center justify-between px-4 py-2 bg-[#F9FAFB] border-t border-[#EFEFF4] text-[11px] text-[#8E8E93]">
+          <div class="flex items-center justify-between px-4 py-2 bg-[#F9FAFB] border-t border-[#EFEFF4] text-[11px] text-[#6E6E73]">
             <div class="flex items-center gap-3">
               <span><kbd class="px-1.5 py-0.5 bg-white border border-[#E5E7EB] rounded text-[10px]">↑</kbd> <kbd class="px-1.5 py-0.5 bg-white border border-[#E5E7EB] rounded text-[10px]">↓</kbd> 选择</span>
               <span><kbd class="px-1.5 py-0.5 bg-white border border-[#E5E7EB] rounded text-[10px]">↵</kbd> 打开</span>

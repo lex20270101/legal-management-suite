@@ -7,10 +7,10 @@
       <div class="flex items-center gap-2.5">
         <button
           type="button"
-          class="h-9 px-3.5 rounded-full bg-white border border-[#E5E7EB] text-[12.5px] font-medium text-[#374151] hover:bg-zinc-50 inline-flex items-center gap-1.5 cursor-pointer"
+          class="h-8 px-3.5 rounded-full bg-white border border-[#E5E7EB] text-[13px] font-medium text-[#374151] hover:bg-zinc-50 inline-flex items-center gap-1.5 cursor-pointer"
           @click="printFeesTab"
         >
-          <Printer class="w-3.5 h-3.5" :stroke-width="1.8" />
+          <Printer class="w-3.5 h-3.5" :stroke-width="1.75" />
           <span>打印</span>
         </button>
         <div class="inline-flex items-center p-1 rounded-full bg-[#ECEEF2] border border-[#E5E7EB]">
@@ -18,7 +18,7 @@
             v-for="t in tabs"
             :key="t.key"
             type="button"
-            class="px-3.5 py-1 rounded-full text-[12.5px] font-medium transition cursor-pointer"
+            class="px-3.5 py-1 rounded-full text-[13px] font-medium transition cursor-pointer"
             :class="tab === t.key ? 'bg-[#4F46E5] text-white' : 'text-[#6E6E73] hover:text-[#111111]'"
             @click="tab = t.key"
           >
@@ -29,10 +29,10 @@
         <button
           v-if="editable"
           type="button"
-          class="h-9 px-4 rounded-full bg-[#4F46E5] hover:bg-[#4338CA] text-white text-[12.5px] font-medium inline-flex items-center gap-1.5 press-detent cursor-pointer"
+          class="h-8 px-4 rounded-full bg-[#4F46E5] hover:bg-[#4338CA] text-white text-[13px] font-medium inline-flex items-center gap-1.5 press-detent cursor-pointer"
           @click="openModal(null)"
         >
-          <Plus class="w-3.5 h-3.5" :stroke-width="1.9" />
+          <Plus class="w-3.5 h-3.5" :stroke-width="1.75" />
           <span>新建{{ tabLabel }}</span>
         </button>
       </div>
@@ -42,18 +42,18 @@
       <div class="text-[13px] text-[#6E6E73] num-tabular">
         累计费用：<strong class="text-[18px] text-[#111111] ml-1">¥{{ Number(feesTotal).toLocaleString('zh-CN', { maximumFractionDigits: 2 }) }}</strong>
       </div>
-      <span class="text-[12px] text-[#8E8E93] num-tabular">共 {{ fees.length }} 笔记录</span>
+      <span class="text-[12px] text-[#6E6E73] num-tabular">共 {{ fees.length }} 笔记录</span>
     </div>
 
     <div v-if="loading" class="apple-card py-20 flex flex-col items-center justify-center gap-2 text-[#6E6E73]">
-      <Loader2 class="w-5 h-5 animate-spin text-[#007AFF]" :stroke-width="1.8" />
+      <Loader2 class="w-5 h-5 animate-spin text-[#4F46E5]" :stroke-width="1.75" />
       <span class="text-[13px]">正在加载数据...</span>
     </div>
 
     <!-- Fees -->
     <div v-else-if="tab === 'fees'" class="apple-card overflow-hidden">
       <div class="overflow-x-auto">
-        <table v-col-resize="'ip_fees'" class="w-full text-left border-collapse">
+        <table v-col-resize="'8002_fees'" class="w-full text-left border-collapse">
           <thead>
             <tr class="bg-[#F9FAFB] border-b border-[#EFEFF4] text-[12px] font-medium text-[#6E6E73]">
               <th class="py-3 pl-5 pr-3 whitespace-nowrap">费用类别</th>
@@ -71,22 +71,22 @@
                 <button
                   v-if="f.asset_id"
                   type="button"
-                  class="text-[#007AFF] hover:underline truncate block max-w-full cursor-pointer"
+                  class="text-[#4F46E5] hover:underline truncate block max-w-full cursor-pointer"
                   @click="$emit('open-asset', f.asset_id)"
                 >
                   {{ f.asset_name || `资产 #${f.asset_id}` }}
                 </button>
-                <span v-else class="text-[#8E8E93]">{{ f.remark || '—' }}</span>
+                <span v-else class="text-[#6E6E73]">{{ f.remark || '—' }}</span>
               </td>
               <td class="py-3 px-3 font-semibold text-[#111111] num-tabular">¥{{ Number(f.amount || 0).toLocaleString('zh-CN') }}</td>
               <td class="py-3 px-3 text-[#4B5563]">{{ f.payer || '—' }} {{ f.agency ? `· ${f.agency}` : '' }}</td>
               <td class="py-3 px-3 text-[#6E6E73] num-tabular">{{ formatDate(f.pay_date) }}</td>
               <td v-if="editable" class="py-3 pl-3 pr-5 text-right whitespace-nowrap">
-                <button type="button" class="text-[12px] text-[#007AFF] hover:underline mr-3 cursor-pointer" @click="openModal(f)">编辑</button>
+                <button type="button" class="text-[12px] text-[#4F46E5] hover:underline mr-3 cursor-pointer" @click="openModal(f)">编辑</button>
                 <button type="button" class="text-[12px] text-[#B42318] hover:underline cursor-pointer" @click="handleDelete(f, 'fees')">删除</button>
               </td>
             </tr>
-            <tr v-if="!fees.length"><td colspan="6" class="py-12 text-center text-[#8E8E93]">暂无费用记录</td></tr>
+            <tr v-if="!fees.length"><td colspan="6" class="py-12 text-center text-[#6E6E73]">暂无费用记录</td></tr>
           </tbody>
         </table>
       </div>
@@ -98,14 +98,14 @@
         <div class="flex items-start justify-between gap-2">
           <div class="text-[15px] font-semibold text-[#111111]">{{ ag.name }}</div>
           <div v-if="editable" class="flex gap-2 shrink-0 text-[12px]">
-            <button type="button" class="text-[#007AFF] hover:underline cursor-pointer" @click="openModal(ag)">编辑</button>
+            <button type="button" class="text-[#4F46E5] hover:underline cursor-pointer" @click="openModal(ag)">编辑</button>
             <button type="button" class="text-[#B42318] hover:underline cursor-pointer" @click="handleDelete(ag, 'agencies')">删除</button>
           </div>
         </div>
-        <div class="text-[12.5px] text-[#6E6E73] num-tabular">
+        <div class="text-[13px] text-[#6E6E73] num-tabular">
           联系人：{{ ag.contact || '—' }} · 电话：{{ ag.phone || '—' }}
         </div>
-        <div v-if="ag.remark" class="text-[12px] text-[#8E8E93]">{{ ag.remark }}</div>
+        <div v-if="ag.remark" class="text-[12px] text-[#6E6E73]">{{ ag.remark }}</div>
       </div>
     </div>
 
@@ -115,14 +115,14 @@
         <div class="flex items-start justify-between gap-2">
           <div class="text-[15px] font-semibold text-[#111111]">{{ en.name }}</div>
           <div v-if="editable" class="flex gap-2 shrink-0 text-[12px]">
-            <button type="button" class="text-[#007AFF] hover:underline cursor-pointer" @click="openModal(en)">编辑</button>
+            <button type="button" class="text-[#4F46E5] hover:underline cursor-pointer" @click="openModal(en)">编辑</button>
             <button type="button" class="text-[#B42318] hover:underline cursor-pointer" @click="handleDelete(en, 'entities')">删除</button>
           </div>
         </div>
-        <div class="text-[12.5px] text-[#6E6E73]">
+        <div class="text-[13px] text-[#6E6E73]">
           简称：{{ en.short_name || '—' }} · 法域：{{ en.region || '中国大陆' }}
         </div>
-        <div v-if="en.remark" class="text-[12px] text-[#8E8E93]">{{ en.remark }}</div>
+        <div v-if="en.remark" class="text-[12px] text-[#6E6E73]">{{ en.remark }}</div>
       </div>
     </div>
 
@@ -133,14 +133,14 @@
           <div class="px-6 py-4 border-b border-[#EFEFF4] flex items-center justify-between">
             <h2 class="text-[16px] font-semibold">{{ editTarget ? '编辑' : '新建' }}{{ tabLabel }}</h2>
             <button type="button" class="w-8 h-8 rounded-full hover:bg-[#F5F5F7] flex items-center justify-center cursor-pointer" @click="modalOpen = false">
-              <X class="w-4 h-4" :stroke-width="1.8" />
+              <X class="w-4 h-4" :stroke-width="1.75" />
             </button>
           </div>
           <form class="p-6 space-y-4" @submit.prevent="handleSave">
             <div v-if="tab === 'fees'" class="grid grid-cols-2 gap-4">
               <div>
                 <label class="block text-[12px] font-medium text-[#6E6E73] mb-1">费用类别</label>
-                <select v-model="feeForm.category" class="w-full h-10 px-3 rounded-[12px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px]">
+                <select v-model="feeForm.category" class="w-full h-10 px-3 rounded-[10px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px]">
                   <option value="官费">官费</option>
                   <option value="代理费">代理费</option>
                   <option value="续展费">续展费</option>
@@ -151,61 +151,61 @@
               </div>
               <div>
                 <label class="block text-[12px] font-medium text-[#6E6E73] mb-1">金额 (元) *</label>
-                <input v-model.number="feeForm.amount" type="number" step="0.01" required class="w-full h-10 px-3 rounded-[12px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px] num-tabular" />
+                <input v-model.number="feeForm.amount" type="number" step="0.01" required class="w-full h-10 px-3 rounded-[10px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px] num-tabular" />
               </div>
               <div>
                 <label class="block text-[12px] font-medium text-[#6E6E73] mb-1">支付日期</label>
-                <input v-model="feeForm.pay_date" type="date" class="w-full h-10 px-3 rounded-[12px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px]" />
+                <input v-model="feeForm.pay_date" type="date" class="w-full h-10 px-3 rounded-[10px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px]" />
               </div>
               <div>
                 <label class="block text-[12px] font-medium text-[#6E6E73] mb-1">付款主体</label>
-                <input v-model.trim="feeForm.payer" type="text" class="w-full h-10 px-3 rounded-[12px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px]" />
+                <input v-model.trim="feeForm.payer" type="text" class="w-full h-10 px-3 rounded-[10px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px]" />
               </div>
               <div class="col-span-2">
                 <label class="block text-[12px] font-medium text-[#6E6E73] mb-1">备注</label>
-                <input v-model.trim="feeForm.remark" type="text" class="w-full h-10 px-3 rounded-[12px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px]" />
+                <input v-model.trim="feeForm.remark" type="text" class="w-full h-10 px-3 rounded-[10px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px]" />
               </div>
             </div>
 
             <div v-else-if="tab === 'agencies'" class="space-y-3">
               <div>
                 <label class="block text-[12px] font-medium text-[#6E6E73] mb-1">机构名称 *</label>
-                <input v-model.trim="agForm.name" type="text" required class="w-full h-10 px-3 rounded-[12px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px]" />
+                <input v-model.trim="agForm.name" type="text" required class="w-full h-10 px-3 rounded-[10px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px]" />
               </div>
               <div class="grid grid-cols-2 gap-3">
                 <div>
                   <label class="block text-[12px] font-medium text-[#6E6E73] mb-1">联系人</label>
-                  <input v-model.trim="agForm.contact" type="text" class="w-full h-10 px-3 rounded-[12px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px]" />
+                  <input v-model.trim="agForm.contact" type="text" class="w-full h-10 px-3 rounded-[10px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px]" />
                 </div>
                 <div>
                   <label class="block text-[12px] font-medium text-[#6E6E73] mb-1">联系电话</label>
-                  <input v-model.trim="agForm.phone" type="text" class="w-full h-10 px-3 rounded-[12px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px]" />
+                  <input v-model.trim="agForm.phone" type="text" class="w-full h-10 px-3 rounded-[10px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px]" />
                 </div>
               </div>
               <div>
                 <label class="block text-[12px] font-medium text-[#6E6E73] mb-1">备注</label>
-                <input v-model.trim="agForm.remark" type="text" class="w-full h-10 px-3 rounded-[12px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px]" />
+                <input v-model.trim="agForm.remark" type="text" class="w-full h-10 px-3 rounded-[10px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px]" />
               </div>
             </div>
 
             <div v-else class="space-y-3">
               <div>
                 <label class="block text-[12px] font-medium text-[#6E6E73] mb-1">主体名称 *</label>
-                <input v-model.trim="enForm.name" type="text" required class="w-full h-10 px-3 rounded-[12px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px]" />
+                <input v-model.trim="enForm.name" type="text" required class="w-full h-10 px-3 rounded-[10px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px]" />
               </div>
               <div class="grid grid-cols-2 gap-3">
                 <div>
                   <label class="block text-[12px] font-medium text-[#6E6E73] mb-1">简称</label>
-                  <input v-model.trim="enForm.short_name" type="text" class="w-full h-10 px-3 rounded-[12px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px]" />
+                  <input v-model.trim="enForm.short_name" type="text" class="w-full h-10 px-3 rounded-[10px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px]" />
                 </div>
                 <div>
                   <label class="block text-[12px] font-medium text-[#6E6E73] mb-1">地区</label>
-                  <input v-model.trim="enForm.region" type="text" class="w-full h-10 px-3 rounded-[12px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px]" />
+                  <input v-model.trim="enForm.region" type="text" class="w-full h-10 px-3 rounded-[10px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px]" />
                 </div>
               </div>
               <div>
                 <label class="block text-[12px] font-medium text-[#6E6E73] mb-1">备注</label>
-                <input v-model.trim="enForm.remark" type="text" class="w-full h-10 px-3 rounded-[12px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px]" />
+                <input v-model.trim="enForm.remark" type="text" class="w-full h-10 px-3 rounded-[10px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px]" />
               </div>
             </div>
 

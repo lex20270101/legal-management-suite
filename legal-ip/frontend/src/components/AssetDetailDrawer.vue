@@ -6,11 +6,11 @@
       @click.self="$emit('close')"
     >
       <Transition name="drawer-slide" appear>
-        <aside class="w-full max-w-[660px] h-full bg-white border border-[#E5E7EB] rounded-[22px] shadow-[0_24px_70px_-20px_rgba(17,17,17,0.22)] flex flex-col overflow-hidden">
+        <aside class="w-full max-w-[660px] h-full bg-white border border-[#E5E7EB] rounded-[20px] shadow-[0_24px_70px_-20px_rgba(17,17,17,0.22)] flex flex-col overflow-hidden">
           <!-- Header -->
           <div class="flex items-center justify-between gap-3 px-6 py-4 border-b border-[#EFEFF4] shrink-0">
             <div class="flex items-center gap-2.5 min-w-0">
-              <span class="w-2 h-2 rounded-full bg-[#007AFF] shrink-0"></span>
+              <span class="w-2 h-2 rounded-full bg-[#4F46E5] shrink-0"></span>
               <h2 class="text-[16px] font-semibold text-[#111111] truncate">
                 {{ detail?.asset?.name || '资产详情' }}
               </h2>
@@ -23,7 +23,7 @@
                 class="h-8 px-3 rounded-full bg-[#F5F5F7] hover:bg-[#ECEEF2] text-[12px] font-medium text-[#111111] inline-flex items-center gap-1.5 press-detent cursor-pointer"
                 @click="printAssetDossierA4(detail)"
               >
-                <Printer class="w-3.5 h-3.5" :stroke-width="1.7" />
+                <Printer class="w-3.5 h-3.5" :stroke-width="1.75" />
                 <span>打印</span>
               </button>
               <template v-if="editable && detail?.asset">
@@ -32,7 +32,7 @@
                   class="h-8 px-3 rounded-full bg-[#F5F5F7] hover:bg-[#ECEEF2] text-[12px] font-medium text-[#111111] inline-flex items-center gap-1.5 press-detent cursor-pointer"
                   @click="$emit('edit', detail.asset)"
                 >
-                  <Pencil class="w-3.5 h-3.5" :stroke-width="1.7" />
+                  <Pencil class="w-3.5 h-3.5" :stroke-width="1.75" />
                   <span>编辑</span>
                 </button>
                 <button
@@ -41,7 +41,7 @@
                   class="h-8 px-3 rounded-full bg-[#FEF3F2] hover:bg-[#FEE4E2] text-[12px] font-medium text-[#B42318] inline-flex items-center gap-1.5 press-detent cursor-pointer"
                   @click="handleDeleteAsset"
                 >
-                  <Trash2 class="w-3.5 h-3.5" :stroke-width="1.7" />
+                  <Trash2 class="w-3.5 h-3.5" :stroke-width="1.75" />
                   <span>{{ deleting ? '删除中' : '删除' }}</span>
                 </button>
               </template>
@@ -50,7 +50,7 @@
                 class="w-8 h-8 rounded-full hover:bg-[#F5F5F7] flex items-center justify-center text-[#6E6E73] hover:text-[#111111] transition cursor-pointer press-detent"
                 @click="$emit('close')"
               >
-                <X class="w-4 h-4" :stroke-width="1.8" />
+                <X class="w-4 h-4" :stroke-width="1.75" />
               </button>
             </div>
           </div>
@@ -73,43 +73,43 @@
           <!-- Body -->
           <div class="flex-1 overflow-y-auto px-6 py-5 space-y-5">
             <div v-if="loading" class="py-16 flex flex-col items-center justify-center gap-2.5 text-[#6E6E73]">
-              <Loader2 class="w-5 h-5 animate-spin text-[#007AFF]" :stroke-width="1.8" />
+              <Loader2 class="w-5 h-5 animate-spin text-[#4F46E5]" :stroke-width="1.75" />
               <span class="text-[13px]">正在加载资产档案...</span>
             </div>
 
-            <div v-else-if="errorMsg" class="p-4 rounded-[14px] bg-[#FEF3F2] border border-[#FECDCA] text-[13px] text-[#B42318]">
+            <div v-else-if="errorMsg" class="p-4 rounded-2xl bg-[#FEF3F2] border border-[#FECDCA] text-[13px] text-[#B42318]">
               {{ errorMsg }}
             </div>
 
             <template v-else-if="detail?.asset">
               <!-- Tab 1: 基础档案 -->
               <template v-if="activeTab === 'basic'">
-                <div class="flex items-start gap-4 p-4 rounded-[16px] bg-[#F9FAFB] border border-[#EFEFF4]">
-                  <div class="relative group w-20 h-20 rounded-[14px] bg-white border border-[#E5E7EB] flex items-center justify-center overflow-hidden shrink-0">
+                <div class="flex items-start gap-4 p-4 rounded-2xl bg-[#F9FAFB] border border-[#EFEFF4]">
+                  <div class="relative group w-20 h-20 rounded-2xl bg-white border border-[#E5E7EB] flex items-center justify-center overflow-hidden shrink-0">
                     <img v-if="detail.asset.image_url" :src="detail.asset.image_url" :alt="detail.asset.name" class="w-full h-full object-contain p-1.5" />
-                    <Stamp v-else class="w-8 h-8 text-[#C7C7CC]" :stroke-width="1.4" />
+                    <Stamp v-else class="w-8 h-8 text-[#C7C7CC]" :stroke-width="1.75" />
                     <label
                       v-if="editable"
                       title="点击更换图样"
                       class="absolute inset-0 bg-black/45 opacity-0 group-hover:opacity-100 transition flex flex-col items-center justify-center text-white text-[11px] cursor-pointer"
                     >
-                      <Upload class="w-4 h-4 mb-0.5" :stroke-width="1.8" />
+                      <Upload class="w-4 h-4 mb-0.5" :stroke-width="1.75" />
                       <span>上传图样</span>
                       <input type="file" accept="image/*" class="hidden" @change="handleImageUpload" />
                     </label>
                   </div>
                   <div class="flex-1 min-w-0">
                     <div class="flex flex-wrap items-center gap-2">
-                      <span class="text-[11.5px] font-medium px-2.5 py-0.5 rounded-full bg-white border border-[#E5E7EB] text-[#111111]">
+                      <span class="text-[12px] font-medium px-2.5 py-0.5 rounded-full bg-white border border-[#E5E7EB] text-[#111111]">
                         {{ assetTypeLabel(detail.asset.type) }}
                       </span>
-                      <span class="text-[11.5px] font-medium px-2.5 py-0.5 rounded-full border" :class="statusPillClass(detail.asset.status)">
+                      <span class="text-[12px] font-medium px-2.5 py-0.5 rounded-full border" :class="statusPillClass(detail.asset.status)">
                         {{ detail.asset.status || '未标注' }}
                       </span>
-                      <span v-if="detail.asset.tm_class" class="text-[11.5px] font-medium px-2.5 py-0.5 rounded-full bg-[#F5F5F7] text-[#6E6E73] num-tabular">
+                      <span v-if="detail.asset.tm_class" class="text-[12px] font-medium px-2.5 py-0.5 rounded-full bg-[#F5F5F7] text-[#6E6E73] num-tabular">
                         第 {{ detail.asset.tm_class }} 类 {{ detail.asset.tm_class_label || '' }}
                       </span>
-                      <span v-if="detail.asset.nonuse_risk" class="text-[11.5px] font-medium px-2.5 py-0.5 rounded-full bg-[#FEF3F2] text-[#B42318] border border-[#FECDCA]">
+                      <span v-if="detail.asset.nonuse_risk" class="text-[12px] font-medium px-2.5 py-0.5 rounded-full bg-[#FEF3F2] text-[#B42318] border border-[#FECDCA]">
                         撤三风险
                       </span>
                     </div>
@@ -120,7 +120,7 @@
                   </div>
                 </div>
 
-                <div v-if="assetDetailAudit.anomalies.length || assetDetailAudit.missing.length" class="p-3.5 rounded-[14px] bg-[#FFFAEB] border border-[#FEDF89] text-[12px] text-[#92400E] space-y-1">
+                <div v-if="assetDetailAudit.anomalies.length || assetDetailAudit.missing.length" class="p-3.5 rounded-2xl bg-[#FFFAEB] border border-[#FEDF89] text-[12px] text-[#92400E] space-y-1">
                   <div v-for="(item, idx) in assetDetailAudit.anomalies" :key="idx" class="font-medium text-[#B45309]">· {{ item.msg }}</div>
                   <div v-if="assetDetailAudit.missing.length">
                     <span class="font-semibold text-[#B45309]">漏填项：</span>{{ assetDetailAudit.missing.join('、') }}
@@ -128,10 +128,10 @@
                 </div>
 
                 <div>
-                  <div class="text-[12px] font-semibold text-[#8E8E93] tracking-wide mb-3">核心档案与期限节点</div>
+                  <div class="text-[12px] font-semibold text-[#6E6E73] tracking-wide mb-3">核心档案与期限节点</div>
                   <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                    <div v-for="field in metaFields" :key="field.label" class="p-3 rounded-[12px] bg-[#F9FAFB] border border-[#EFEFF4]">
-                      <div class="text-[11px] text-[#8E8E93]">{{ field.label }}</div>
+                    <div v-for="field in metaFields" :key="field.label" class="p-3 rounded-[10px] bg-[#F9FAFB] border border-[#EFEFF4]">
+                      <div class="text-[11px] text-[#6E6E73]">{{ field.label }}</div>
                       <div class="text-[13px] font-medium text-[#111111] mt-1 num-tabular break-all">{{ field.value }}</div>
                     </div>
                   </div>
@@ -139,14 +139,14 @@
 
                 <div v-if="detail.asset.goods || detail.asset.goods_services || detail.asset.latest || detail.asset.remark" class="space-y-3">
                   <div v-if="detail.asset.goods || detail.asset.goods_services">
-                    <div class="text-[12px] font-semibold text-[#8E8E93] mb-1.5">核准商品 / 服务项</div>
-                    <div class="p-3.5 rounded-[12px] bg-[#F9FAFB] border border-[#EFEFF4] text-[13px] text-[#374151] leading-relaxed whitespace-pre-wrap">
+                    <div class="text-[12px] font-semibold text-[#6E6E73] mb-1.5">核准商品 / 服务项</div>
+                    <div class="p-3.5 rounded-[10px] bg-[#F9FAFB] border border-[#EFEFF4] text-[13px] text-[#374151] leading-relaxed whitespace-pre-wrap">
                       {{ detail.asset.goods || detail.asset.goods_services }}
                     </div>
                   </div>
                   <div v-if="detail.asset.latest || detail.asset.remark">
-                    <div class="text-[12px] font-semibold text-[#8E8E93] mb-1.5">最新动态与备注</div>
-                    <div class="p-3.5 rounded-[12px] bg-[#F9FAFB] border border-[#EFEFF4] text-[13px] text-[#374151] leading-relaxed whitespace-pre-wrap">
+                    <div class="text-[12px] font-semibold text-[#6E6E73] mb-1.5">最新动态与备注</div>
+                    <div class="p-3.5 rounded-[10px] bg-[#F9FAFB] border border-[#EFEFF4] text-[13px] text-[#374151] leading-relaxed whitespace-pre-wrap">
                       {{ [detail.asset.latest, detail.asset.remark].filter(Boolean).join('\n') }}
                     </div>
                   </div>
@@ -157,13 +157,13 @@
               <template v-else-if="activeTab === 'legal'">
                 <div class="space-y-4">
                   <div>
-                    <div class="text-[12px] font-semibold text-[#8E8E93] mb-2">官方程序（{{ detail.procedures?.length || 0 }}）</div>
-                    <div v-if="!detail.procedures?.length" class="p-3.5 rounded-[12px] bg-[#F9FAFB] text-[12.5px] text-[#8E8E93]">暂无关联程序案件</div>
+                    <div class="text-[12px] font-semibold text-[#6E6E73] mb-2">官方程序（{{ detail.procedures?.length || 0 }}）</div>
+                    <div v-if="!detail.procedures?.length" class="p-3.5 rounded-[10px] bg-[#F9FAFB] text-[13px] text-[#6E6E73]">暂无关联程序案件</div>
                     <div v-else class="space-y-2">
-                      <div v-for="p in detail.procedures" :key="p.id" class="p-3.5 rounded-[12px] bg-[#F9FAFB] border border-[#EFEFF4] flex items-center justify-between gap-3">
+                      <div v-for="p in detail.procedures" :key="p.id" class="p-3.5 rounded-[10px] bg-[#F9FAFB] border border-[#EFEFF4] flex items-center justify-between gap-3">
                         <div class="min-w-0">
                           <div class="text-[13px] font-medium text-[#111111] truncate">{{ p.kind }} · {{ p.target_name || p.counterparty || '相关程序' }}</div>
-                          <div class="text-[11.5px] text-[#6E6E73] num-tabular mt-0.5">{{ p.direction || '—' }} · 提交 {{ formatDate(p.filed_date) }} · 期限 {{ formatDate(p.deadline) }}</div>
+                          <div class="text-[12px] text-[#6E6E73] num-tabular mt-0.5">{{ p.direction || '—' }} · 提交 {{ formatDate(p.filed_date) }} · 期限 {{ formatDate(p.deadline) }}</div>
                         </div>
                         <span class="px-2.5 py-0.5 rounded-full text-[11px] font-medium border shrink-0" :class="statusPillClass(p.status)">{{ p.status || '进行中' }}</span>
                       </div>
@@ -171,13 +171,13 @@
                   </div>
 
                   <div>
-                    <div class="text-[12px] font-semibold text-[#8E8E93] mb-2">许可备案（{{ detail.licenses?.length || 0 }}）</div>
-                    <div v-if="!detail.licenses?.length" class="p-3.5 rounded-[12px] bg-[#F9FAFB] text-[12.5px] text-[#8E8E93]">暂无许可记录</div>
+                    <div class="text-[12px] font-semibold text-[#6E6E73] mb-2">许可备案（{{ detail.licenses?.length || 0 }}）</div>
+                    <div v-if="!detail.licenses?.length" class="p-3.5 rounded-[10px] bg-[#F9FAFB] text-[13px] text-[#6E6E73]">暂无许可记录</div>
                     <div v-else class="space-y-2">
-                      <div v-for="l in detail.licenses" :key="l.id" class="p-3.5 rounded-[12px] bg-[#F9FAFB] border border-[#EFEFF4] flex items-center justify-between gap-3">
+                      <div v-for="l in detail.licenses" :key="l.id" class="p-3.5 rounded-[10px] bg-[#F9FAFB] border border-[#EFEFF4] flex items-center justify-between gap-3">
                         <div class="min-w-0">
                           <div class="text-[13px] font-medium text-[#111111] truncate">{{ l.licensor || '—' }} → {{ l.licensee }}</div>
-                          <div class="text-[11.5px] text-[#6E6E73] num-tabular mt-0.5">{{ l.license_type || '普通' }} · {{ formatDate(l.start_date) }} ~ {{ formatDate(l.end_date) }}</div>
+                          <div class="text-[12px] text-[#6E6E73] num-tabular mt-0.5">{{ l.license_type || '普通' }} · {{ formatDate(l.start_date) }} ~ {{ formatDate(l.end_date) }}</div>
                         </div>
                         <span class="px-2.5 py-0.5 rounded-full text-[11px] font-medium border shrink-0" :class="statusPillClass(l.recorded)">{{ l.recorded || '未备案' }}</span>
                       </div>
@@ -185,20 +185,20 @@
                   </div>
 
                   <div>
-                    <div class="text-[12px] font-semibold text-[#8E8E93] mb-2">权属变动与海关备案（{{ (detail.transfers?.length || 0) + (detail.customs?.length || 0) }}）</div>
-                    <div v-if="!detail.transfers?.length && !detail.customs?.length" class="p-3.5 rounded-[12px] bg-[#F9FAFB] text-[12.5px] text-[#8E8E93]">暂无变动或海关备案记录</div>
+                    <div class="text-[12px] font-semibold text-[#6E6E73] mb-2">权属变动与海关备案（{{ (detail.transfers?.length || 0) + (detail.customs?.length || 0) }}）</div>
+                    <div v-if="!detail.transfers?.length && !detail.customs?.length" class="p-3.5 rounded-[10px] bg-[#F9FAFB] text-[13px] text-[#6E6E73]">暂无变动或海关备案记录</div>
                     <div v-else class="space-y-2">
-                      <div v-for="t in detail.transfers" :key="`t-${t.id}`" class="p-3.5 rounded-[12px] bg-[#F9FAFB] border border-[#EFEFF4] flex items-center justify-between gap-3">
+                      <div v-for="t in detail.transfers" :key="`t-${t.id}`" class="p-3.5 rounded-[10px] bg-[#F9FAFB] border border-[#EFEFF4] flex items-center justify-between gap-3">
                         <div class="min-w-0">
                           <div class="text-[13px] font-medium text-[#111111] truncate">{{ t.kind }}：{{ t.from_party || '—' }} → {{ t.to_party || '—' }}</div>
-                          <div class="text-[11.5px] text-[#6E6E73] num-tabular mt-0.5">申请 {{ formatDate(t.apply_date) }} · 核准 {{ formatDate(t.approve_date) }}</div>
+                          <div class="text-[12px] text-[#6E6E73] num-tabular mt-0.5">申请 {{ formatDate(t.apply_date) }} · 核准 {{ formatDate(t.approve_date) }}</div>
                         </div>
                         <span class="px-2.5 py-0.5 rounded-full text-[11px] font-medium border shrink-0" :class="statusPillClass(t.status)">{{ t.status || '办理中' }}</span>
                       </div>
-                      <div v-for="c in detail.customs" :key="`c-${c.id}`" class="p-3.5 rounded-[12px] bg-[#F9FAFB] border border-[#EFEFF4] flex items-center justify-between gap-3">
+                      <div v-for="c in detail.customs" :key="`c-${c.id}`" class="p-3.5 rounded-[10px] bg-[#F9FAFB] border border-[#EFEFF4] flex items-center justify-between gap-3">
                         <div class="min-w-0">
                           <div class="text-[13px] font-medium text-[#111111] truncate">海关知识产权备案 · {{ c.record_no || '无号' }}</div>
-                          <div class="text-[11.5px] text-[#6E6E73] num-tabular mt-0.5">{{ formatDate(c.start_date) }} ~ {{ formatDate(c.end_date) }}</div>
+                          <div class="text-[12px] text-[#6E6E73] num-tabular mt-0.5">{{ formatDate(c.start_date) }} ~ {{ formatDate(c.end_date) }}</div>
                         </div>
                         <span class="px-2.5 py-0.5 rounded-full text-[11px] font-medium border shrink-0" :class="statusPillClass(c.status)">{{ c.status || '有效' }}</span>
                       </div>
@@ -206,9 +206,9 @@
                   </div>
 
                   <div v-if="detail.fees?.length">
-                    <div class="text-[12px] font-semibold text-[#8E8E93] mb-2">关联费用明细（{{ detail.fees.length }}）</div>
+                    <div class="text-[12px] font-semibold text-[#6E6E73] mb-2">关联费用明细（{{ detail.fees.length }}）</div>
                     <div class="space-y-2">
-                      <div v-for="f in detail.fees" :key="f.id" class="p-3 rounded-[12px] bg-[#F9FAFB] border border-[#EFEFF4] flex items-center justify-between text-[12.5px] num-tabular">
+                      <div v-for="f in detail.fees" :key="f.id" class="p-3 rounded-[10px] bg-[#F9FAFB] border border-[#EFEFF4] flex items-center justify-between text-[13px] num-tabular">
                         <span>{{ f.category || '费用' }} · {{ formatDate(f.pay_date) }} · {{ f.agency || f.payer || '—' }}</span>
                         <strong class="text-[#111111]">¥{{ Number(f.amount || 0).toLocaleString('zh-CN') }}</strong>
                       </div>
@@ -219,10 +219,10 @@
 
               <!-- Tab 3: 撤三证据 -->
               <template v-else-if="activeTab === 'evidences'">
-                <form v-if="editable" class="p-4 rounded-[16px] bg-[#F9FAFB] border border-[#EFEFF4] space-y-3" @submit.prevent="handleAddEvidence">
+                <form v-if="editable" class="p-4 rounded-2xl bg-[#F9FAFB] border border-[#EFEFF4] space-y-3" @submit.prevent="handleAddEvidence">
                   <div class="text-[12px] font-semibold text-[#111111]">归档新使用证据</div>
                   <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                    <select v-model="evForm.ev_type" class="h-9 px-2.5 rounded-[10px] bg-white border border-[#E5E7EB] text-[12.5px]">
+                    <select v-model="evForm.ev_type" class="h-9 px-2.5 rounded-[10px] bg-white border border-[#E5E7EB] text-[13px]">
                       <option value="销售合同">销售合同</option>
                       <option value="发票">发票</option>
                       <option value="广告宣传">广告宣传</option>
@@ -230,13 +230,13 @@
                       <option value="电商页面">电商页面</option>
                       <option value="其他">其他</option>
                     </select>
-                    <input v-model="evForm.period_start" type="date" class="h-9 px-2.5 rounded-[10px] bg-white border border-[#E5E7EB] text-[12.5px] num-tabular" />
-                    <input v-model="evForm.period_end" type="date" class="h-9 px-2.5 rounded-[10px] bg-white border border-[#E5E7EB] text-[12.5px] num-tabular" />
+                    <input v-model="evForm.period_start" type="date" class="h-9 px-2.5 rounded-[10px] bg-white border border-[#E5E7EB] text-[13px] num-tabular" />
+                    <input v-model="evForm.period_end" type="date" class="h-9 px-2.5 rounded-[10px] bg-white border border-[#E5E7EB] text-[13px] num-tabular" />
                   </div>
                   <div class="flex flex-wrap items-center gap-2.5">
-                    <input v-model.trim="evForm.description" type="text" placeholder="证据说明（如：2025年门店门头与包装使用照片）" class="flex-1 min-w-[200px] h-9 px-3 rounded-[10px] bg-white border border-[#E5E7EB] text-[12.5px]" />
-                    <label class="h-9 px-3 rounded-[10px] bg-white border border-[#E5E7EB] text-[12px] text-[#374151] inline-flex items-center gap-1.5 cursor-pointer hover:border-[#007AFF]">
-                      <Paperclip class="w-3.5 h-3.5" :stroke-width="1.7" />
+                    <input v-model.trim="evForm.description" type="text" placeholder="证据说明（如：2025年门店门头与包装使用照片）" class="flex-1 min-w-[200px] h-9 px-3 rounded-[10px] bg-white border border-[#E5E7EB] text-[13px]" />
+                    <label class="h-9 px-3 rounded-[10px] bg-white border border-[#E5E7EB] text-[12px] text-[#374151] inline-flex items-center gap-1.5 cursor-pointer hover:border-[#4F46E5]">
+                      <Paperclip class="w-3.5 h-3.5" :stroke-width="1.75" />
                       <span class="max-w-[120px] truncate">{{ evFileName || '附带文件' }}</span>
                       <input ref="evFileInput" type="file" class="hidden" @change="onEvFileChange" />
                     </label>
@@ -246,25 +246,25 @@
                   </div>
                 </form>
 
-                <div v-if="!detail.evidences?.length" class="py-10 text-center text-[13px] text-[#8E8E93]">暂无使用证据归档</div>
+                <div v-if="!detail.evidences?.length" class="py-10 text-center text-[13px] text-[#6E6E73]">暂无使用证据归档</div>
                 <div v-else class="space-y-2.5">
-                  <div v-for="ev in detail.evidences" :key="ev.id" class="p-3.5 rounded-[14px] bg-[#F9FAFB] border border-[#EFEFF4] flex items-center justify-between gap-3">
+                  <div v-for="ev in detail.evidences" :key="ev.id" class="p-3.5 rounded-2xl bg-[#F9FAFB] border border-[#EFEFF4] flex items-center justify-between gap-3">
                     <div class="min-w-0">
                       <div class="flex items-center gap-2">
                         <span class="px-2 py-0.5 rounded-full bg-white border border-[#E5E7EB] text-[11px] font-medium text-[#111111]">{{ ev.ev_type }}</span>
                         <span class="text-[13px] font-medium text-[#111111] truncate">{{ ev.description || ev.file_name || '使用证据' }}</span>
                       </div>
-                      <div class="text-[11.5px] text-[#6E6E73] num-tabular mt-1">
+                      <div class="text-[12px] text-[#6E6E73] num-tabular mt-1">
                         证据期间：{{ formatDate(ev.period_start) }} ~ {{ formatDate(ev.period_end) }} · {{ ev.created_by || '' }}
                       </div>
                     </div>
                     <div class="flex items-center gap-1.5 shrink-0">
-                      <a v-if="ev.file_url" :href="ev.file_url" target="_blank" class="h-8 px-3 rounded-full bg-white border border-[#E5E7EB] text-[12px] text-[#111111] inline-flex items-center gap-1 hover:border-[#007AFF]">
-                        <Download class="w-3.5 h-3.5" :stroke-width="1.7" />
+                      <a v-if="ev.file_url" :href="ev.file_url" target="_blank" class="h-8 px-3 rounded-full bg-white border border-[#E5E7EB] text-[12px] text-[#111111] inline-flex items-center gap-1 hover:border-[#4F46E5]">
+                        <Download class="w-3.5 h-3.5" :stroke-width="1.75" />
                         <span>下载</span>
                       </a>
-                      <button v-if="editable" type="button" class="w-8 h-8 rounded-full hover:bg-[#FEF3F2] text-[#8E8E93] hover:text-[#B42318] flex items-center justify-center cursor-pointer" @click="handleDeleteEvidence(ev.id)">
-                        <Trash2 class="w-3.5 h-3.5" :stroke-width="1.7" />
+                      <button v-if="editable" type="button" class="w-8 h-8 rounded-full hover:bg-[#FEF3F2] text-[#6E6E73] hover:text-[#B42318] flex items-center justify-center cursor-pointer" @click="handleDeleteEvidence(ev.id)">
+                        <Trash2 class="w-3.5 h-3.5" :stroke-width="1.75" />
                       </button>
                     </div>
                   </div>
@@ -274,21 +274,21 @@
               <!-- Tab 4: 备注纪要 -->
               <template v-else-if="activeTab === 'notes'">
                 <form v-if="editable" class="flex items-center gap-2" @submit.prevent="handleAddNote">
-                  <input v-model.trim="noteText" type="text" placeholder="添加新的跟进纪要或办理备注..." class="flex-1 h-10 px-3.5 rounded-full bg-[#F9FAFB] border border-[#E5E7EB] text-[13px] focus:outline-none focus:bg-white focus:border-[#007AFF]" />
+                  <input v-model.trim="noteText" type="text" placeholder="添加新的跟进纪要或办理备注..." class="flex-1 h-10 px-3.5 rounded-full bg-[#F9FAFB] border border-[#E5E7EB] text-[13px] focus:outline-none focus:bg-white focus:border-[#4F46E5]" />
                   <button type="submit" :disabled="!noteText || noteSaving" class="h-10 px-4 rounded-full bg-[#4F46E5] text-white text-[13px] font-medium disabled:opacity-50 press-detent cursor-pointer">
                     {{ noteSaving ? '提交中' : '记录' }}
                   </button>
                 </form>
 
-                <div v-if="!detail.notes?.length" class="py-10 text-center text-[13px] text-[#8E8E93]">暂无跟进纪要</div>
+                <div v-if="!detail.notes?.length" class="py-10 text-center text-[13px] text-[#6E6E73]">暂无跟进纪要</div>
                 <div v-else class="space-y-2.5">
-                  <div v-for="n in detail.notes" :key="n.id" class="p-3.5 rounded-[14px] bg-[#F9FAFB] border border-[#EFEFF4] flex items-start justify-between gap-3">
+                  <div v-for="n in detail.notes" :key="n.id" class="p-3.5 rounded-2xl bg-[#F9FAFB] border border-[#EFEFF4] flex items-start justify-between gap-3">
                     <div class="min-w-0">
                       <div class="text-[13px] text-[#111111] whitespace-pre-wrap">{{ n.content }}</div>
-                      <div class="text-[11.5px] text-[#8E8E93] mt-1 num-tabular">{{ n.author }} · {{ n.ts }}</div>
+                      <div class="text-[12px] text-[#6E6E73] mt-1 num-tabular">{{ n.author }} · {{ n.ts }}</div>
                     </div>
-                    <button v-if="editable" type="button" class="w-7 h-7 rounded-full hover:bg-[#FEF3F2] text-[#8E8E93] hover:text-[#B42318] flex items-center justify-center shrink-0 cursor-pointer" @click="handleDeleteNote(n.id)">
-                      <Trash2 class="w-3.5 h-3.5" :stroke-width="1.7" />
+                    <button v-if="editable" type="button" class="w-7 h-7 rounded-full hover:bg-[#FEF3F2] text-[#6E6E73] hover:text-[#B42318] flex items-center justify-center shrink-0 cursor-pointer" @click="handleDeleteNote(n.id)">
+                      <Trash2 class="w-3.5 h-3.5" :stroke-width="1.75" />
                     </button>
                   </div>
                 </div>
@@ -296,18 +296,18 @@
 
               <!-- Tab 5: 审计日志 (含字段 diff) -->
               <template v-else-if="activeTab === 'history'">
-                <div v-if="!detail.history?.length" class="py-10 text-center text-[13px] text-[#8E8E93]">暂无操作留痕记录</div>
+                <div v-if="!detail.history?.length" class="py-10 text-center text-[13px] text-[#6E6E73]">暂无操作留痕记录</div>
                 <div v-else class="space-y-2">
-                  <div v-for="h in detail.history" :key="h.id" class="p-3.5 rounded-[12px] bg-[#F9FAFB] border border-[#EFEFF4] space-y-1.5">
+                  <div v-for="h in detail.history" :key="h.id" class="p-3.5 rounded-[10px] bg-[#F9FAFB] border border-[#EFEFF4] space-y-1.5">
                     <div class="text-[13px] font-medium text-[#111111]">{{ h.summary }}</div>
-                    <div v-if="h.diff && typeof h.diff === 'object'" class="text-[11.5px] text-[#6E6E73] space-y-0.5 num-tabular">
+                    <div v-if="h.diff && typeof h.diff === 'object'" class="text-[12px] text-[#6E6E73] space-y-0.5 num-tabular">
                       <div v-for="(chg, fld) in h.diff" :key="fld">
                         <template v-if="chg && typeof chg === 'object' && ('from' in chg || 'to' in chg)">
                           {{ fld }}：{{ chg.from || '空' }} → {{ chg.to || '空' }}
                         </template>
                       </div>
                     </div>
-                    <div class="text-[11.5px] text-[#8E8E93] num-tabular">{{ h.actor_name }} · {{ h.ts }}</div>
+                    <div class="text-[12px] text-[#6E6E73] num-tabular">{{ h.actor_name }} · {{ h.ts }}</div>
                   </div>
                 </div>
               </template>

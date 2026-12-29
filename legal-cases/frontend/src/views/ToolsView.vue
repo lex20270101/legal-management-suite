@@ -7,7 +7,7 @@
           v-for="t in toolTabs"
           :key="t.key"
           type="button"
-          class="px-4 py-1.5 rounded-full text-[12.5px] font-medium whitespace-nowrap transition cursor-pointer"
+          class="px-4 py-1.5 rounded-full text-[13px] font-medium whitespace-nowrap transition cursor-pointer"
           :class="activeTool === t.key ? 'bg-[#2563EB] text-white shadow-xs' : 'text-[#6E6E73] hover:text-[#111111]'"
           @click="activeTool = t.key"
         >
@@ -18,25 +18,25 @@
 
     <!-- Tool 1: Comprehensive Court Fee Calculator -->
     <div v-if="activeTool === 'fee'" class="grid grid-cols-1 xl:grid-cols-12 gap-5">
-      <div class="xl:col-span-5 apple-card p-6 space-y-4">
+      <div class="xl:col-span-5 apple-card p-5 space-y-4">
         <div class="flex items-center justify-between gap-2">
           <h2 class="text-[15px] font-semibold text-[#111111] whitespace-nowrap">诉讼费用测算</h2>
           <div class="flex items-center gap-1.5 shrink-0">
             <button
               type="button"
               :disabled="!feeHistory.length"
-              class="h-7 px-2.5 rounded-full bg-[#F5F5F7] hover:bg-[#ECEEF2] disabled:opacity-40 text-[11.5px] font-medium text-[#374151] inline-flex items-center gap-1 whitespace-nowrap cursor-pointer"
+              class="h-7 px-2.5 rounded-full bg-[#F5F5F7] hover:bg-[#ECEEF2] disabled:opacity-40 text-[12px] font-medium text-[#374151] inline-flex items-center gap-1 whitespace-nowrap cursor-pointer"
               @click="undoFee"
             >
-              <Undo2 class="w-3 h-3" :stroke-width="1.9" />
+              <Undo2 class="w-3 h-3" :stroke-width="1.75" />
               <span>撤回</span>
             </button>
             <button
               type="button"
-              class="h-7 px-2.5 rounded-full bg-[#F5F5F7] hover:bg-[#ECEEF2] text-[11.5px] font-medium text-[#374151] inline-flex items-center gap-1 whitespace-nowrap cursor-pointer"
+              class="h-7 px-2.5 rounded-full bg-[#F5F5F7] hover:bg-[#ECEEF2] text-[12px] font-medium text-[#374151] inline-flex items-center gap-1 whitespace-nowrap cursor-pointer"
               @click="resetFee"
             >
-              <RotateCcw class="w-3 h-3" :stroke-width="1.9" />
+              <RotateCcw class="w-3 h-3" :stroke-width="1.75" />
               <span>复原</span>
             </button>
           </div>
@@ -47,7 +47,7 @@
             <label class="block text-[12px] font-medium text-[#6E6E73] mb-1">费用与案件类别</label>
             <select
               :value="feeType"
-              class="w-full h-10 px-3 rounded-[12px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px]"
+              class="w-full h-10 px-3 rounded-[10px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px]"
               @change="onFeeTypeChange($event.target.value)"
             >
               <option v-for="opt in feeTypeOptions" :key="opt.key" :value="opt.key">{{ opt.label }}</option>
@@ -62,7 +62,7 @@
               min="0"
               step="100"
               placeholder="请输入金额（元）"
-              class="w-full h-10 px-3 rounded-[12px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px] num-tabular"
+              class="w-full h-10 px-3 rounded-[10px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px] num-tabular"
               @focus="pushFeeSnapshot"
               @input="feeAmount = $event.target.value === '' ? '' : Number($event.target.value)"
             />
@@ -71,7 +71,7 @@
                 v-for="preset in [10000, 100000, 500000, 1000000, 5000000]"
                 :key="preset"
                 type="button"
-                class="px-2.5 py-0.5 rounded-full bg-[#F5F5F7] hover:bg-[#ECEEF2] text-[11.5px] text-[#374151] num-tabular whitespace-nowrap cursor-pointer"
+                class="px-2.5 py-0.5 rounded-full bg-[#F5F5F7] hover:bg-[#ECEEF2] text-[12px] text-[#374151] num-tabular whitespace-nowrap cursor-pointer"
                 @click="setFeeAmountPreset(preset)"
               >
                 {{ preset >= 10000 ? `${preset / 10000}万` : preset }}
@@ -80,28 +80,28 @@
           </div>
 
           <div v-if="feeType === 'non_property'" class="flex flex-wrap items-center gap-3">
-            <label class="inline-flex items-center gap-1.5 text-[12.5px] text-[#374151] cursor-pointer whitespace-nowrap">
+            <label class="inline-flex items-center gap-1.5 text-[13px] text-[#374151] cursor-pointer whitespace-nowrap">
               <input v-model="nonPropKind" type="radio" value="general" @change="pushFeeSnapshot" />
               其他非财产（50–100元）
             </label>
-            <label class="inline-flex items-center gap-1.5 text-[12.5px] text-[#374151] cursor-pointer whitespace-nowrap">
+            <label class="inline-flex items-center gap-1.5 text-[13px] text-[#374151] cursor-pointer whitespace-nowrap">
               <input v-model="nonPropKind" type="radio" value="personality" @change="pushFeeSnapshot" />
               人格权案件（100–500元+超额）
             </label>
           </div>
 
           <div v-if="feeType === 'admin_jurisdiction'" class="flex flex-wrap items-center gap-3">
-            <label class="inline-flex items-center gap-1.5 text-[12.5px] text-[#374151] cursor-pointer whitespace-nowrap">
+            <label class="inline-flex items-center gap-1.5 text-[13px] text-[#374151] cursor-pointer whitespace-nowrap">
               <input v-model="adminKind" type="radio" value="ip_admin" @change="pushFeeSnapshot" />
               商标/专利/海事行政（100元）
             </label>
-            <label class="inline-flex items-center gap-1.5 text-[12.5px] text-[#374151] cursor-pointer whitespace-nowrap">
+            <label class="inline-flex items-center gap-1.5 text-[13px] text-[#374151] cursor-pointer whitespace-nowrap">
               <input v-model="adminKind" type="radio" value="other_admin" @change="pushFeeSnapshot" />
               其他行政 / 管辖权异议（50元起）
             </label>
           </div>
 
-          <label v-if="supportsHalf" class="flex items-center gap-2 text-[12.5px] text-[#374151] cursor-pointer pt-1">
+          <label v-if="supportsHalf" class="flex items-center gap-2 text-[13px] text-[#374151] cursor-pointer pt-1">
             <input
               :checked="feeHalf"
               type="checkbox"
@@ -112,14 +112,14 @@
           </label>
         </div>
 
-        <div class="p-4 rounded-[14px] bg-[#F5F5F7] space-y-2 num-tabular">
+        <div class="p-4 rounded-2xl bg-[#F5F5F7] space-y-2 num-tabular">
           <div class="flex items-center justify-between gap-2">
             <span class="text-[12px] text-[#6E6E73]">{{ feeResult.title }}</span>
             <div class="flex items-center gap-1.5 shrink-0">
               <button
                 type="button"
                 :disabled="!feeReady"
-                class="px-2.5 py-1 rounded-full bg-white border border-[#E5E7EB] hover:border-[#2563EB] disabled:opacity-45 text-[11.5px] font-medium text-[#111111] whitespace-nowrap cursor-pointer"
+                class="px-2.5 py-1 rounded-full bg-white border border-[#E5E7EB] hover:border-[#2563EB] disabled:opacity-45 text-[12px] font-medium text-[#111111] whitespace-nowrap cursor-pointer"
                 @click="printFeeReport"
               >
                 打印结果单
@@ -127,7 +127,7 @@
               <button
                 type="button"
                 :disabled="!feeReady"
-                class="px-2.5 py-1 rounded-full bg-white border border-[#E5E7EB] hover:border-[#2563EB] disabled:opacity-45 text-[11.5px] font-medium text-[#111111] whitespace-nowrap cursor-pointer"
+                class="px-2.5 py-1 rounded-full bg-white border border-[#E5E7EB] hover:border-[#2563EB] disabled:opacity-45 text-[12px] font-medium text-[#111111] whitespace-nowrap cursor-pointer"
                 @click="copyFeeReport"
               >
                 复制测算结果
@@ -145,14 +145,14 @@
         </div>
       </div>
 
-      <div class="xl:col-span-7 apple-card p-6 space-y-4">
+      <div class="xl:col-span-7 apple-card p-5 space-y-4">
         <div class="flex items-center justify-between">
           <h2 class="text-[15px] font-semibold text-[#111111]">分段计费明细与法规依据</h2>
           <span class="text-[12px] text-[#2563EB] font-medium num-tabular whitespace-nowrap">合计 ¥{{ fmtYuan(feeResult.total) }}</span>
         </div>
 
-        <div v-if="feeResult.steps.length" class="overflow-x-auto border border-[#EFEFF4] rounded-[12px]">
-          <table class="w-full text-left border-collapse text-[12.5px]">
+        <div v-if="feeResult.steps.length" class="overflow-x-auto border border-[#EFEFF4] rounded-[10px]">
+          <table class="w-full text-left border-collapse text-[13px]">
             <thead>
               <tr class="bg-[#F9FAFB] border-b border-[#EFEFF4] text-[#6E6E73] font-medium">
                 <th class="py-2.5 pl-3 pr-2 whitespace-nowrap">分段区间</th>
@@ -173,11 +173,11 @@
             </tbody>
           </table>
         </div>
-        <div v-else class="py-12 text-center border border-dashed border-[#E5E7EB] rounded-[12px] text-[13px] text-[#8E8E93]">
+        <div v-else class="py-12 text-center border border-dashed border-[#E5E7EB] rounded-[10px] text-[13px] text-[#6E6E73]">
           请输入金额后自动显示分档计费明细
         </div>
 
-        <div class="p-3.5 rounded-[12px] bg-[#EFF6FF] border border-[#BFDBFE] text-[12.5px] text-[#1E3A8A] leading-relaxed">
+        <div class="p-3.5 rounded-[10px] bg-[#EFF6FF] border border-[#BFDBFE] text-[13px] text-[#1E3A8A] leading-relaxed">
           {{ feeResult.note }}
         </div>
       </div>
@@ -185,25 +185,25 @@
 
     <!-- Tool 2: Interest Calculator -->
     <div v-else-if="activeTool === 'interest'" class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-      <div class="lg:col-span-6 apple-card p-6 space-y-4">
+      <div class="lg:col-span-6 apple-card p-5 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <h2 class="text-[15px] font-semibold text-[#111111] whitespace-nowrap">逾期与迟延利息</h2>
           <div class="flex items-center gap-1.5 shrink-0">
             <button
               type="button"
               :disabled="!intHistory.length"
-              class="h-7 px-2.5 rounded-full bg-[#F5F5F7] hover:bg-[#ECEEF2] disabled:opacity-40 text-[11.5px] font-medium text-[#374151] inline-flex items-center gap-1 whitespace-nowrap cursor-pointer"
+              class="h-7 px-2.5 rounded-full bg-[#F5F5F7] hover:bg-[#ECEEF2] disabled:opacity-40 text-[12px] font-medium text-[#374151] inline-flex items-center gap-1 whitespace-nowrap cursor-pointer"
               @click="undoInt"
             >
-              <Undo2 class="w-3 h-3" :stroke-width="1.9" />
+              <Undo2 class="w-3 h-3" :stroke-width="1.75" />
               <span>撤回</span>
             </button>
             <button
               type="button"
-              class="h-7 px-2.5 rounded-full bg-[#F5F5F7] hover:bg-[#ECEEF2] text-[11.5px] font-medium text-[#374151] inline-flex items-center gap-1 whitespace-nowrap cursor-pointer"
+              class="h-7 px-2.5 rounded-full bg-[#F5F5F7] hover:bg-[#ECEEF2] text-[12px] font-medium text-[#374151] inline-flex items-center gap-1 whitespace-nowrap cursor-pointer"
               @click="resetInt"
             >
-              <RotateCcw class="w-3 h-3" :stroke-width="1.9" />
+              <RotateCcw class="w-3 h-3" :stroke-width="1.75" />
               <span>复原</span>
             </button>
           </div>
@@ -236,7 +236,7 @@
               type="number"
               min="0"
               placeholder="请输入本金金额"
-              class="w-full h-10 px-3 rounded-[12px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px] num-tabular"
+              class="w-full h-10 px-3 rounded-[10px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px] num-tabular"
               @focus="pushIntSnapshot"
               @input="intPrincipal = $event.target.value === '' ? '' : Number($event.target.value)"
             />
@@ -249,21 +249,21 @@
               step="0.05"
               min="0"
               placeholder="如 3.1"
-              class="w-full h-10 px-3 rounded-[12px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px] num-tabular"
+              class="w-full h-10 px-3 rounded-[10px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px] num-tabular"
               @focus="pushIntSnapshot"
               @input="intRate = $event.target.value === '' ? '' : Number($event.target.value)"
             />
           </div>
           <div v-else>
             <label class="block text-[12px] font-medium text-[#6E6E73] mb-1">法定日利率</label>
-            <input value="0.0175%（日万分之一点七五）" disabled class="w-full h-10 px-3 rounded-[12px] bg-[#F3F4F6] border border-[#E5E7EB] text-[13px] text-[#6E6E73]" />
+            <input value="0.0175%（日万分之一点七五）" disabled class="w-full h-10 px-3 rounded-[10px] bg-[#F3F4F6] border border-[#E5E7EB] text-[13px] text-[#6E6E73]" />
           </div>
           <div>
             <label class="block text-[12px] font-medium text-[#6E6E73] mb-1">起算日期</label>
             <input
               :value="intStart"
               type="date"
-              class="w-full h-10 px-3 rounded-[12px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px]"
+              class="w-full h-10 px-3 rounded-[10px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px]"
               @focus="pushIntSnapshot"
               @change="intStart = $event.target.value"
             />
@@ -273,7 +273,7 @@
             <input
               :value="intEnd"
               type="date"
-              class="w-full h-10 px-3 rounded-[12px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px]"
+              class="w-full h-10 px-3 rounded-[10px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px]"
               @focus="pushIntSnapshot"
               @change="intEnd = $event.target.value"
             />
@@ -281,7 +281,7 @@
         </div>
       </div>
 
-      <div class="lg:col-span-6 apple-card p-6 flex flex-col justify-between gap-4">
+      <div class="lg:col-span-6 apple-card p-5 flex flex-col justify-between gap-4">
         <div class="space-y-3">
           <div class="flex items-center justify-between gap-2">
             <h2 class="text-[15px] font-semibold text-[#111111]">测算结果</h2>
@@ -304,17 +304,17 @@
               </button>
             </div>
           </div>
-          <div class="p-4 rounded-[14px] bg-[#F5F5F7] space-y-1.5 num-tabular">
+          <div class="p-4 rounded-2xl bg-[#F5F5F7] space-y-1.5 num-tabular">
             <div class="text-[12px] text-[#6E6E73]">
               计息天数：{{ intDays }} 天（{{ intMode === 'lpr' ? '按 365 天制' : '按日万分之 1.75 单利' }}）
             </div>
             <div class="text-[28px] font-semibold text-[#111111]">¥{{ fmtYuan(interestAmt) }}</div>
-            <div class="text-[12.5px] text-[#4B5563]">
+            <div class="text-[13px] text-[#4B5563]">
               本息合计：<strong class="text-[#111111]">¥{{ fmtYuan(Number(intPrincipal || 0) + interestAmt) }}</strong>
             </div>
           </div>
         </div>
-        <div class="p-3.5 rounded-[12px] bg-[#F9FAFB] border border-[#EFEFF4] text-[12px] text-[#6E6E73] leading-relaxed">
+        <div class="p-3.5 rounded-[10px] bg-[#F9FAFB] border border-[#EFEFF4] text-[12px] text-[#6E6E73] leading-relaxed">
           {{
             intMode === 'delay'
               ? '依据《民事诉讼法》第 264 条及法释〔2014〕8 号：加倍部分债务利息 = 尚未清偿的生效法律文书确定的金钱债务 × 日万分之一点七五 × 迟延履行期间。'
@@ -326,25 +326,25 @@
 
     <!-- Tool 3: Statutory Deadline Calculator -->
     <div v-else class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-      <div class="lg:col-span-6 apple-card p-6 space-y-4">
+      <div class="lg:col-span-6 apple-card p-5 space-y-4">
         <div class="flex items-center justify-between gap-2">
           <h2 class="text-[15px] font-semibold text-[#111111] whitespace-nowrap">法定期限与保全续封推算</h2>
           <div class="flex items-center gap-1.5 shrink-0">
             <button
               type="button"
               :disabled="!dlHistory.length"
-              class="h-7 px-2.5 rounded-full bg-[#F5F5F7] hover:bg-[#ECEEF2] disabled:opacity-40 text-[11.5px] font-medium text-[#374151] inline-flex items-center gap-1 whitespace-nowrap cursor-pointer"
+              class="h-7 px-2.5 rounded-full bg-[#F5F5F7] hover:bg-[#ECEEF2] disabled:opacity-40 text-[12px] font-medium text-[#374151] inline-flex items-center gap-1 whitespace-nowrap cursor-pointer"
               @click="undoDl"
             >
-              <Undo2 class="w-3 h-3" :stroke-width="1.9" />
+              <Undo2 class="w-3 h-3" :stroke-width="1.75" />
               <span>撤回</span>
             </button>
             <button
               type="button"
-              class="h-7 px-2.5 rounded-full bg-[#F5F5F7] hover:bg-[#ECEEF2] text-[11.5px] font-medium text-[#374151] inline-flex items-center gap-1 whitespace-nowrap cursor-pointer"
+              class="h-7 px-2.5 rounded-full bg-[#F5F5F7] hover:bg-[#ECEEF2] text-[12px] font-medium text-[#374151] inline-flex items-center gap-1 whitespace-nowrap cursor-pointer"
               @click="resetDl"
             >
-              <RotateCcw class="w-3 h-3" :stroke-width="1.9" />
+              <RotateCcw class="w-3 h-3" :stroke-width="1.75" />
               <span>复原</span>
             </button>
           </div>
@@ -355,7 +355,7 @@
             <input
               :value="dlStart"
               type="date"
-              class="w-full h-10 px-3 rounded-[12px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px]"
+              class="w-full h-10 px-3 rounded-[10px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px]"
               @focus="pushDlSnapshot"
               @change="dlStart = $event.target.value"
             />
@@ -364,7 +364,7 @@
             <label class="block text-[12px] font-medium text-[#6E6E73] mb-1">法定期限场景（共 {{ periodPresets.length }} 类）</label>
             <select
               :value="dlPresetId"
-              class="w-full h-10 px-3 rounded-[12px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px]"
+              class="w-full h-10 px-3 rounded-[10px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px]"
               @change="pushDlSnapshot(); dlPresetId = $event.target.value"
             >
               <option v-for="p in periodPresets" :key="p.id" :value="p.id">{{ p.name }}</option>
@@ -375,7 +375,7 @@
               v-for="q in periodPresets.slice(0, 6)"
               :key="q.id"
               type="button"
-              class="px-2.5 py-1 rounded-full text-[11.5px] whitespace-nowrap cursor-pointer transition"
+              class="px-2.5 py-1 rounded-full text-[12px] whitespace-nowrap cursor-pointer transition"
               :class="dlPresetId === q.id ? 'bg-[#2563EB] text-white' : 'bg-[#F5F5F7] text-[#374151] hover:bg-[#ECEEF2]'"
               @click="pushDlSnapshot(); dlPresetId = q.id"
             >
@@ -385,7 +385,7 @@
         </div>
       </div>
 
-      <div class="lg:col-span-6 apple-card p-6 flex flex-col justify-between gap-4">
+      <div class="lg:col-span-6 apple-card p-5 flex flex-col justify-between gap-4">
         <div class="space-y-3">
           <div class="flex items-center justify-between gap-2">
             <h2 class="text-[15px] font-semibold text-[#111111]">推算结果</h2>
@@ -406,7 +406,7 @@
               </button>
             </div>
           </div>
-          <div class="p-5 rounded-[14px] bg-[#F5F5F7] space-y-2 num-tabular">
+          <div class="p-5 rounded-2xl bg-[#F5F5F7] space-y-2 num-tabular">
             <div class="text-[12px] text-[#6E6E73]">期间届满参考日（期满最后一日为法定节假日时顺延至休假后第一工作日）</div>
             <div class="text-[30px] font-semibold text-[#2563EB]">{{ dlResult.endISO }}</div>
             <div v-if="dlResult.warnISO" class="pt-2 border-t border-[#E5E7EB] text-[13px] text-[#B54708] font-medium">
@@ -415,7 +415,7 @@
           </div>
         </div>
 
-        <div class="p-3.5 rounded-[12px] bg-[#EFF6FF] border border-[#BFDBFE] text-[12.5px] text-[#1E3A8A] leading-relaxed">
+        <div class="p-3.5 rounded-[10px] bg-[#EFF6FF] border border-[#BFDBFE] text-[13px] text-[#1E3A8A] leading-relaxed">
           {{ dlResult.basis }}
         </div>
       </div>

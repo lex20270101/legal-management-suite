@@ -8,29 +8,29 @@
       <div class="flex items-center gap-2.5">
         <button
           type="button"
-          class="h-9 px-3.5 rounded-full bg-white border border-[#E5E7EB] text-[12.5px] font-medium text-[#374151] hover:bg-zinc-50 inline-flex items-center gap-1.5 cursor-pointer"
+          class="h-8 px-3.5 rounded-full bg-white border border-[#E5E7EB] text-[13px] font-medium text-[#374151] hover:bg-zinc-50 inline-flex items-center gap-1.5 cursor-pointer"
           @click="printDeadlines"
         >
-          <Printer class="w-3.5 h-3.5" :stroke-width="1.8" />
+          <Printer class="w-3.5 h-3.5" :stroke-width="1.75" />
           <span>打印</span>
         </button>
         <div class="inline-flex items-center p-1 rounded-full bg-[#ECEEF2] border border-[#E5E7EB]">
           <button
             type="button"
-            class="px-3.5 py-1 rounded-full text-[12.5px] font-medium inline-flex items-center gap-1.5 transition cursor-pointer"
+            class="px-3.5 py-1 rounded-full text-[13px] font-medium inline-flex items-center gap-1.5 transition cursor-pointer"
             :class="viewMode === 'list' ? 'bg-[#4F46E5] text-white' : 'text-[#6E6E73] hover:text-[#111111]'"
             @click="viewMode = 'list'"
           >
-            <List class="w-3.5 h-3.5" :stroke-width="1.8" />
+            <List class="w-3.5 h-3.5" :stroke-width="1.75" />
             <span>列表</span>
           </button>
           <button
             type="button"
-            class="px-3.5 py-1 rounded-full text-[12.5px] font-medium inline-flex items-center gap-1.5 transition cursor-pointer"
+            class="px-3.5 py-1 rounded-full text-[13px] font-medium inline-flex items-center gap-1.5 transition cursor-pointer"
             :class="viewMode === 'timeline' ? 'bg-[#4F46E5] text-white' : 'text-[#6E6E73] hover:text-[#111111]'"
             @click="viewMode = 'timeline'"
           >
-            <CalendarClock class="w-3.5 h-3.5" :stroke-width="1.8" />
+            <CalendarClock class="w-3.5 h-3.5" :stroke-width="1.75" />
             <span>时间轴</span>
           </button>
         </div>
@@ -38,13 +38,13 @@
     </div>
 
     <!-- Filter Controls -->
-    <div class="apple-card p-3.5 flex flex-wrap items-center justify-between gap-3">
+    <div class="apple-card p-4.5 flex flex-wrap items-center justify-between gap-3">
       <div class="flex flex-wrap items-center gap-1.5">
         <button
           v-for="lv in levelTabs"
           :key="lv.key"
           type="button"
-          class="px-3 py-1.5 rounded-full text-[12.5px] font-medium transition cursor-pointer num-tabular"
+          class="px-3 py-1.5 rounded-full text-[13px] font-medium transition cursor-pointer num-tabular"
           :class="level === lv.key ? 'bg-[#4F46E5] text-white' : 'bg-[#F5F5F7] text-[#6E6E73] hover:text-[#111111]'"
           @click="level = lv.key; reload()"
         >
@@ -54,7 +54,7 @@
 
       <div class="flex items-center gap-2">
         <span class="text-[12px] text-[#6E6E73]">预警窗口</span>
-        <select v-model.number="days" class="h-9 px-3 rounded-[11px] bg-[#F9FAFB] border border-[#E5E7EB] text-[12.5px] num-tabular" @change="reload">
+        <select v-model.number="days" class="h-8 px-3 rounded-[10px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px] num-tabular" @change="reload">
           <option :value="30">30 天</option>
           <option :value="90">90 天</option>
           <option :value="180">180 天</option>
@@ -64,11 +64,11 @@
     </div>
 
     <div v-if="loading" class="apple-card py-20 flex flex-col items-center justify-center gap-2 text-[#6E6E73]">
-      <Loader2 class="w-5 h-5 animate-spin text-[#007AFF]" :stroke-width="1.8" />
+      <Loader2 class="w-5 h-5 animate-spin text-[#4F46E5]" :stroke-width="1.75" />
       <span class="text-[13px]">正在扫描全部官期预警...</span>
     </div>
 
-    <div v-else-if="!rows.length" class="apple-card py-16 text-center text-[13.5px] text-[#8E8E93]">
+    <div v-else-if="!rows.length" class="apple-card py-16 text-center text-[14px] text-[#6E6E73]">
       当前窗口内暂无待处理官期事项
     </div>
 
@@ -93,7 +93,7 @@
               @click="r.asset_id && $emit('open-asset', r.asset_id)"
             >
               <td class="py-3 pl-5 pr-3 whitespace-nowrap">
-                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11.5px] font-medium border" :class="badgeClass(r.days_left)">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[12px] font-medium border" :class="badgeClass(r.days_left)">
                   {{ r.days_left < 0 ? '已逾期' : r.days_left <= 30 ? '紧急' : r.days_left <= 90 ? '近期' : '观察' }}
                 </span>
               </td>
@@ -121,17 +121,17 @@
             v-for="(item, idx) in grp.items"
             :key="idx"
             type="button"
-            class="p-3.5 rounded-[14px] bg-[#F9FAFB] hover:bg-[#F2F2F7] border border-[#EFEFF4] text-left transition cursor-pointer"
+            class="p-3.5 rounded-2xl bg-[#F9FAFB] hover:bg-[#F2F2F7] border border-[#EFEFF4] text-left transition cursor-pointer"
             @click="item.asset_id && $emit('open-asset', item.asset_id)"
           >
-            <div class="flex items-center justify-between gap-2 text-[11.5px] num-tabular">
+            <div class="flex items-center justify-between gap-2 text-[12px] num-tabular">
               <span class="text-[#6E6E73]">{{ deadlineKindLabel(item.kind) }}</span>
-              <span class="font-medium" :class="item.days_left < 0 ? 'text-[#B42318]' : item.days_left <= 30 ? 'text-[#B54708]' : 'text-[#007AFF]'">
+              <span class="font-medium" :class="item.days_left < 0 ? 'text-[#B42318]' : item.days_left <= 30 ? 'text-[#B54708]' : 'text-[#4F46E5]'">
                 {{ item.days_left < 0 ? `逾期 ${Math.abs(item.days_left)} 天` : `剩 ${item.days_left} 天` }}
               </span>
             </div>
-            <div class="text-[13.5px] font-semibold text-[#111111] truncate mt-1">{{ item.asset_name || item.title }}</div>
-            <div class="text-[11.5px] text-[#8E8E93] mt-1 num-tabular">截止 {{ formatDate(item.date || item.due_date) }}</div>
+            <div class="text-[14px] font-semibold text-[#111111] truncate mt-1">{{ item.asset_name || item.title }}</div>
+            <div class="text-[12px] text-[#6E6E73] mt-1 num-tabular">截止 {{ formatDate(item.date || item.due_date) }}</div>
           </button>
         </div>
       </div>

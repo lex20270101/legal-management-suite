@@ -4,35 +4,35 @@
     <div class="flex flex-wrap items-center justify-between gap-4">
       <div class="flex items-baseline gap-2.5">
         <h1 class="text-[20px] font-semibold tracking-[-0.02em] text-[#18181B]">争议与维权</h1>
-        <span class="text-[12.5px] text-[#8E8E93] num-tabular">{{ total }} 件</span>
+        <span class="text-[13px] text-[#6E6E73] num-tabular">{{ total }} 件</span>
       </div>
 
       <div class="flex items-center gap-2.5">
         <button
           type="button"
-          class="h-9 px-3.5 rounded-full bg-white border border-[#E5E7EB] text-[12.5px] font-medium text-[#374151] hover:bg-zinc-50 inline-flex items-center gap-1.5 cursor-pointer"
+          class="h-8 px-3.5 rounded-full bg-white border border-[#E5E7EB] text-[13px] font-medium text-[#374151] hover:bg-zinc-50 inline-flex items-center gap-1.5 cursor-pointer"
           @click="printProcedures"
         >
-          <Printer class="w-3.5 h-3.5" :stroke-width="1.8" />
+          <Printer class="w-3.5 h-3.5" :stroke-width="1.75" />
           <span>打印</span>
         </button>
         <div class="inline-flex items-center p-1 rounded-full bg-[#ECEEF2] border border-[#E5E7EB]">
           <button
             type="button"
-            class="px-3.5 py-1 rounded-full text-[12.5px] font-medium inline-flex items-center gap-1.5 transition cursor-pointer"
+            class="px-3.5 py-1 rounded-full text-[13px] font-medium inline-flex items-center gap-1.5 transition cursor-pointer"
             :class="viewMode === 'list' ? 'bg-[#4F46E5] text-white' : 'text-[#6E6E73] hover:text-[#111111]'"
             @click="viewMode = 'list'"
           >
-            <List class="w-3.5 h-3.5" :stroke-width="1.8" />
+            <List class="w-3.5 h-3.5" :stroke-width="1.75" />
             <span>列表</span>
           </button>
           <button
             type="button"
-            class="px-3.5 py-1 rounded-full text-[12.5px] font-medium inline-flex items-center gap-1.5 transition cursor-pointer"
+            class="px-3.5 py-1 rounded-full text-[13px] font-medium inline-flex items-center gap-1.5 transition cursor-pointer"
             :class="viewMode === 'board' ? 'bg-[#4F46E5] text-white' : 'text-[#6E6E73] hover:text-[#111111]'"
             @click="viewMode = 'board'"
           >
-            <Columns3 class="w-3.5 h-3.5" :stroke-width="1.8" />
+            <Columns3 class="w-3.5 h-3.5" :stroke-width="1.75" />
             <span>看板</span>
           </button>
         </div>
@@ -40,10 +40,10 @@
         <button
           v-if="editable"
           type="button"
-          class="h-9 px-4 rounded-full bg-[#4F46E5] hover:bg-[#4338CA] text-white text-[12.5px] font-medium inline-flex items-center gap-1.5 press-detent cursor-pointer"
+          class="h-8 px-4 rounded-full bg-[#4F46E5] hover:bg-[#4338CA] text-white text-[13px] font-medium inline-flex items-center gap-1.5 press-detent cursor-pointer"
           @click="openModal(null)"
         >
-          <Plus class="w-3.5 h-3.5" :stroke-width="1.9" />
+          <Plus class="w-3.5 h-3.5" :stroke-width="1.75" />
           <span>新建程序</span>
         </button>
       </div>
@@ -57,7 +57,7 @@
       </div>
       <div class="apple-card p-4">
         <div class="text-[12px] text-[#6E6E73]">在途进行中</div>
-        <div class="text-[24px] font-semibold text-[#007AFF] mt-1 num-tabular">{{ stats?.procedures?.active ?? activeRows.length }}</div>
+        <div class="text-[24px] font-semibold text-[#4F46E5] mt-1 num-tabular">{{ stats?.procedures?.active ?? activeRows.length }}</div>
       </div>
       <div class="apple-card p-4">
         <div class="text-[12px] text-[#6E6E73]">已结案程序</div>
@@ -72,48 +72,48 @@
     </div>
 
     <!-- Filters -->
-    <div class="apple-card p-3.5 flex flex-wrap items-center justify-between gap-3">
+    <div class="apple-card p-4.5 flex flex-wrap items-center justify-between gap-3">
       <div class="flex flex-wrap items-center gap-2">
-        <select v-model="filters.kind" class="h-9 px-3 rounded-[11px] bg-[#F9FAFB] border border-[#E5E7EB] text-[12.5px]" @change="reload">
+        <select v-model="filters.kind" class="h-8 px-3 rounded-[10px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px]" @change="reload">
           <option value="">全部程序类型</option>
           <option v-for="k in kinds" :key="k" :value="k">{{ k }}</option>
         </select>
-        <select v-model="filters.direction" class="h-9 px-3 rounded-[11px] bg-[#F9FAFB] border border-[#E5E7EB] text-[12.5px]" @change="reload">
+        <select v-model="filters.direction" class="h-8 px-3 rounded-[10px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px]" @change="reload">
           <option value="">全部方向</option>
           <option value="我方发起">我方发起</option>
           <option value="对方发起">对方发起</option>
           <option value="官方程序">官方程序</option>
         </select>
-        <select v-model="filters.status" class="h-9 px-3 rounded-[11px] bg-[#F9FAFB] border border-[#E5E7EB] text-[12.5px]" @change="reload">
+        <select v-model="filters.status" class="h-8 px-3 rounded-[10px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px]" @change="reload">
           <option value="">全部状态</option>
           <option value="进行中">进行中</option>
           <option value="已结案">已结案</option>
         </select>
       </div>
       <div class="relative min-w-[240px] flex-1 max-w-[300px]">
-        <Search class="w-3.5 h-3.5 text-[#8E8E93] absolute left-3 top-1/2 -translate-y-1/2" :stroke-width="1.8" />
+        <Search class="w-3.5 h-3.5 text-[#6E6E73] absolute left-3 top-1/2 -translate-y-1/2" :stroke-width="1.75" />
         <input
           v-model="filters.q"
           type="text"
           placeholder="搜索标的商标、相对方、案号..."
-          class="w-full h-9 pl-8.5 pr-3 rounded-[11px] bg-[#F9FAFB] border border-[#E5E7EB] text-[12.5px] focus:outline-none focus:bg-white focus:border-[#007AFF]"
+          class="w-full h-8 pl-8.5 pr-3 rounded-[10px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px] focus:outline-none focus:bg-white focus:border-[#4F46E5]"
         />
       </div>
     </div>
 
     <div v-if="loading" class="apple-card py-20 flex flex-col items-center justify-center gap-2 text-[#6E6E73]">
-      <Loader2 class="w-5 h-5 animate-spin text-[#007AFF]" :stroke-width="1.8" />
+      <Loader2 class="w-5 h-5 animate-spin text-[#4F46E5]" :stroke-width="1.75" />
       <span class="text-[13px]">正在加载官方程序案件...</span>
     </div>
 
-    <div v-else-if="!rows.length" class="apple-card py-16 text-center text-[13.5px] text-[#8E8E93]">
+    <div v-else-if="!rows.length" class="apple-card py-16 text-center text-[14px] text-[#6E6E73]">
       暂无匹配的官方程序记录
     </div>
 
     <!-- List View -->
     <div v-else-if="viewMode === 'list'" class="apple-card overflow-hidden">
       <div class="overflow-x-auto">
-        <table v-col-resize="'ip_procedures'" class="w-full text-left border-collapse">
+        <table v-col-resize="'8002_procedures'" class="w-full text-left border-collapse">
           <thead>
             <tr class="bg-[#F9FAFB] border-b border-[#EFEFF4] text-[12px] font-medium text-[#6E6E73]">
               <th class="py-3 pl-5 pr-3 whitespace-nowrap">程序类型</th>
@@ -133,34 +133,34 @@
                 <button
                   v-if="r.asset_id"
                   type="button"
-                  class="text-left font-medium text-[#007AFF] hover:underline truncate block max-w-full cursor-pointer"
+                  class="text-left font-medium text-[#4F46E5] hover:underline truncate block max-w-full cursor-pointer"
                   @click="$emit('open-asset', r.asset_id)"
                 >
                   {{ r.asset_name || r.target_name || `资产 #${r.asset_id}` }}
                 </button>
                 <div v-else class="font-medium text-[#111111] truncate">{{ r.target_name || '—' }}</div>
-                <div v-if="r.target_reg_no || r.case_ref" class="text-[11.5px] text-[#8E8E93] num-tabular truncate">
+                <div v-if="r.target_reg_no || r.case_ref" class="text-[12px] text-[#6E6E73] num-tabular truncate">
                   {{ r.case_ref || r.target_reg_no }}
                 </div>
               </td>
               <td class="py-3 px-3 max-w-[200px]">
                 <div class="truncate text-[#374151]">{{ r.counterparty || '—' }}</div>
-                <div class="text-[11.5px] text-[#8E8E93] truncate">{{ r.agency || '' }}</div>
+                <div class="text-[12px] text-[#6E6E73] truncate">{{ r.agency || '' }}</div>
               </td>
               <td class="py-3 px-3 whitespace-nowrap num-tabular">
                 <div class="text-[#374151]">{{ formatDate(r.filed_date) }}</div>
-                <div v-if="r.deadline" class="text-[11.5px] text-[#FF9500]">限 {{ formatDate(r.deadline) }}</div>
+                <div v-if="r.deadline" class="text-[12px] text-[#FF9500]">限 {{ formatDate(r.deadline) }}</div>
               </td>
               <td class="py-3 px-3 whitespace-nowrap">
                 <div class="flex items-center gap-1.5">
-                  <span class="px-2.5 py-0.5 rounded-full text-[11.5px] font-medium border" :class="statusPillClass(r.status)">
+                  <span class="px-2.5 py-0.5 rounded-full text-[12px] font-medium border" :class="statusPillClass(r.status)">
                     {{ r.status || '进行中' }}
                   </span>
                   <span v-if="r.result && r.result !== '待定'" class="text-[12px] text-[#6E6E73]">{{ r.result }}</span>
                 </div>
               </td>
               <td v-if="editable" class="py-3 pl-3 pr-5 text-right whitespace-nowrap">
-                <button type="button" class="text-[12px] text-[#007AFF] hover:underline mr-3 cursor-pointer" @click="openModal(r)">编辑</button>
+                <button type="button" class="text-[12px] text-[#4F46E5] hover:underline mr-3 cursor-pointer" @click="openModal(r)">编辑</button>
                 <button type="button" class="text-[12px] text-[#B42318] hover:underline cursor-pointer" @click="handleDelete(r)">删除</button>
               </td>
             </tr>
@@ -174,21 +174,21 @@
       <div class="apple-card p-5 space-y-3">
         <div class="flex items-center justify-between pb-2 border-b border-[#EFEFF4]">
           <div class="flex items-center gap-2">
-            <span class="w-2 h-2 rounded-full bg-[#007AFF]"></span>
+            <span class="w-2 h-2 rounded-full bg-[#4F46E5]"></span>
             <h2 class="text-[14px] font-semibold text-[#111111]">进行中案件</h2>
           </div>
           <span class="text-[12px] text-[#6E6E73] num-tabular">{{ activeRows.length }} 件</span>
         </div>
         <div class="space-y-2.5 max-h-[600px] overflow-y-auto pr-1">
-          <div v-for="r in activeRows" :key="r.id" class="p-3.5 rounded-[14px] bg-[#F9FAFB] border border-[#EFEFF4] space-y-1.5">
+          <div v-for="r in activeRows" :key="r.id" class="p-3.5 rounded-2xl bg-[#F9FAFB] border border-[#EFEFF4] space-y-1.5">
             <div class="flex items-center justify-between gap-2">
               <span class="text-[12px] font-medium px-2 py-0.5 rounded-full bg-white border border-[#E5E7EB]">{{ r.kind }}</span>
-              <span class="text-[11.5px] text-[#6E6E73] num-tabular">期限 {{ formatDate(r.deadline) }}</span>
+              <span class="text-[12px] text-[#6E6E73] num-tabular">期限 {{ formatDate(r.deadline) }}</span>
             </div>
-            <div class="text-[13.5px] font-semibold text-[#111111]">{{ r.asset_name || r.target_name || '未填标的' }}</div>
+            <div class="text-[14px] font-semibold text-[#111111]">{{ r.asset_name || r.target_name || '未填标的' }}</div>
             <div class="flex items-center justify-between text-[12px] text-[#6E6E73]">
               <span>{{ r.direction || '—' }} · {{ r.counterparty || r.agency || '—' }}</span>
-              <button v-if="editable" type="button" class="text-[#007AFF] hover:underline cursor-pointer" @click="openModal(r)">维护</button>
+              <button v-if="editable" type="button" class="text-[#4F46E5] hover:underline cursor-pointer" @click="openModal(r)">维护</button>
             </div>
           </div>
         </div>
@@ -203,15 +203,15 @@
           <span class="text-[12px] text-[#6E6E73] num-tabular">{{ closedRows.length }} 件</span>
         </div>
         <div class="space-y-2.5 max-h-[600px] overflow-y-auto pr-1">
-          <div v-for="r in closedRows" :key="r.id" class="p-3.5 rounded-[14px] bg-[#F9FAFB] border border-[#EFEFF4] space-y-1.5">
+          <div v-for="r in closedRows" :key="r.id" class="p-3.5 rounded-2xl bg-[#F9FAFB] border border-[#EFEFF4] space-y-1.5">
             <div class="flex items-center justify-between gap-2">
               <span class="text-[12px] font-medium px-2 py-0.5 rounded-full bg-white border border-[#E5E7EB]">{{ r.kind }}</span>
               <span class="text-[12px] font-medium text-[#111111]">{{ r.result || '已结案' }}</span>
             </div>
-            <div class="text-[13.5px] font-semibold text-[#111111]">{{ r.asset_name || r.target_name || '未填标的' }}</div>
+            <div class="text-[14px] font-semibold text-[#111111]">{{ r.asset_name || r.target_name || '未填标的' }}</div>
             <div class="flex items-center justify-between text-[12px] text-[#6E6E73] num-tabular">
               <span>结案 {{ formatDate(r.result_date) }} · {{ r.counterparty || '—' }}</span>
-              <button v-if="editable" type="button" class="text-[#007AFF] hover:underline cursor-pointer" @click="openModal(r)">查看</button>
+              <button v-if="editable" type="button" class="text-[#4F46E5] hover:underline cursor-pointer" @click="openModal(r)">查看</button>
             </div>
           </div>
         </div>
@@ -225,20 +225,20 @@
           <div class="px-6 py-4 border-b border-[#EFEFF4] flex items-center justify-between">
             <h2 class="text-[16px] font-semibold">{{ editTarget ? '编辑官方程序' : '新建官方程序' }}</h2>
             <button type="button" class="w-8 h-8 rounded-full hover:bg-[#F5F5F7] flex items-center justify-center cursor-pointer" @click="modalOpen = false">
-              <X class="w-4 h-4" :stroke-width="1.8" />
+              <X class="w-4 h-4" :stroke-width="1.75" />
             </button>
           </div>
           <form class="p-6 space-y-4 max-h-[75vh] overflow-y-auto" @submit.prevent="handleSave">
             <div class="grid grid-cols-2 gap-4">
               <div>
                 <label class="block text-[12px] font-medium text-[#6E6E73] mb-1">程序类型 *</label>
-                <select v-model="form.kind" required class="w-full h-10 px-3 rounded-[12px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px]">
+                <select v-model="form.kind" required class="w-full h-10 px-3 rounded-[10px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px]">
                   <option v-for="k in kinds" :key="k" :value="k">{{ k }}</option>
                 </select>
               </div>
               <div>
                 <label class="block text-[12px] font-medium text-[#6E6E73] mb-1">程序方向</label>
-                <select v-model="form.direction" class="w-full h-10 px-3 rounded-[12px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px]">
+                <select v-model="form.direction" class="w-full h-10 px-3 rounded-[10px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px]">
                   <option value="我方发起">我方发起</option>
                   <option value="对方发起">对方发起</option>
                   <option value="官方程序">官方程序</option>
@@ -246,38 +246,38 @@
               </div>
               <div>
                 <label class="block text-[12px] font-medium text-[#6E6E73] mb-1">标的/对方商标名称</label>
-                <input v-model.trim="form.target_name" type="text" class="w-full h-10 px-3 rounded-[12px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px]" />
+                <input v-model.trim="form.target_name" type="text" class="w-full h-10 px-3 rounded-[10px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px]" />
               </div>
               <div>
                 <label class="block text-[12px] font-medium text-[#6E6E73] mb-1">标的注册号 / 案号</label>
-                <input v-model.trim="form.target_reg_no" type="text" class="w-full h-10 px-3 rounded-[12px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px] num-tabular" />
+                <input v-model.trim="form.target_reg_no" type="text" class="w-full h-10 px-3 rounded-[10px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px] num-tabular" />
               </div>
               <div>
                 <label class="block text-[12px] font-medium text-[#6E6E73] mb-1">相对方</label>
-                <input v-model.trim="form.counterparty" type="text" class="w-full h-10 px-3 rounded-[12px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px]" />
+                <input v-model.trim="form.counterparty" type="text" class="w-full h-10 px-3 rounded-[10px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px]" />
               </div>
               <div>
                 <label class="block text-[12px] font-medium text-[#6E6E73] mb-1">代理机构</label>
-                <input v-model.trim="form.agency" type="text" class="w-full h-10 px-3 rounded-[12px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px]" />
+                <input v-model.trim="form.agency" type="text" class="w-full h-10 px-3 rounded-[10px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px]" />
               </div>
               <div>
                 <label class="block text-[12px] font-medium text-[#6E6E73] mb-1">提交日</label>
-                <input v-model="form.filed_date" type="date" class="w-full h-10 px-3 rounded-[12px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px]" />
+                <input v-model="form.filed_date" type="date" class="w-full h-10 px-3 rounded-[10px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px]" />
               </div>
               <div>
                 <label class="block text-[12px] font-medium text-[#6E6E73] mb-1">法定期限</label>
-                <input v-model="form.deadline" type="date" class="w-full h-10 px-3 rounded-[12px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px]" />
+                <input v-model="form.deadline" type="date" class="w-full h-10 px-3 rounded-[10px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px]" />
               </div>
               <div>
                 <label class="block text-[12px] font-medium text-[#6E6E73] mb-1">当前状态</label>
-                <select v-model="form.status" class="w-full h-10 px-3 rounded-[12px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px]">
+                <select v-model="form.status" class="w-full h-10 px-3 rounded-[10px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px]">
                   <option value="进行中">进行中</option>
                   <option value="已结案">已结案</option>
                 </select>
               </div>
               <div>
                 <label class="block text-[12px] font-medium text-[#6E6E73] mb-1">审理结果</label>
-                <select v-model="form.result" class="w-full h-10 px-3 rounded-[12px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px]">
+                <select v-model="form.result" class="w-full h-10 px-3 rounded-[10px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px]">
                   <option value="待定">待定</option>
                   <option value="成功">成功</option>
                   <option value="部分支持">部分支持</option>
@@ -289,7 +289,7 @@
             </div>
             <div>
               <label class="block text-[12px] font-medium text-[#6E6E73] mb-1">备注说明</label>
-              <textarea v-model.trim="form.remark" rows="2" class="w-full p-3 rounded-[12px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px]"></textarea>
+              <textarea v-model.trim="form.remark" rows="2" class="w-full p-3 rounded-[10px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px]"></textarea>
             </div>
             <div class="flex justify-end gap-2 pt-2">
               <button type="button" class="h-9 px-4 rounded-full bg-white border border-[#E5E7EB] text-[13px] cursor-pointer" @click="modalOpen = false">取消</button>

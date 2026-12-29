@@ -17,7 +17,7 @@
               class="w-8 h-8 rounded-full hover:bg-[#F5F5F7] flex items-center justify-center text-[#6E6E73] hover:text-[#111111] transition cursor-pointer"
               @click="$emit('close')"
             >
-              <X class="w-4 h-4" :stroke-width="1.8" />
+              <X class="w-4 h-4" :stroke-width="1.75" />
             </button>
           </div>
 
@@ -30,7 +30,7 @@
                 <select
                   v-model="form.type"
                   :disabled="isEdit"
-                  class="w-full h-10 px-3 rounded-[12px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px] text-[#111111] disabled:opacity-60 focus:outline-none focus:bg-white focus:border-[#007AFF]"
+                  class="w-full h-10 px-3 rounded-[10px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px] text-[#111111] disabled:opacity-60 focus:outline-none focus:bg-white focus:border-[#4F46E5]"
                 >
                   <option v-for="(label, key) in assetTypes" :key="key" :value="key">{{ label }}</option>
                 </select>
@@ -40,7 +40,7 @@
                 <label class="block text-[12px] font-medium text-[#6E6E73] mb-1.5">法律状态</label>
                 <select
                   v-model="form.status"
-                  class="w-full h-10 px-3 rounded-[12px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px] text-[#111111] focus:outline-none focus:bg-white focus:border-[#007AFF]"
+                  class="w-full h-10 px-3 rounded-[10px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px] text-[#111111] focus:outline-none focus:bg-white focus:border-[#4F46E5]"
                 >
                   <option value="">未填写</option>
                   <option v-for="s in statuses" :key="s" :value="s">{{ s }}</option>
@@ -54,13 +54,13 @@
                   type="text"
                   required
                   placeholder="请输入商标名称、专利名称或作品名称"
-                  class="w-full h-10 px-3 rounded-[12px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px] text-[#111111] focus:outline-none focus:bg-white focus:border-[#007AFF]"
+                  class="w-full h-10 px-3 rounded-[10px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px] text-[#111111] focus:outline-none focus:bg-white focus:border-[#4F46E5]"
                 />
                 <div
                   v-if="dupWarning.length"
-                  class="mt-2 p-3 rounded-[12px] bg-[#FFFAEB] border border-[#FEDF89] text-[12px] text-[#B54708] flex items-start gap-2"
+                  class="mt-2 p-3 rounded-[10px] bg-[#FFFAEB] border border-[#FEDF89] text-[12px] text-[#B54708] flex items-start gap-2"
                 >
-                  <AlertTriangle class="w-4 h-4 shrink-0 mt-0.5" :stroke-width="1.8" />
+                  <AlertTriangle class="w-4 h-4 shrink-0 mt-0.5" :stroke-width="1.75" />
                   <div>
                     <span class="font-medium">发现同名/近似归档记录：</span>
                     <span v-for="(d, idx) in dupWarning" :key="d.id">
@@ -76,7 +76,7 @@
                   v-model.trim="form.reg_no"
                   type="text"
                   placeholder="如：65432100"
-                  class="w-full h-10 px-3 rounded-[12px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px] text-[#111111] num-tabular focus:outline-none focus:bg-white focus:border-[#007AFF]"
+                  class="w-full h-10 px-3 rounded-[10px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px] text-[#111111] num-tabular focus:outline-none focus:bg-white focus:border-[#4F46E5]"
                 />
               </div>
 
@@ -87,7 +87,7 @@
                   list="ip-owners-list"
                   type="text"
                   placeholder="选择或输入权利人"
-                  class="w-full h-10 px-3 rounded-[12px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px] text-[#111111] focus:outline-none focus:bg-white focus:border-[#007AFF]"
+                  class="w-full h-10 px-3 rounded-[10px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px] text-[#111111] focus:outline-none focus:bg-white focus:border-[#4F46E5]"
                 />
                 <datalist id="ip-owners-list">
                   <option v-for="o in owners" :key="o" :value="o" />
@@ -100,7 +100,7 @@
                   v-model.trim="form.applicant"
                   type="text"
                   placeholder="若与权利人不同可填写"
-                  class="w-full h-10 px-3 rounded-[12px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px] text-[#111111] focus:outline-none focus:bg-white focus:border-[#007AFF]"
+                  class="w-full h-10 px-3 rounded-[10px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px] text-[#111111] focus:outline-none focus:bg-white focus:border-[#4F46E5]"
                 />
               </div>
 
@@ -108,7 +108,7 @@
                 <label class="block text-[12px] font-medium text-[#6E6E73] mb-1.5">法域 / 地区</label>
                 <select
                   v-model="form.region"
-                  class="w-full h-10 px-3 rounded-[12px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px] text-[#111111] focus:outline-none focus:bg-white focus:border-[#007AFF]"
+                  class="w-full h-10 px-3 rounded-[10px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px] text-[#111111] focus:outline-none focus:bg-white focus:border-[#4F46E5]"
                 >
                   <option value="">默认</option>
                   <option v-for="r in regions" :key="r" :value="r">{{ r }}</option>
@@ -119,7 +119,7 @@
                 <label class="block text-[12px] font-medium text-[#6E6E73] mb-1.5">取得方式</label>
                 <select
                   v-model="form.acquire"
-                  class="w-full h-10 px-3 rounded-[12px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px] text-[#111111] focus:outline-none focus:bg-white focus:border-[#007AFF]"
+                  class="w-full h-10 px-3 rounded-[10px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px] text-[#111111] focus:outline-none focus:bg-white focus:border-[#4F46E5]"
                 >
                   <option value="">未填写</option>
                   <option v-for="a in acquires" :key="a" :value="a">{{ a }}</option>
@@ -133,7 +133,7 @@
                   list="ip-agencies-list"
                   type="text"
                   placeholder="选择或输入代理机构"
-                  class="w-full h-10 px-3 rounded-[12px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px] text-[#111111] focus:outline-none focus:bg-white focus:border-[#007AFF]"
+                  class="w-full h-10 px-3 rounded-[10px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px] text-[#111111] focus:outline-none focus:bg-white focus:border-[#4F46E5]"
                 />
                 <datalist id="ip-agencies-list">
                   <option v-for="ag in agencies" :key="ag" :value="ag" />
@@ -145,7 +145,7 @@
                 <input
                   v-model="form.apply_date"
                   type="date"
-                  class="w-full h-10 px-3 rounded-[12px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px] text-[#111111] num-tabular focus:outline-none focus:bg-white focus:border-[#007AFF]"
+                  class="w-full h-10 px-3 rounded-[10px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px] text-[#111111] num-tabular focus:outline-none focus:bg-white focus:border-[#4F46E5]"
                 />
               </div>
 
@@ -154,7 +154,7 @@
                 <input
                   v-model="form.grant_date"
                   type="date"
-                  class="w-full h-10 px-3 rounded-[12px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px] text-[#111111] num-tabular focus:outline-none focus:bg-white focus:border-[#007AFF]"
+                  class="w-full h-10 px-3 rounded-[10px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px] text-[#111111] num-tabular focus:outline-none focus:bg-white focus:border-[#4F46E5]"
                 />
               </div>
 
@@ -163,20 +163,20 @@
                 <input
                   v-model="form.expire_date"
                   type="date"
-                  class="w-full h-10 px-3 rounded-[12px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px] text-[#111111] num-tabular focus:outline-none focus:bg-white focus:border-[#007AFF]"
+                  class="w-full h-10 px-3 rounded-[10px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px] text-[#111111] num-tabular focus:outline-none focus:bg-white focus:border-[#4F46E5]"
                 />
               </div>
             </div>
 
             <!-- Type-Specific Fields -->
-            <div v-if="form.type === 'trademark'" class="p-4 rounded-[16px] bg-[#F9FAFB] border border-[#EFEFF4] space-y-4">
+            <div v-if="form.type === 'trademark'" class="p-4 rounded-2xl bg-[#F9FAFB] border border-[#EFEFF4] space-y-4">
               <div class="text-[12px] font-semibold text-[#6E6E73]">商标专属信息</div>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label class="block text-[12px] font-medium text-[#6E6E73] mb-1.5">国际分类 (1–45 类)</label>
                   <select
                     v-model.number="form.tm_class"
-                    class="w-full h-10 px-3 rounded-[12px] bg-white border border-[#E5E7EB] text-[13px] text-[#111111] focus:outline-none focus:border-[#007AFF]"
+                    class="w-full h-10 px-3 rounded-[10px] bg-white border border-[#E5E7EB] text-[13px] text-[#111111] focus:outline-none focus:border-[#4F46E5]"
                   >
                     <option value="">请选择分类</option>
                     <option v-for="c in tmClasses" :key="c.id" :value="c.id">{{ c.name }}</option>
@@ -187,7 +187,7 @@
                   <input
                     v-model="form.prelim_date"
                     type="date"
-                    class="w-full h-10 px-3 rounded-[12px] bg-white border border-[#E5E7EB] text-[13px] text-[#111111] num-tabular focus:outline-none focus:border-[#007AFF]"
+                    class="w-full h-10 px-3 rounded-[10px] bg-white border border-[#E5E7EB] text-[13px] text-[#111111] num-tabular focus:outline-none focus:border-[#4F46E5]"
                   />
                 </div>
                 <div class="sm:col-span-2">
@@ -200,7 +200,7 @@
                     v-model="form.goods"
                     rows="2"
                     placeholder="填写核准注册的商品或服务小项（支持 1. / 2. 自动续编）"
-                    class="w-full p-3 rounded-[12px] bg-white border border-[#E5E7EB] text-[13px] text-[#111111] focus:outline-none focus:border-[#007AFF]"
+                    class="w-full p-3 rounded-[10px] bg-white border border-[#E5E7EB] text-[13px] text-[#111111] focus:outline-none focus:border-[#4F46E5]"
                     @blur="formatAssetField('goods')"
                     @keydown.enter="onAssetNumberedEnter('goods', $event)"
                   ></textarea>
@@ -208,14 +208,14 @@
               </div>
             </div>
 
-            <div v-else-if="form.type === 'patent'" class="p-4 rounded-[16px] bg-[#F9FAFB] border border-[#EFEFF4] space-y-4">
+            <div v-else-if="form.type === 'patent'" class="p-4 rounded-2xl bg-[#F9FAFB] border border-[#EFEFF4] space-y-4">
               <div class="text-[12px] font-semibold text-[#6E6E73]">专利专属信息</div>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label class="block text-[12px] font-medium text-[#6E6E73] mb-1.5">专利类型</label>
                   <select
                     v-model="form.patent_type"
-                    class="w-full h-10 px-3 rounded-[12px] bg-white border border-[#E5E7EB] text-[13px] text-[#111111] focus:outline-none focus:border-[#007AFF]"
+                    class="w-full h-10 px-3 rounded-[10px] bg-white border border-[#E5E7EB] text-[13px] text-[#111111] focus:outline-none focus:border-[#4F46E5]"
                   >
                     <option value="">请选择</option>
                     <option value="发明专利">发明专利</option>
@@ -229,13 +229,13 @@
                     v-model.trim="form.annual_fee_md"
                     type="text"
                     placeholder="例如 06-15"
-                    class="w-full h-10 px-3 rounded-[12px] bg-white border border-[#E5E7EB] text-[13px] text-[#111111] num-tabular focus:outline-none focus:border-[#007AFF]"
+                    class="w-full h-10 px-3 rounded-[10px] bg-white border border-[#E5E7EB] text-[13px] text-[#111111] num-tabular focus:outline-none focus:border-[#4F46E5]"
                   />
                 </div>
               </div>
             </div>
 
-            <div v-else-if="form.type === 'software'" class="p-4 rounded-[16px] bg-[#F9FAFB] border border-[#EFEFF4] space-y-4">
+            <div v-else-if="form.type === 'software'" class="p-4 rounded-2xl bg-[#F9FAFB] border border-[#EFEFF4] space-y-4">
               <div class="text-[12px] font-semibold text-[#6E6E73]">软件著作权信息</div>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
@@ -243,7 +243,7 @@
                   <input
                     v-model.trim="form.short_name"
                     type="text"
-                    class="w-full h-10 px-3 rounded-[12px] bg-white border border-[#E5E7EB] text-[13px] text-[#111111] focus:outline-none focus:border-[#007AFF]"
+                    class="w-full h-10 px-3 rounded-[10px] bg-white border border-[#E5E7EB] text-[13px] text-[#111111] focus:outline-none focus:border-[#4F46E5]"
                   />
                 </div>
                 <div>
@@ -252,13 +252,13 @@
                     v-model.trim="form.version_no"
                     type="text"
                     placeholder="如 V1.0"
-                    class="w-full h-10 px-3 rounded-[12px] bg-white border border-[#E5E7EB] text-[13px] text-[#111111] focus:outline-none focus:border-[#007AFF]"
+                    class="w-full h-10 px-3 rounded-[10px] bg-white border border-[#E5E7EB] text-[13px] text-[#111111] focus:outline-none focus:border-[#4F46E5]"
                   />
                 </div>
               </div>
             </div>
 
-            <div v-else-if="form.type === 'domain'" class="p-4 rounded-[16px] bg-[#F9FAFB] border border-[#EFEFF4] space-y-4">
+            <div v-else-if="form.type === 'domain'" class="p-4 rounded-2xl bg-[#F9FAFB] border border-[#EFEFF4] space-y-4">
               <div class="text-[12px] font-semibold text-[#6E6E73]">域名与备案信息</div>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
@@ -266,7 +266,7 @@
                   <input
                     v-model.trim="form.url"
                     type="text"
-                    class="w-full h-10 px-3 rounded-[12px] bg-white border border-[#E5E7EB] text-[13px] text-[#111111] focus:outline-none focus:border-[#007AFF]"
+                    class="w-full h-10 px-3 rounded-[10px] bg-white border border-[#E5E7EB] text-[13px] text-[#111111] focus:outline-none focus:border-[#4F46E5]"
                   />
                 </div>
                 <div>
@@ -274,7 +274,7 @@
                   <input
                     v-model.trim="form.icp_no"
                     type="text"
-                    class="w-full h-10 px-3 rounded-[12px] bg-white border border-[#E5E7EB] text-[13px] text-[#111111] focus:outline-none focus:border-[#007AFF]"
+                    class="w-full h-10 px-3 rounded-[10px] bg-white border border-[#E5E7EB] text-[13px] text-[#111111] focus:outline-none focus:border-[#4F46E5]"
                   />
                 </div>
               </div>
@@ -290,13 +290,13 @@
                 v-model="form.remark"
                 rows="2"
                 placeholder="补充其他跟进信息或限制条件（支持 1. / 2. 自动续编）"
-                class="w-full p-3 rounded-[12px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px] text-[#111111] focus:outline-none focus:bg-white focus:border-[#007AFF]"
+                class="w-full p-3 rounded-[10px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px] text-[#111111] focus:outline-none focus:bg-white focus:border-[#4F46E5]"
                 @blur="formatAssetField('remark')"
                 @keydown.enter="onAssetNumberedEnter('remark', $event)"
               ></textarea>
             </div>
 
-            <div v-if="assetAudit.anomalies.length || assetAudit.missing.length" class="p-3.5 rounded-[12px] bg-[#FFFAEB] border border-[#FEDF89] text-[12px] text-[#92400E] space-y-1.5">
+            <div v-if="assetAudit.anomalies.length || assetAudit.missing.length" class="p-3.5 rounded-[10px] bg-[#FFFAEB] border border-[#FEDF89] text-[12px] text-[#92400E] space-y-1.5">
               <div v-if="assetAudit.anomalies.length" class="space-y-1">
                 <div class="font-semibold text-[#B45309]">台账核查提示（疑似填错）：</div>
                 <div v-for="(item, idx) in assetAudit.anomalies" :key="idx">· {{ item.msg }}</div>
@@ -306,7 +306,7 @@
               </div>
             </div>
 
-            <div v-if="errorMsg" class="p-3 rounded-[12px] bg-[#FEF3F2] border border-[#FECDCA] text-[12.5px] text-[#B42318]">
+            <div v-if="errorMsg" class="p-3 rounded-[10px] bg-[#FEF3F2] border border-[#FECDCA] text-[13px] text-[#B42318]">
               {{ errorMsg }}
             </div>
 
@@ -323,7 +323,7 @@
                 :disabled="saving"
                 class="h-9 px-5 rounded-full bg-[#4F46E5] hover:bg-[#4338CA] disabled:opacity-60 text-white text-[13px] font-medium inline-flex items-center gap-1.5 press-detent cursor-pointer"
               >
-                <Loader2 v-if="saving" class="w-3.5 h-3.5 animate-spin" :stroke-width="1.8" />
+                <Loader2 v-if="saving" class="w-3.5 h-3.5 animate-spin" :stroke-width="1.75" />
                 <span>{{ saving ? '正在保存...' : isEdit ? '保存更改' : '确认创建' }}</span>
               </button>
             </div>

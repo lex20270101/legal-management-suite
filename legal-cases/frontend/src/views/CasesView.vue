@@ -3,28 +3,28 @@
     <div class="flex flex-wrap items-center justify-between gap-4">
       <div class="flex items-baseline gap-2.5">
         <h1 class="text-[20px] font-semibold tracking-[-0.02em] text-[#18181B]">案件管理</h1>
-        <span class="text-[12.5px] text-[#8E8E93] num-tabular">{{ caseTotal }} 案 · {{ total }} 程序</span>
+        <span class="text-[13px] text-[#6E6E73] num-tabular">{{ caseTotal }} 案 · {{ total }} 程序</span>
       </div>
 
       <div class="flex items-center gap-2">
         <div class="inline-flex items-center p-1 rounded-full bg-[#ECEEF2] border border-[#E5E7EB]">
-          <button type="button" class="px-3.5 py-1 rounded-full text-[12.5px] font-medium cursor-pointer" :class="viewMode === 'list' ? 'bg-[#2563EB] text-white' : 'text-[#6E6E73]'" @click="viewMode = 'list'">列表</button>
-          <button type="button" class="px-3.5 py-1 rounded-full text-[12.5px] font-medium cursor-pointer" :class="viewMode === 'board' ? 'bg-[#2563EB] text-white' : 'text-[#6E6E73]'" @click="viewMode = 'board'">看板</button>
-          <button type="button" class="px-3.5 py-1 rounded-full text-[12.5px] font-medium cursor-pointer" :class="viewMode === 'high' ? 'bg-[#2563EB] text-white' : 'text-[#6E6E73]'" @click="setHighValueMode">高额案件</button>
+          <button type="button" class="px-3.5 py-1 rounded-full text-[13px] font-medium cursor-pointer" :class="viewMode === 'list' ? 'bg-[#2563EB] text-white' : 'text-[#6E6E73]'" @click="viewMode = 'list'">列表</button>
+          <button type="button" class="px-3.5 py-1 rounded-full text-[13px] font-medium cursor-pointer" :class="viewMode === 'board' ? 'bg-[#2563EB] text-white' : 'text-[#6E6E73]'" @click="viewMode = 'board'">看板</button>
+          <button type="button" class="px-3.5 py-1 rounded-full text-[13px] font-medium cursor-pointer" :class="viewMode === 'high' ? 'bg-[#2563EB] text-white' : 'text-[#6E6E73]'" @click="setHighValueMode">高额案件</button>
         </div>
 
-        <button type="button" class="h-9 px-3.5 rounded-full bg-white border border-[#E5E7EB] text-[12.5px] font-medium inline-flex items-center gap-1.5 cursor-pointer" @click="printCasesListA4(displayRows, `共 ${onlyIssue ? displayRows.length : total} 程序`)">
-          <Printer class="w-3.5 h-3.5 text-[#6E6E73]" :stroke-width="1.8" />
+        <button type="button" class="h-8 px-3.5 rounded-full bg-white border border-[#E5E7EB] text-[13px] font-medium inline-flex items-center gap-1.5 cursor-pointer" @click="printCasesListA4(displayRows, `共 ${onlyIssue ? displayRows.length : total} 程序`)">
+          <Printer class="w-3.5 h-3.5 text-[#6E6E73]" :stroke-width="1.75" />
           <span>打印</span>
         </button>
 
-        <button type="button" class="h-9 px-4 rounded-full bg-white border border-[#E5E7EB] text-[12.5px] font-medium inline-flex items-center gap-1.5 cursor-pointer" @click="triggerExportXlsx(buildParams())">
-          <Download class="w-3.5 h-3.5 text-[#6E6E73]" :stroke-width="1.8" />
+        <button type="button" class="h-8 px-4 rounded-full bg-white border border-[#E5E7EB] text-[13px] font-medium inline-flex items-center gap-1.5 cursor-pointer" @click="triggerExportXlsx(buildParams())">
+          <Download class="w-3.5 h-3.5 text-[#6E6E73]" :stroke-width="1.75" />
           <span>导出 Excel</span>
         </button>
 
-        <button v-if="editable" type="button" class="h-9 px-4 rounded-full bg-[#2563EB] text-white text-[12.5px] font-medium inline-flex items-center gap-1.5 cursor-pointer" @click="$emit('create-case')">
-          <Plus class="w-3.5 h-3.5" :stroke-width="1.9" />
+        <button v-if="editable" type="button" class="h-8 px-4 rounded-full bg-[#2563EB] text-white text-[13px] font-medium inline-flex items-center gap-1.5 cursor-pointer" @click="$emit('create-case')">
+          <Plus class="w-3.5 h-3.5" :stroke-width="1.75" />
           <span>新建案件</span>
         </button>
       </div>
@@ -50,50 +50,50 @@
             :class="onlyIssue ? 'bg-[#FFFAEB] border-[#F59E0B] text-[#B45309]' : 'bg-[#F5F5F7] border-transparent text-[#6E6E73]'"
             @click="onlyIssue = !onlyIssue"
           >
-            <AlertTriangle class="w-3.5 h-3.5" :stroke-width="1.8" />
+            <AlertTriangle class="w-3.5 h-3.5" :stroke-width="1.75" />
             <span>异常/漏填 ({{ issueCount }})</span>
           </button>
         </div>
         <div class="relative min-w-[240px] flex-1 max-w-[320px]">
-          <Search class="w-3.5 h-3.5 text-[#8E8E93] absolute left-3 top-1/2 -translate-y-1/2" :stroke-width="1.8" />
-          <input v-model="filters.q" type="text" placeholder="搜索案号、当事人、案由、承办人..." class="w-full h-9 pl-8.5 pr-3 rounded-[11px] bg-[#F9FAFB] border border-[#E5E7EB] text-[12.5px]" />
+          <Search class="w-3.5 h-3.5 text-[#6E6E73] absolute left-3 top-1/2 -translate-y-1/2" :stroke-width="1.75" />
+          <input v-model="filters.q" type="text" placeholder="搜索案号、当事人、案由、承办人..." class="w-full h-8 pl-8.5 pr-3 rounded-[10px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px]" />
         </div>
       </div>
 
       <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-[#F2F2F7]">
-        <select v-model="filters.case_type" v-fit-select class="h-8.5 px-2.5 rounded-[10px] bg-[#F9FAFB] border border-[#E5E7EB] text-[12px]" @change="reload(1)">
+        <select v-model="filters.case_type" v-fit-select class="h-8 px-2.5 rounded-[10px] bg-[#F9FAFB] border border-[#E5E7EB] text-[12px]" @change="reload(1)">
           <option value="">全部案件类型</option>
           <option v-for="t in metaTypes" :key="t" :value="t">{{ t }}</option>
         </select>
-        <select v-model="filters.stage" v-fit-select class="h-8.5 px-2.5 rounded-[10px] bg-[#F9FAFB] border border-[#E5E7EB] text-[12px]" @change="reload(1)">
+        <select v-model="filters.stage" v-fit-select class="h-8 px-2.5 rounded-[10px] bg-[#F9FAFB] border border-[#E5E7EB] text-[12px]" @change="reload(1)">
           <option value="">全部审理程序</option>
           <option v-for="s in metaStages" :key="s" :value="s">{{ s }}</option>
         </select>
-        <select v-model="filters.role" v-fit-select class="h-8.5 px-2.5 rounded-[10px] bg-[#F9FAFB] border border-[#E5E7EB] text-[12px]" @change="reload(1)">
+        <select v-model="filters.role" v-fit-select class="h-8 px-2.5 rounded-[10px] bg-[#F9FAFB] border border-[#E5E7EB] text-[12px]" @change="reload(1)">
           <option value="">全部诉讼地位</option>
           <option v-for="r in metaRoles" :key="r" :value="r">{{ r }}</option>
         </select>
-        <select v-model="filters.owner" v-fit-select class="h-8.5 px-2.5 rounded-[10px] bg-[#F9FAFB] border border-[#E5E7EB] text-[12px]" @change="reload(1)">
+        <select v-model="filters.owner" v-fit-select class="h-8 px-2.5 rounded-[10px] bg-[#F9FAFB] border border-[#E5E7EB] text-[12px]" @change="reload(1)">
           <option value="">全部承办人</option>
           <option v-for="o in metaOwners" :key="o" :value="o">{{ o }}</option>
         </select>
-        <select v-model="filters.year" v-fit-select class="h-8.5 px-2.5 rounded-[10px] bg-[#F9FAFB] border border-[#E5E7EB] text-[12px]" @change="reload(1)">
+        <select v-model="filters.year" v-fit-select class="h-8 px-2.5 rounded-[10px] bg-[#F9FAFB] border border-[#E5E7EB] text-[12px]" @change="reload(1)">
           <option value="">全部年份</option>
           <option v-for="y in metaYears" :key="y" :value="y">{{ y }}年</option>
         </select>
-        <select v-model="filters.sort" v-fit-select class="h-8.5 px-2.5 rounded-[10px] bg-[#F9FAFB] border border-[#E5E7EB] text-[12px]" @change="reload(1)">
+        <select v-model="filters.sort" v-fit-select class="h-8 px-2.5 rounded-[10px] bg-[#F9FAFB] border border-[#E5E7EB] text-[12px]" @change="reload(1)">
           <option value="received_date">按收案日降序</option>
           <option value="hearing_date">按开庭日</option>
           <option value="claim_amount">按标的额降序</option>
           <option value="award_amount">按判裁额降序</option>
         </select>
-        <button v-if="hasExtra" type="button" class="h-8.5 px-3 rounded-full bg-[#F5F5F7] text-[12px] cursor-pointer" @click="resetFilters">重置</button>
+        <button v-if="hasExtra" type="button" class="h-8 px-3 rounded-full bg-[#F5F5F7] text-[12px] cursor-pointer" @click="resetFilters">重置</button>
       </div>
     </div>
 
     <!-- Bulk Selection Bar -->
     <div v-if="editable && selectedIds.length" class="bg-blue-50/90 border border-blue-200 rounded-2xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
-      <span class="text-[12.5px] font-medium text-blue-900 num-tabular">已勾选 {{ selectedIds.length }} 件案件</span>
+      <span class="text-[13px] font-medium text-blue-900 num-tabular">已勾选 {{ selectedIds.length }} 件案件</span>
       <div class="flex flex-wrap items-center gap-2">
         <select v-model="bulkStatus" class="h-8 px-2.5 rounded-lg bg-white border border-blue-200 text-[12px]">
           <option value="">批量改状态...</option>
@@ -114,14 +114,14 @@
     </div>
 
     <div v-if="loading" class="apple-card py-20 flex flex-col items-center justify-center gap-2 text-[#6E6E73]">
-      <Loader2 class="w-5 h-5 animate-spin text-[#007AFF]" :stroke-width="1.8" />
+      <Loader2 class="w-5 h-5 animate-spin text-[#2563EB]" :stroke-width="1.75" />
       <span class="text-[13px]">正在加载案件台账...</span>
     </div>
 
     <!-- List View -->
     <div v-else-if="viewMode === 'list'" class="apple-card overflow-hidden">
       <div class="overflow-x-auto">
-        <table v-col-resize="'cases_cases'" class="w-full text-left border-collapse">
+        <table v-col-resize="'8001_cases'" class="w-full text-left border-collapse">
           <thead>
             <tr class="bg-[#F9FAFB] border-b border-[#EFEFF4] text-[12px] font-medium text-[#6E6E73]">
               <th v-if="editable" class="py-3 pl-4 pr-1 w-8 whitespace-nowrap">
@@ -137,7 +137,7 @@
               <th class="py-3 pl-3 pr-5 text-right whitespace-nowrap">收案 / 开庭</th>
             </tr>
           </thead>
-          <tbody class="divide-y divide-[#F2F2F7] text-[12.5px]">
+          <tbody class="divide-y divide-[#F2F2F7] text-[13px]">
             <tr v-for="c in displayRows" :key="c.id" class="hover:bg-[#F8FAFC] transition cursor-pointer" @click="$emit('open-case', c.id)">
               <td v-if="editable" class="py-2.5 pl-4 pr-1" @click.stop>
                 <input v-model="selectedIds" type="checkbox" :value="c.id" class="w-3.5 h-3.5 rounded cursor-pointer" />
@@ -149,24 +149,24 @@
                     v-if="caseIssueMap[c.id]"
                     :title="caseIssueMap[c.id].tooltip"
                     class="inline-flex items-center shrink-0 cursor-help"
-                    :class="caseIssueMap[c.id].hasAnomaly ? 'text-[#D97706]' : 'text-[#9CA3AF]'"
+                    :class="caseIssueMap[c.id].hasAnomaly ? 'text-[#D97706]' : 'text-[#6E6E73]'"
                   >
-                    <AlertTriangle class="w-3.5 h-3.5" :stroke-width="2" />
+                    <AlertTriangle class="w-3.5 h-3.5" :stroke-width="1.75" />
                   </span>
                 </div>
-                <div class="text-[11.5px] text-[#6E6E73] truncate" :title="c.cause || ''">{{ c.cause || '—' }}</div>
+                <div class="text-[12px] text-[#6E6E73] truncate" :title="c.cause || ''">{{ c.cause || '—' }}</div>
               </td>
               <td class="py-2.5 px-3 whitespace-nowrap">
                 <div class="text-[#111111]">{{ c.case_type || '—' }}</div>
-                <div class="text-[11px] text-[#8E8E93]">{{ c.stage || '' }} {{ c.role ? `· ${c.role}` : '' }}</div>
+                <div class="text-[11px] text-[#6E6E73]">{{ c.stage || '' }} {{ c.role ? `· ${c.role}` : '' }}</div>
               </td>
               <td class="py-2.5 px-3 max-w-[220px]">
                 <div class="truncate text-[#111111]" :title="c.plaintiff || ''">{{ c.plaintiff || '—' }}</div>
-                <div class="truncate text-[11.5px] text-[#6E6E73]" :title="c.defendant || ''">{{ c.defendant || '—' }}</div>
+                <div class="truncate text-[12px] text-[#6E6E73]" :title="c.defendant || ''">{{ c.defendant || '—' }}</div>
               </td>
               <td class="py-2.5 px-3 max-w-[170px]">
                 <div class="truncate text-[#374151]" :title="c.authority || ''">{{ c.authority || '—' }}</div>
-                <div class="truncate text-[11px] text-[#8E8E93]" :title="c.dept || ''">{{ c.dept || '' }}</div>
+                <div class="truncate text-[11px] text-[#6E6E73]" :title="c.dept || ''">{{ c.dept || '' }}</div>
               </td>
               <td class="py-2.5 px-3 text-right whitespace-nowrap num-tabular">
                 <div class="font-medium text-[#111111]">{{ formatAmount(c.claim_amount) }}</div>
@@ -178,10 +178,10 @@
               </td>
               <td class="py-2.5 pl-3 pr-5 text-right whitespace-nowrap num-tabular">
                 <div class="text-[#6E6E73]">{{ formatDate(c.received_date) }}</div>
-                <div v-if="c.hearing_date" class="text-[11px] text-[#007AFF]">庭 {{ formatDate(c.hearing_date) }}</div>
+                <div v-if="c.hearing_date" class="text-[11px] text-[#2563EB]">庭 {{ formatDate(c.hearing_date) }}</div>
               </td>
             </tr>
-            <tr v-if="!displayRows.length"><td :colspan="editable ? 9 : 8" class="py-12 text-center text-[#8E8E93]">暂无匹配案件</td></tr>
+            <tr v-if="!displayRows.length"><td :colspan="editable ? 9 : 8" class="py-12 text-center text-[#6E6E73]">暂无匹配案件</td></tr>
           </tbody>
         </table>
       </div>
@@ -191,20 +191,20 @@
     <div v-else-if="viewMode === 'board'" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
       <div v-for="col in boardColumns" :key="col.stage" class="apple-card p-4 space-y-3">
         <div class="flex items-center justify-between pb-2 border-b border-[#EFEFF4]">
-          <span class="text-[13.5px] font-semibold text-[#111111]">{{ col.stage }}</span>
-          <span class="text-[12px] text-[#8E8E93] num-tabular">{{ col.items.length }}</span>
+          <span class="text-[14px] font-semibold text-[#111111]">{{ col.stage }}</span>
+          <span class="text-[12px] text-[#6E6E73] num-tabular">{{ col.items.length }}</span>
         </div>
         <div class="space-y-2 max-h-[560px] overflow-y-auto">
           <button
             v-for="c in col.items"
             :key="c.id"
             type="button"
-            class="w-full p-3 rounded-[14px] bg-[#F9FAFB] hover:bg-[#F2F2F7] border border-[#EFEFF4] text-left cursor-pointer"
+            class="w-full p-3 rounded-2xl bg-[#F9FAFB] hover:bg-[#F2F2F7] border border-[#EFEFF4] text-left cursor-pointer"
             @click="$emit('open-case', c.id)"
           >
-            <div class="text-[12.5px] font-semibold text-[#111111] truncate num-tabular">{{ c.case_no || `序号 #${c.legacy_no}` }}</div>
+            <div class="text-[13px] font-semibold text-[#111111] truncate num-tabular">{{ c.case_no || `序号 #${c.legacy_no}` }}</div>
             <div class="text-[12px] text-[#6E6E73] truncate mt-0.5">{{ c.plaintiff }} vs {{ c.defendant }}</div>
-            <div class="flex items-center justify-between text-[11px] text-[#8E8E93] mt-2 num-tabular">
+            <div class="flex items-center justify-between text-[11px] text-[#6E6E73] mt-2 num-tabular">
               <span>{{ formatAmount(c.claim_amount) }}</span>
               <span>{{ c.owner || '未认领' }}</span>
             </div>
@@ -228,17 +228,17 @@
             <span class="px-2.5 py-0.5 rounded-full text-[11px] font-medium border" :class="statusPillClass(c.status)">{{ c.status }}</span>
           </div>
           <div class="text-[22px] font-semibold text-[#111111] mt-3 num-tabular">{{ formatAmount(c.claim_amount) }}</div>
-          <div class="text-[13.5px] font-medium text-[#111111] mt-1 truncate">{{ c.cause || c.case_no }}</div>
+          <div class="text-[14px] font-medium text-[#111111] mt-1 truncate">{{ c.cause || c.case_no }}</div>
           <div class="text-[12px] text-[#6E6E73] mt-1 truncate">{{ c.plaintiff }} vs {{ c.defendant }}</div>
         </div>
-        <div class="mt-4 pt-3 border-t border-[#F2F2F7] flex items-center justify-between text-[11.5px] text-[#8E8E93] num-tabular">
+        <div class="mt-4 pt-3 border-t border-[#F2F2F7] flex items-center justify-between text-[12px] text-[#6E6E73] num-tabular">
           <span>{{ c.authority || '—' }}</span>
           <span>{{ c.owner || c.handler || '—' }}</span>
         </div>
       </button>
     </div>
 
-    <div v-if="totalPages > 1" class="flex items-center justify-between text-[12.5px] text-[#6E6E73]">
+    <div v-if="totalPages > 1" class="flex items-center justify-between text-[13px] text-[#6E6E73]">
       <span class="num-tabular">第 {{ page }} / {{ totalPages }} 页 · 共 {{ total }} 条</span>
       <div class="flex gap-2">
         <button type="button" :disabled="page <= 1" class="h-8 px-3.5 rounded-full bg-white border border-[#E5E7EB] disabled:opacity-40 cursor-pointer" @click="reload(page - 1)">上一页</button>

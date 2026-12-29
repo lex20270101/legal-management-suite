@@ -3,40 +3,40 @@
     <div class="flex flex-wrap items-center justify-between gap-4">
       <div class="flex items-baseline gap-2.5">
         <h1 class="text-[20px] font-semibold tracking-[-0.02em] text-[#18181B]">开庭日历</h1>
-        <span class="text-[12.5px] text-[#8E8E93] num-tabular">本月开庭 {{ data?.count || 0 }} 场</span>
+        <span class="text-[13px] text-[#6E6E73] num-tabular">本月开庭 {{ data?.count || 0 }} 场</span>
       </div>
       <div class="flex items-center gap-2">
-        <button type="button" class="h-9 px-3.5 rounded-full bg-white border border-[#E5E7EB] text-[12.5px] font-medium text-[#374151] hover:bg-zinc-50 inline-flex items-center gap-1.5 cursor-pointer" @click="printCalendar">
-          <Printer class="w-3.5 h-3.5" :stroke-width="1.8" />
+        <button type="button" class="h-8 px-3.5 rounded-full bg-white border border-[#E5E7EB] text-[13px] font-medium text-[#374151] hover:bg-zinc-50 inline-flex items-center gap-1.5 cursor-pointer" @click="printCalendar">
+          <Printer class="w-3.5 h-3.5" :stroke-width="1.75" />
           <span>打印</span>
         </button>
-        <button type="button" class="h-9 px-3.5 rounded-full bg-white border border-[#E5E7EB] text-[12.5px] cursor-pointer" @click="shiftMonth(-1)">上月</button>
-        <input v-model="month" type="month" class="h-9 px-3 rounded-full bg-white border border-[#E5E7EB] text-[12.5px] num-tabular" @change="reload" />
-        <button type="button" class="h-9 px-3.5 rounded-full bg-white border border-[#E5E7EB] text-[12.5px] cursor-pointer" @click="shiftMonth(1)">下月</button>
+        <button type="button" class="h-8 px-3.5 rounded-full bg-white border border-[#E5E7EB] text-[13px] cursor-pointer" @click="shiftMonth(-1)">上月</button>
+        <input v-model="month" type="month" class="h-8 px-3 rounded-full bg-white border border-[#E5E7EB] text-[13px] num-tabular" @change="reload" />
+        <button type="button" class="h-8 px-3.5 rounded-full bg-white border border-[#E5E7EB] text-[13px] cursor-pointer" @click="shiftMonth(1)">下月</button>
       </div>
     </div>
 
     <div class="grid grid-cols-1 xl:grid-cols-12 gap-5">
       <!-- Calendar Grid -->
       <div class="xl:col-span-8 apple-card p-5">
-        <div class="grid grid-cols-7 gap-2 text-center text-[12px] font-medium text-[#8E8E93] pb-2">
+        <div class="grid grid-cols-7 gap-2 text-center text-[12px] font-medium text-[#6E6E73] pb-2">
           <div>一</div><div>二</div><div>三</div><div>四</div><div>五</div><div>六</div><div>日</div>
         </div>
         <div class="grid grid-cols-7 gap-2">
           <div
             v-for="(cell, idx) in cells"
             :key="idx"
-            class="min-h-[86px] p-2 rounded-[12px] border text-left"
+            class="min-h-[86px] p-2 rounded-[10px] border text-left"
             :class="cell.iso === todayIso ? 'bg-[#EFF6FF] border-[#BFDBFE]' : cell.inMonth ? 'bg-[#F9FAFB] border-[#EFEFF4]' : 'bg-transparent border-transparent opacity-40'"
           >
-            <div class="text-[11.5px] font-medium text-[#6E6E73] num-tabular">{{ cell.day }}</div>
+            <div class="text-[12px] font-medium text-[#6E6E73] num-tabular">{{ cell.day }}</div>
             <div class="mt-1 space-y-1">
               <button
                 v-for="h in cell.hearings.slice(0, 3)"
                 :key="h.id"
                 type="button"
                 :title="hearingTooltip(h)"
-                class="w-full px-1.5 py-0.5 rounded bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-[10.5px] truncate block text-left cursor-pointer"
+                class="w-full px-1.5 py-0.5 rounded bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-[11px] truncate block text-left cursor-pointer"
                 @click="$emit('open-case', h.id)"
               >
                 {{ calendarPillText(h) }}
@@ -44,7 +44,7 @@
               <div
                 v-if="cell.hearings.length > 3"
                 :title="cell.hearings.slice(3).map((x) => calendarPillText(x)).join(' / ')"
-                class="text-[10px] text-[#007AFF] num-tabular"
+                class="text-[10px] text-[#2563EB] num-tabular"
               >
                 +{{ cell.hearings.length - 3 }} 场
               </div>
@@ -57,24 +57,24 @@
       <div class="xl:col-span-4 apple-card p-5 space-y-3">
         <div class="flex items-center justify-between pb-2 border-b border-[#EFEFF4]">
           <h2 class="text-[15px] font-semibold text-[#111111]">未来 30 天开庭</h2>
-          <span class="text-[12px] text-[#8E8E93] num-tabular">{{ (data?.upcoming_30d || []).length }} 场</span>
+          <span class="text-[12px] text-[#6E6E73] num-tabular">{{ (data?.upcoming_30d || []).length }} 场</span>
         </div>
         <div class="space-y-2 max-h-[540px] overflow-y-auto">
           <button
             v-for="h in data?.upcoming_30d || []"
             :key="h.id"
             type="button"
-            class="w-full p-3 rounded-[12px] bg-[#F9FAFB] hover:bg-[#F2F2F7] border border-[#EFEFF4] text-left cursor-pointer"
+            class="w-full p-3 rounded-[10px] bg-[#F9FAFB] hover:bg-[#F2F2F7] border border-[#EFEFF4] text-left cursor-pointer"
             @click="$emit('open-case', h.id)"
           >
-            <div class="flex items-center justify-between text-[11.5px] num-tabular">
-              <span class="font-medium text-[#007AFF]">{{ formatDate(h.hearing_date) }}</span>
-              <span class="text-[#8E8E93]">{{ h.owner || '—' }}</span>
+            <div class="flex items-center justify-between text-[12px] num-tabular">
+              <span class="font-medium text-[#2563EB]">{{ formatDate(h.hearing_date) }}</span>
+              <span class="text-[#6E6E73]">{{ h.owner || '—' }}</span>
             </div>
             <div class="text-[13px] font-medium text-[#111111] truncate mt-0.5">{{ h.case_no || h.cause }}</div>
-            <div class="text-[11.5px] text-[#6E6E73] truncate">{{ h.authority || '—' }}</div>
+            <div class="text-[12px] text-[#6E6E73] truncate">{{ h.authority || '—' }}</div>
           </button>
-          <div v-if="!(data?.upcoming_30d || []).length" class="py-10 text-center text-[13px] text-[#8E8E93]">未来 30 天暂无开庭</div>
+          <div v-if="!(data?.upcoming_30d || []).length" class="py-10 text-center text-[13px] text-[#6E6E73]">未来 30 天暂无开庭</div>
         </div>
       </div>
     </div>
@@ -94,7 +94,7 @@ const month = ref(`${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2,
 const todayIso = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
 const data = ref(null);
 
-const OUR_ENTITY_RE = /示例主体|示例品牌|关联主体/;
+const OUR_ENTITY_RE = /示例科技|示例集团|示例品牌/;
 
 function shortPartyName(raw) {
   const parts = String(raw || '')

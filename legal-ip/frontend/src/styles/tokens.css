@@ -6,10 +6,13 @@
   --bg-subtle: #F9FAFB;
   --ink-primary: #18181B;
   --ink-secondary: #6E6E73;
-  --ink-muted: #8E8E93;
+  --ink-muted: #6E6E73;
   --border-hairline: #E5E7EB;
   --border-soft: rgba(17, 17, 17, 0.06);
-  --accent-blue: #007AFF;
+  --accent-primary: #4F46E5;
+  --accent-primary-hover: #4338CA;
+  --accent-primary-ring: rgba(79, 70, 229, 0.16);
+  --accent-blue: #4F46E5;
   --accent-green: #34C759;
   --accent-amber: #FF9500;
   --accent-red: #FF3B30;
@@ -25,6 +28,15 @@
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not(.bg-transparent):focus,
+  select:focus,
+  textarea:focus {
+    outline: none;
+    border-color: var(--accent-primary);
+    box-shadow: 0 0 0 3px var(--accent-primary-ring);
+    background-color: #FFFFFF;
   }
 }
 
@@ -52,44 +64,6 @@
 
 .press-detent:active {
   transform: scale(0.97);
-}
-
-/* 灵感源自 dinggao.design Optical Specular-Beam Command Bar */
-.cmd-bar {
-  position: relative;
-  overflow: hidden;
-  background: rgba(255, 255, 255, 0.88);
-  border: 1px solid #E5E7EB;
-  border-radius: 9999px;
-  transition: border-color 220ms var(--spring-ease), box-shadow 260ms var(--spring-ease), background-color 200ms ease;
-}
-
-.cmd-bar::before {
-  content: "";
-  position: absolute;
-  inset: -1px;
-  border-radius: 9999px;
-  padding: 1px;
-  background: linear-gradient(110deg, transparent 25%, rgba(0, 122, 255, 0.35) 50%, transparent 75%);
-  background-size: 220% 100%;
-  background-position: 120% 0;
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 260ms ease, background-position 650ms var(--spring-ease);
-}
-
-.cmd-bar:hover {
-  background: #FFFFFF;
-  border-color: #D1D5DB;
-  box-shadow: 0 4px 16px -6px rgba(0, 122, 255, 0.14);
-}
-
-.cmd-bar:hover::before {
-  opacity: 1;
-  background-position: -40% 0;
 }
 
 /* 视图与抽屉阻尼弹簧过渡 */

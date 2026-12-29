@@ -168,7 +168,7 @@ export async function exportAnalyticsPptx({ stats, deadlines = [], chartImages =
   if (iconData) {
     s1.addImage({ data: iconData, x: 0.9, y: 1.05, w: 0.72, h: 0.72 });
   }
-  s1.addText('示例集团企业', {
+  s1.addText('示例集团集团法务部', {
     x: iconData ? 1.78 : 0.9,
     y: 1.22,
     w: 5.5,

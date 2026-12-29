@@ -3,21 +3,21 @@
     <div class="flex flex-wrap items-center justify-between gap-4">
       <div class="flex items-baseline gap-2.5">
         <h1 class="text-[20px] font-semibold tracking-[-0.02em] text-[#18181B]">办案待办</h1>
-        <span class="text-[12.5px] text-[#8E8E93] num-tabular">待办 {{ openCount }} · 逾期 {{ overdueCount }}</span>
+        <span class="text-[13px] text-[#6E6E73] num-tabular">待办 {{ openCount }} · 逾期 {{ overdueCount }}</span>
       </div>
       <div class="flex items-center gap-2">
-        <button type="button" class="h-9 px-3.5 rounded-full bg-white border border-[#E5E7EB] text-[12.5px] font-medium text-[#374151] hover:bg-zinc-50 inline-flex items-center gap-1.5 cursor-pointer" @click="printTasks">
-          <Printer class="w-3.5 h-3.5" :stroke-width="1.8" />
+        <button type="button" class="h-8 px-3.5 rounded-full bg-white border border-[#E5E7EB] text-[13px] font-medium text-[#374151] hover:bg-zinc-50 inline-flex items-center gap-1.5 cursor-pointer" @click="printTasks">
+          <Printer class="w-3.5 h-3.5" :stroke-width="1.75" />
           <span>打印</span>
         </button>
-        <button v-if="editable" type="button" class="h-9 px-4 rounded-full bg-[#2563EB] text-white text-[12.5px] font-medium inline-flex items-center gap-1.5 cursor-pointer" @click="modalOpen = true">
-          <Plus class="w-3.5 h-3.5" :stroke-width="1.9" />
+        <button v-if="editable" type="button" class="h-8 px-4 rounded-full bg-[#2563EB] text-white text-[13px] font-medium inline-flex items-center gap-1.5 cursor-pointer" @click="modalOpen = true">
+          <Plus class="w-3.5 h-3.5" :stroke-width="1.75" />
           <span>新建待办</span>
         </button>
       </div>
     </div>
 
-    <div class="apple-card p-3.5 flex flex-wrap items-center justify-between gap-3">
+    <div class="apple-card p-4.5 flex flex-wrap items-center justify-between gap-3">
       <div class="flex flex-wrap gap-1.5">
         <button
           v-for="tab in tabs"
@@ -30,11 +30,11 @@
           {{ tab.label }}
         </button>
       </div>
-      <input v-model="kw" type="text" placeholder="搜索待办、案号、负责人..." class="h-9 px-3 rounded-[11px] bg-[#F9FAFB] border border-[#E5E7EB] text-[12.5px] min-w-[220px]" />
+      <input v-model="kw" type="text" placeholder="搜索待办、案号、负责人..." class="h-8 px-3 rounded-[10px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px] min-w-[220px]" />
     </div>
 
     <div v-if="loading" class="apple-card py-20 flex flex-col items-center justify-center gap-2 text-[#6E6E73]">
-      <Loader2 class="w-5 h-5 animate-spin text-[#007AFF]" :stroke-width="1.8" />
+      <Loader2 class="w-5 h-5 animate-spin text-[#2563EB]" :stroke-width="1.75" />
       <span class="text-[13px]">正在加载待办事项...</span>
     </div>
 
@@ -51,11 +51,11 @@
             />
             <div class="min-w-0">
               <div class="flex items-center gap-2">
-                <span class="text-[13.5px] font-medium text-[#111111]" :class="t.status === '已完成' ? 'line-through opacity-50' : ''">{{ t.title }}</span>
+                <span class="text-[14px] font-medium text-[#111111]" :class="t.status === '已完成' ? 'line-through opacity-50' : ''">{{ t.title }}</span>
                 <span v-if="t.overdue && t.status !== '已完成'" class="px-2 py-0.5 rounded-full bg-[#FEF3F2] text-[#B42318] border border-[#FECDCA] text-[11px]">已逾期</span>
               </div>
               <div class="text-[12px] text-[#6E6E73] mt-0.5 num-tabular flex flex-wrap gap-2">
-                <button v-if="t.case_id" type="button" class="text-[#007AFF] hover:underline cursor-pointer" @click="$emit('open-case', t.case_id)">
+                <button v-if="t.case_id" type="button" class="text-[#2563EB] hover:underline cursor-pointer" @click="$emit('open-case', t.case_id)">
                   {{ t.case_no || `案件 #${t.case_id}` }}
                 </button>
                 <span>{{ t.owner || '—' }}</span>
@@ -68,7 +68,7 @@
             <button v-if="editable" type="button" class="text-[12px] text-[#B42318] hover:underline cursor-pointer" @click="delTask(t)">删除</button>
           </div>
         </div>
-        <div v-if="!rows.length" class="py-14 text-center text-[13px] text-[#8E8E93]">暂无待办事项</div>
+        <div v-if="!rows.length" class="py-14 text-center text-[13px] text-[#6E6E73]">暂无待办事项</div>
       </div>
     </div>
 
@@ -79,22 +79,22 @@
           <div class="px-6 py-4 border-b border-[#EFEFF4] flex items-center justify-between">
             <h2 class="text-[16px] font-semibold">新建待办</h2>
             <button type="button" class="w-8 h-8 rounded-full hover:bg-[#F5F5F7] flex items-center justify-center cursor-pointer" @click="modalOpen = false">
-              <X class="w-4 h-4" :stroke-width="1.8" />
+              <X class="w-4 h-4" :stroke-width="1.75" />
             </button>
           </div>
           <form class="p-6 space-y-4" @submit.prevent="createTask">
             <div>
               <label class="block text-[12px] font-medium text-[#6E6E73] mb-1">待办内容 *</label>
-              <input v-model.trim="form.title" type="text" required class="w-full h-10 px-3 rounded-[12px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px]" />
+              <input v-model.trim="form.title" type="text" required class="w-full h-10 px-3 rounded-[10px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px]" />
             </div>
             <div class="grid grid-cols-2 gap-3">
               <div>
                 <label class="block text-[12px] font-medium text-[#6E6E73] mb-1">截止日期</label>
-                <input v-model="form.due_date" type="date" class="w-full h-10 px-3 rounded-[12px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px]" />
+                <input v-model="form.due_date" type="date" class="w-full h-10 px-3 rounded-[10px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px]" />
               </div>
               <div>
                 <label class="block text-[12px] font-medium text-[#6E6E73] mb-1">优先级</label>
-                <select v-model="form.priority" class="w-full h-10 px-3 rounded-[12px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px]">
+                <select v-model="form.priority" class="w-full h-10 px-3 rounded-[10px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px]">
                   <option value="高">高</option>
                   <option value="中">中</option>
                   <option value="低">低</option>

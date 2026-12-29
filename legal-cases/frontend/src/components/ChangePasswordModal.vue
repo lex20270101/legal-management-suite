@@ -5,7 +5,7 @@
         <div class="flex items-center justify-between px-5 py-4 border-b border-zinc-100">
           <h2 class="text-[15px] font-semibold text-[#18181B]">修改个人登录口令</h2>
           <button type="button" class="w-7 h-7 rounded-full hover:bg-zinc-100 flex items-center justify-center cursor-pointer" @click="$emit('close')">
-            <X class="w-4 h-4 text-zinc-500" :stroke-width="1.8" />
+            <X class="w-4 h-4 text-zinc-500" :stroke-width="1.75" />
           </button>
         </div>
         <form class="p-5 space-y-3.5" @submit.prevent="submit">
@@ -23,8 +23,8 @@
           </div>
           <div v-if="err" class="text-[12px] text-red-700 bg-red-50 border border-red-200 rounded-xl px-3 py-2">{{ err }}</div>
           <div class="flex justify-end gap-2 pt-2">
-            <button type="button" class="h-9 px-4 rounded-full bg-zinc-100 text-[12.5px] font-medium text-zinc-700 cursor-pointer" @click="$emit('close')">取消</button>
-            <button type="submit" :disabled="saving" class="h-9 px-5 rounded-full bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-[12.5px] font-medium cursor-pointer">
+            <button type="button" class="h-9 px-4 rounded-full bg-zinc-100 text-[13px] font-medium text-zinc-700 cursor-pointer" @click="$emit('close')">取消</button>
+            <button type="submit" :disabled="saving" class="h-9 px-5 rounded-full bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-[13px] font-medium cursor-pointer">
               {{ saving ? '保存中...' : '确认修改' }}
             </button>
           </div>

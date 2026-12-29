@@ -13,19 +13,19 @@
         <button
           type="button"
           :disabled="!stats"
-          class="h-8.5 px-3.5 rounded-full bg-white border border-zinc-200/90 text-[12px] font-medium text-zinc-700 hover:bg-zinc-50 disabled:opacity-50 inline-flex items-center gap-1.5 cursor-pointer press-detent"
+          class="h-8 px-3.5 rounded-full bg-white border border-zinc-200/90 text-[12px] font-medium text-zinc-700 hover:bg-zinc-50 disabled:opacity-50 inline-flex items-center gap-1.5 cursor-pointer press-detent"
           @click="handleExportPdf"
         >
-          <FileText class="w-3.5 h-3.5 text-[#2563EB]" :stroke-width="1.8" />
+          <FileText class="w-3.5 h-3.5 text-[#2563EB]" :stroke-width="1.75" />
           <span>打印 / PDF</span>
         </button>
         <button
           type="button"
           :disabled="!stats || exportingPpt"
-          class="h-8.5 px-3.5 rounded-full bg-[#2563EB] text-white text-[12px] font-medium hover:bg-[#1D4ED8] disabled:opacity-50 inline-flex items-center gap-1.5 cursor-pointer press-detent shadow-xs"
+          class="h-8 px-3.5 rounded-full bg-[#2563EB] text-white text-[12px] font-medium hover:bg-[#1D4ED8] disabled:opacity-50 inline-flex items-center gap-1.5 cursor-pointer press-detent shadow-xs"
           @click="handleExportPpt"
         >
-          <Presentation class="w-3.5 h-3.5" :stroke-width="1.8" />
+          <Presentation class="w-3.5 h-3.5" :stroke-width="1.75" />
           <span>{{ exportingPpt ? '正在生成...' : '导出 PPT' }}</span>
         </button>
       </div>
@@ -34,31 +34,31 @@
     <!-- Slice Filters & Topic Tabs -->
     <div class="bg-white rounded-2xl border border-zinc-200/80 p-3.5 shadow-[0_1px_2px_rgba(0,0,0,0.03)] space-y-3">
       <div class="flex flex-wrap items-center gap-2">
-        <select v-model="filters.year" v-fit-select class="h-8.5 px-3 rounded-xl bg-zinc-50 border border-zinc-200/80 text-[12px] text-zinc-800" @change="loadStats">
+        <select v-model="filters.year" v-fit-select class="h-8 px-3 rounded-xl bg-zinc-50 border border-zinc-200/80 text-[12px] text-zinc-800" @change="loadStats">
           <option value="">全部年份</option>
           <option v-for="y in metaYears" :key="y" :value="y">{{ y }}年</option>
         </select>
-        <select v-model="filters.status" v-fit-select class="h-8.5 px-3 rounded-xl bg-zinc-50 border border-zinc-200/80 text-[12px] text-zinc-800" @change="loadStats">
+        <select v-model="filters.status" v-fit-select class="h-8 px-3 rounded-xl bg-zinc-50 border border-zinc-200/80 text-[12px] text-zinc-800" @change="loadStats">
           <option value="">全部状态</option>
           <option value="进行中">进行中</option>
           <option value="已结案">已结案</option>
         </select>
-        <select v-model="filters.dept" v-fit-select class="h-8.5 px-3 rounded-xl bg-zinc-50 border border-zinc-200/80 text-[12px] text-zinc-800" @change="loadStats">
+        <select v-model="filters.dept" v-fit-select class="h-8 px-3 rounded-xl bg-zinc-50 border border-zinc-200/80 text-[12px] text-zinc-800" @change="loadStats">
           <option value="">全部业务部门</option>
           <option v-for="d in metaDepts" :key="d" :value="d">{{ d }}</option>
         </select>
-        <select v-model="filters.type" v-fit-select class="h-8.5 px-3 rounded-xl bg-zinc-50 border border-zinc-200/80 text-[12px] text-zinc-800" @change="loadStats">
+        <select v-model="filters.type" v-fit-select class="h-8 px-3 rounded-xl bg-zinc-50 border border-zinc-200/80 text-[12px] text-zinc-800" @change="loadStats">
           <option value="">全部案件类型</option>
           <option v-for="t in metaTypes" :key="t" :value="t">{{ t }}</option>
         </select>
-        <select v-model="filters.role" v-fit-select class="h-8.5 px-3 rounded-xl bg-zinc-50 border border-zinc-200/80 text-[12px] text-zinc-800" @change="loadStats">
+        <select v-model="filters.role" v-fit-select class="h-8 px-3 rounded-xl bg-zinc-50 border border-zinc-200/80 text-[12px] text-zinc-800" @change="loadStats">
           <option value="">全部诉讼地位</option>
           <option v-for="r in metaRoles" :key="r" :value="r">{{ r }}</option>
         </select>
         <button
           v-if="hasFilters"
           type="button"
-          class="h-8.5 px-3 rounded-full bg-zinc-100 hover:bg-zinc-200 text-[12px] font-medium text-zinc-700 cursor-pointer"
+          class="h-8 px-3 rounded-full bg-zinc-100 hover:bg-zinc-200 text-[12px] font-medium text-zinc-700 cursor-pointer"
           @click="resetFilters"
         >
           重置筛选
@@ -80,7 +80,7 @@
     </div>
 
     <div v-if="loading && !stats" class="bg-white rounded-2xl border border-zinc-200/80 py-20 flex flex-col items-center justify-center gap-2 text-zinc-500">
-      <Loader2 class="w-5 h-5 animate-spin text-[#2563EB]" :stroke-width="1.8" />
+      <Loader2 class="w-5 h-5 animate-spin text-[#2563EB]" :stroke-width="1.75" />
       <span class="text-[13px]">正在生成多维统计分析...</span>
     </div>
 
@@ -93,7 +93,7 @@
             <span>诉求总标的</span>
           </div>
           <div class="text-[22px] font-semibold text-[#18181B] mt-1.5">{{ formatAmount(stats.amounts?.overall?.claim) }}</div>
-          <div class="text-[11.5px] text-zinc-400 mt-1">在办 {{ formatAmount(stats.amounts?.active?.claim) }}</div>
+          <div class="text-[12px] text-[#6E6E73] mt-1">在办 {{ formatAmount(stats.amounts?.active?.claim) }}</div>
         </div>
         <div class="bg-white rounded-2xl border border-zinc-200/80 p-4 shadow-[0_1px_2px_rgba(0,0,0,0.03)] num-tabular">
           <div class="flex items-center gap-1.5 text-[12px] text-zinc-500">
@@ -101,7 +101,7 @@
             <span>已决判裁额</span>
           </div>
           <div class="text-[22px] font-semibold text-[#18181B] mt-1.5">{{ formatAmount(stats.amounts?.closed?.award) }}</div>
-          <div class="text-[11.5px] text-zinc-400 mt-1">平均判诉比 {{ stats.amounts?.avg_ratio != null ? (stats.amounts.avg_ratio * 100).toFixed(1) + '%' : '—' }}</div>
+          <div class="text-[12px] text-[#6E6E73] mt-1">平均判诉比 {{ stats.amounts?.avg_ratio != null ? (stats.amounts.avg_ratio * 100).toFixed(1) + '%' : '—' }}</div>
         </div>
         <div class="bg-white rounded-2xl border border-zinc-200/80 p-4 shadow-[0_1px_2px_rgba(0,0,0,0.03)] num-tabular">
           <div class="flex items-center gap-1.5 text-[12px] text-zinc-500">
@@ -109,7 +109,7 @@
             <span>审结周期</span>
           </div>
           <div class="text-[22px] font-semibold text-[#18181B] mt-1.5">{{ stats.duration?.median ?? '—' }} 天</div>
-          <div class="text-[11.5px] text-zinc-400 mt-1">均值 {{ stats.duration?.avg ?? '—' }} 天 · P90 {{ stats.duration?.p90 ?? '—' }} 天</div>
+          <div class="text-[12px] text-[#6E6E73] mt-1">均值 {{ stats.duration?.avg ?? '—' }} 天 · P90 {{ stats.duration?.p90 ?? '—' }} 天</div>
         </div>
         <div class="bg-white rounded-2xl border border-zinc-200/80 p-4 shadow-[0_1px_2px_rgba(0,0,0,0.03)] num-tabular">
           <div class="flex items-center gap-1.5 text-[12px] text-zinc-500">
@@ -117,21 +117,21 @@
             <span>在办超 1 年</span>
           </div>
           <div class="text-[22px] font-semibold text-[#18181B] mt-1.5">{{ stats.active_age?.over365 || 0 }} 案</div>
-          <div class="text-[11.5px] text-zinc-400 mt-1">在办中位案龄 {{ stats.active_age?.median ?? '—' }} 天</div>
+          <div class="text-[12px] text-[#6E6E73] mt-1">在办中位案龄 {{ stats.active_age?.median ?? '—' }} 天</div>
         </div>
       </div>
 
       <!-- Topic 1: Overview -->
-      <SplitRow v-if="activeTopic === 'overview'" storage-key="cases_ana_overview" :default-left="66" :min-left="34" :max-left="75">
+      <SplitRow v-if="activeTopic === 'overview'" storage-key="8001_ana_overview" :default-left="66" :min-left="34" :max-left="75">
         <template #left>
           <div class="h-full bg-white rounded-2xl border border-zinc-200/80 p-5">
-            <h2 class="text-[14.5px] font-semibold text-[#18181B] mb-3">年度收结案与结案率</h2>
+            <h2 class="text-[14px] font-semibold text-[#18181B] mb-3">年度收结案与结案率</h2>
             <div ref="chartPrimaryEl" class="w-full h-[300px]"></div>
           </div>
         </template>
         <template #right>
           <div class="h-full bg-white rounded-2xl border border-zinc-200/80 p-5">
-            <h2 class="text-[14.5px] font-semibold text-[#18181B] mb-3">审理程序构成</h2>
+            <h2 class="text-[14px] font-semibold text-[#18181B] mb-3">审理程序构成</h2>
             <div ref="chartSecondaryEl" class="w-full h-[300px]"></div>
           </div>
         </template>
@@ -139,16 +139,16 @@
 
       <!-- Topic 2: Amounts & Outcomes -->
       <div v-else-if="activeTopic === 'amounts'" class="space-y-4">
-        <SplitRow storage-key="cases_ana_amounts" :default-left="58" :min-left="34" :max-left="74">
+        <SplitRow storage-key="8001_ana_amounts" :default-left="58" :min-left="34" :max-left="74">
           <template #left>
             <div class="h-full bg-white rounded-2xl border border-zinc-200/80 p-5">
-              <h2 class="text-[14.5px] font-semibold text-[#18181B] mb-3">标的额区间分布</h2>
+              <h2 class="text-[14px] font-semibold text-[#18181B] mb-3">标的额区间分布</h2>
               <div ref="chartPrimaryEl" class="w-full h-[290px]"></div>
             </div>
           </template>
           <template #right>
             <div class="h-full bg-white rounded-2xl border border-zinc-200/80 p-5">
-              <h2 class="text-[14.5px] font-semibold text-[#18181B] mb-3">判诉比例分布</h2>
+              <h2 class="text-[14px] font-semibold text-[#18181B] mb-3">判诉比例分布</h2>
               <div ref="chartSecondaryEl" class="w-full h-[290px]"></div>
             </div>
           </template>
@@ -157,10 +157,10 @@
         <div class="bg-white rounded-2xl border border-zinc-200/80 overflow-hidden">
           <div class="px-5 py-3.5 border-b border-zinc-100 flex items-center justify-between">
             <h2 class="text-[14px] font-semibold text-[#18181B]">诉讼地位与结案效果对比</h2>
-            <span class="text-[11.5px] text-zinc-400">点击可按地位钻取案件</span>
+            <span class="text-[12px] text-[#6E6E73]">点击可按地位钻取案件</span>
           </div>
           <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse text-[12.5px]">
+            <table class="w-full text-left border-collapse text-[13px]">
               <thead>
                 <tr class="bg-zinc-50/80 border-b border-zinc-100 text-zinc-500 font-medium">
                   <th class="py-2.5 pl-5 pr-3 whitespace-nowrap">诉讼地位</th>
@@ -194,30 +194,30 @@
       </div>
 
       <!-- Topic 3: Duration & Active Age -->
-      <SplitRow v-else-if="activeTopic === 'duration'" storage-key="cases_ana_duration" :default-left="50" :min-left="32" :max-left="68">
+      <SplitRow v-else-if="activeTopic === 'duration'" storage-key="8001_ana_duration" :default-left="50" :min-left="32" :max-left="68">
         <template #left>
           <div class="h-full bg-white rounded-2xl border border-zinc-200/80 p-5">
-            <h2 class="text-[14.5px] font-semibold text-[#18181B] mb-3">已结案件审理周期分档</h2>
+            <h2 class="text-[14px] font-semibold text-[#18181B] mb-3">已结案件审理周期分档</h2>
             <div ref="chartPrimaryEl" class="w-full h-[300px]"></div>
           </div>
         </template>
         <template #right>
           <div class="h-full bg-white rounded-2xl border border-zinc-200/80 p-5">
-            <h2 class="text-[14.5px] font-semibold text-[#18181B] mb-3">在办案件案龄结构</h2>
+            <h2 class="text-[14px] font-semibold text-[#18181B] mb-3">在办案件案龄结构</h2>
             <div ref="chartSecondaryEl" class="w-full h-[300px]"></div>
           </div>
         </template>
       </SplitRow>
 
       <!-- Topic 4: Owner & Dept -->
-      <SplitRow v-else-if="activeTopic === 'owners'" storage-key="cases_ana_owners" :default-left="58" :min-left="34" :max-left="74">
+      <SplitRow v-else-if="activeTopic === 'owners'" storage-key="8001_ana_owners" :default-left="58" :min-left="34" :max-left="74">
         <template #left>
           <div class="h-full bg-white rounded-2xl border border-zinc-200/80 overflow-hidden">
             <div class="px-5 py-3.5 border-b border-zinc-100">
               <h2 class="text-[14px] font-semibold text-[#18181B]">承办人绩效与负荷</h2>
             </div>
             <div class="overflow-x-auto">
-              <table class="w-full text-left border-collapse text-[12.5px]">
+              <table class="w-full text-left border-collapse text-[13px]">
                 <thead>
                   <tr class="bg-zinc-50/80 border-b border-zinc-100 text-zinc-500 font-medium">
                     <th class="py-2.5 pl-5 pr-3 whitespace-nowrap">承办人</th>
@@ -256,7 +256,7 @@
               <h2 class="text-[14px] font-semibold text-[#18181B]">关联业务部门分布</h2>
             </div>
             <div class="overflow-x-auto">
-              <table class="w-full text-left border-collapse text-[12.5px]">
+              <table class="w-full text-left border-collapse text-[13px]">
                 <thead>
                   <tr class="bg-zinc-50/80 border-b border-zinc-100 text-zinc-500 font-medium">
                     <th class="py-2.5 pl-5 pr-3 whitespace-nowrap">业务部门</th>
@@ -280,14 +280,14 @@
       </SplitRow>
 
       <!-- Topic 5: Type & Courts -->
-      <SplitRow v-else-if="activeTopic === 'courts'" storage-key="cases_ana_courts" :default-left="58" :min-left="34" :max-left="74">
+      <SplitRow v-else-if="activeTopic === 'courts'" storage-key="8001_ana_courts" :default-left="58" :min-left="34" :max-left="74">
         <template #left>
           <div class="h-full bg-white rounded-2xl border border-zinc-200/80 overflow-hidden">
             <div class="px-5 py-3.5 border-b border-zinc-100">
               <h2 class="text-[14px] font-semibold text-[#18181B]">案件类型指标明细</h2>
             </div>
             <div class="overflow-x-auto">
-              <table class="w-full text-left border-collapse text-[12.5px]">
+              <table class="w-full text-left border-collapse text-[13px]">
                 <thead>
                   <tr class="bg-zinc-50/80 border-b border-zinc-100 text-zinc-500 font-medium">
                     <th class="py-2.5 pl-5 pr-3 whitespace-nowrap">案件类型</th>
@@ -320,7 +320,7 @@
 
         <template #right>
           <div class="h-full bg-white rounded-2xl border border-zinc-200/80 p-5">
-            <h2 class="text-[14.5px] font-semibold text-[#18181B] mb-3">高频审理机关 Top 10</h2>
+            <h2 class="text-[14px] font-semibold text-[#18181B] mb-3">高频审理机关 Top 10</h2>
             <div ref="chartPrimaryEl" class="w-full h-[300px]"></div>
           </div>
         </template>
@@ -328,32 +328,32 @@
 
       <!-- Topic 6: Region, Court Level, Type Shift & Data Quality -->
       <div v-else-if="activeTopic === 'quality'" class="space-y-4">
-        <SplitRow storage-key="cases_ana_quality_top" :default-left="58" :min-left="34" :max-left="74">
+        <SplitRow storage-key="8001_ana_quality_top" :default-left="58" :min-left="34" :max-left="74">
           <template #left>
             <div class="h-full bg-white rounded-2xl border border-zinc-200/80 p-5">
-              <h2 class="text-[14.5px] font-semibold text-[#18181B] mb-3">地域管辖分布</h2>
+              <h2 class="text-[14px] font-semibold text-[#18181B] mb-3">地域管辖分布</h2>
               <div ref="chartPrimaryEl" class="w-full h-[290px]"></div>
             </div>
           </template>
           <template #right>
             <div class="h-full bg-white rounded-2xl border border-zinc-200/80 p-5">
-              <h2 class="text-[14.5px] font-semibold text-[#18181B] mb-3">审级法院结构</h2>
+              <h2 class="text-[14px] font-semibold text-[#18181B] mb-3">审级法院结构</h2>
               <div ref="chartSecondaryEl" class="w-full h-[290px]"></div>
             </div>
           </template>
         </SplitRow>
 
-        <SplitRow storage-key="cases_ana_quality_bottom" :default-left="58" :min-left="34" :max-left="74">
+        <SplitRow storage-key="8001_ana_quality_bottom" :default-left="58" :min-left="34" :max-left="74">
           <template #left>
             <div class="h-full bg-white rounded-2xl border border-zinc-200/80 overflow-hidden">
               <div class="px-5 py-3.5 border-b border-zinc-100 flex items-center justify-between">
                 <h2 class="text-[14px] font-semibold text-[#18181B]">年度案类结构演变</h2>
-                <span v-if="stats.type_shift_meta" class="text-[11.5px] text-zinc-400 num-tabular">
+                <span v-if="stats.type_shift_meta" class="text-[12px] text-[#6E6E73] num-tabular">
                   {{ stats.type_shift_meta.prev_year }} ({{ stats.type_shift_meta.prev_n }}) → {{ stats.type_shift_meta.cur_year }} ({{ stats.type_shift_meta.cur_n }})
                 </span>
               </div>
               <div class="overflow-x-auto">
-                <table class="w-full text-left border-collapse text-[12.5px]">
+                <table class="w-full text-left border-collapse text-[13px]">
                   <thead>
                     <tr class="bg-zinc-50 border-b border-zinc-100 text-zinc-500 font-medium">
                       <th class="py-2 pl-5 pr-3 whitespace-nowrap">案件类型</th>
@@ -367,7 +367,7 @@
                       <td class="py-2 pl-5 pr-3 font-medium text-[#18181B] whitespace-nowrap">{{ ts.k }}</td>
                       <td class="py-2 px-3 text-right">{{ ts.prev }}</td>
                       <td class="py-2 px-3 text-right">{{ ts.cur }}</td>
-                      <td class="py-2 pl-3 pr-5 text-right font-medium whitespace-nowrap" title="较上年占比变化" :class="ts.pp > 0 ? 'text-blue-600' : ts.pp < 0 ? 'text-emerald-700' : 'text-zinc-400'">
+                      <td class="py-2 pl-3 pr-5 text-right font-medium whitespace-nowrap" title="较上年占比变化" :class="ts.pp > 0 ? 'text-blue-600' : ts.pp < 0 ? 'text-emerald-700' : 'text-[#6E6E73]'">
                         {{ ts.pp > 0 ? `+${ts.pp}%` : `${ts.pp}%` }}
                       </td>
                     </tr>
@@ -381,7 +381,7 @@
             <div class="h-full bg-white rounded-2xl border border-zinc-200/80 p-5 space-y-3">
               <div class="flex items-center justify-between gap-2">
                 <h2 class="text-[14px] font-semibold text-[#18181B]">数据质量与缺项体检</h2>
-                <span class="text-[11.5px] text-zinc-400 num-tabular whitespace-nowrap" title="同一案件含一审、二审、执行等多个程序">
+                <span class="text-[12px] text-[#6E6E73] num-tabular whitespace-nowrap" title="同一案件含一审、二审、执行等多个程序">
                   一案多程序 {{ stats.multi_cases || 0 }} 案
                 </span>
               </div>

@@ -13,15 +13,15 @@
                 class="w-9 h-9 rounded-full flex items-center justify-center shrink-0"
                 :class="confirmState.danger ? 'bg-[#FEF3F2] text-[#B42318]' : 'bg-[#EFF6FF] text-[#2563EB]'"
               >
-                <AlertTriangle class="w-4.5 h-4.5" :stroke-width="2" />
+                <AlertTriangle class="w-4.5 h-4.5" :stroke-width="1.75" />
               </div>
               <div class="min-w-0 flex-1">
-                <h3 class="text-[15.5px] font-semibold text-[#111111]">{{ confirmState.title }}</h3>
+                <h3 class="text-[16px] font-semibold text-[#111111]">{{ confirmState.title }}</h3>
                 <p class="text-[13px] text-[#4B5563] mt-1.5 leading-relaxed whitespace-pre-line">{{ confirmState.message }}</p>
               </div>
             </div>
 
-            <div v-if="confirmState.requireWord" class="p-3 rounded-[12px] bg-[#FEF3F2] border border-[#FECDCA] space-y-2">
+            <div v-if="confirmState.requireWord" class="p-3 rounded-[10px] bg-[#FEF3F2] border border-[#FECDCA] space-y-2">
               <div class="text-[12px] text-[#991B1B]">
                 为防止误操作覆盖当前数据，请输入「<strong class="select-all">{{ confirmState.requireWord }}</strong>」后确认：
               </div>

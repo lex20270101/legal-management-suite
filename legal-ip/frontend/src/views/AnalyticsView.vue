@@ -4,50 +4,50 @@
     <div class="flex flex-wrap items-end justify-between gap-4 print:hidden">
       <div class="flex items-baseline gap-2.5">
         <h1 class="text-[20px] font-semibold tracking-[-0.02em] text-[#18181B]">统计分析</h1>
-        <span class="text-[12.5px] text-[#8E8E93] num-tabular">{{ filteredAssets.length }} / {{ rawAssets.length }} 件</span>
+        <span class="text-[13px] text-[#6E6E73] num-tabular">{{ filteredAssets.length }} / {{ rawAssets.length }} 件</span>
       </div>
 
       <div class="flex flex-wrap items-center gap-2">
         <button
           type="button"
           :disabled="loading || exportingPdf"
-          class="h-9 px-4 rounded-full bg-white border border-[#E5E7EB] hover:border-[#D1D5DB] disabled:opacity-50 text-[12.5px] font-medium text-[#111111] inline-flex items-center gap-1.5 press-detent cursor-pointer"
+          class="h-8 px-4 rounded-full bg-white border border-[#E5E7EB] hover:border-[#D1D5DB] disabled:opacity-50 text-[13px] font-medium text-[#111111] inline-flex items-center gap-1.5 press-detent cursor-pointer"
           @click="handleExportPdf"
         >
-          <Loader2 v-if="exportingPdf" class="w-3.5 h-3.5 animate-spin text-[#007AFF]" :stroke-width="1.8" />
-          <FileText v-else class="w-3.5 h-3.5 text-[#6E6E73]" :stroke-width="1.8" />
+          <Loader2 v-if="exportingPdf" class="w-3.5 h-3.5 animate-spin text-[#4F46E5]" :stroke-width="1.75" />
+          <FileText v-else class="w-3.5 h-3.5 text-[#6E6E73]" :stroke-width="1.75" />
           <span>{{ exportingPdf ? '排版中...' : '导出 PDF 报告' }}</span>
         </button>
 
         <button
           type="button"
           :disabled="loading || exportingPpt"
-          class="h-9 px-4 rounded-full bg-[#4F46E5] hover:bg-[#4338CA] disabled:opacity-50 text-white text-[12.5px] font-medium inline-flex items-center gap-1.5 press-detent cursor-pointer"
+          class="h-8 px-4 rounded-full bg-[#4F46E5] hover:bg-[#4338CA] disabled:opacity-50 text-white text-[13px] font-medium inline-flex items-center gap-1.5 press-detent cursor-pointer"
           @click="handleExportPpt"
         >
-          <Loader2 v-if="exportingPpt" class="w-3.5 h-3.5 animate-spin" :stroke-width="1.8" />
-          <Presentation v-else class="w-3.5 h-3.5" :stroke-width="1.8" />
+          <Loader2 v-if="exportingPpt" class="w-3.5 h-3.5 animate-spin" :stroke-width="1.75" />
+          <Presentation v-else class="w-3.5 h-3.5" :stroke-width="1.75" />
           <span>{{ exportingPpt ? '生成中...' : '导出 PPT 汇报' }}</span>
         </button>
       </div>
     </div>
 
     <!-- Global Slicer Bar -->
-    <div class="apple-card p-3 flex flex-wrap items-center justify-between gap-3 print:hidden">
+    <div class="apple-card p-4 flex flex-wrap items-center justify-between gap-3 print:hidden">
       <div class="flex flex-wrap items-center gap-2">
-        <select v-model="slicer.type" v-fit-select class="h-9 px-3 rounded-[11px] bg-[#F9FAFB] border border-[#E5E7EB] text-[12.5px]">
+        <select v-model="slicer.type" v-fit-select class="h-8 px-3 rounded-[10px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px]">
           <option value="">全部权利类型</option>
           <option v-for="(lbl, k) in assetTypes" :key="k" :value="k">{{ lbl }}</option>
         </select>
-        <select v-model="slicer.owner" v-fit-select class="h-9 px-3 rounded-[11px] bg-[#F9FAFB] border border-[#E5E7EB] text-[12.5px]">
+        <select v-model="slicer.owner" v-fit-select class="h-8 px-3 rounded-[10px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px]">
           <option value="">全部权利主体</option>
           <option v-for="o in uniqueOwners" :key="o" :value="o">{{ o }}</option>
         </select>
-        <select v-model="slicer.region" v-fit-select class="h-9 px-3 rounded-[11px] bg-[#F9FAFB] border border-[#E5E7EB] text-[12.5px]">
+        <select v-model="slicer.region" v-fit-select class="h-8 px-3 rounded-[10px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px]">
           <option value="">全部法域地区</option>
           <option v-for="r in uniqueRegions" :key="r" :value="r">{{ r }}</option>
         </select>
-        <select v-model="slicer.bucket" v-fit-select class="h-9 px-3 rounded-[11px] bg-[#F9FAFB] border border-[#E5E7EB] text-[12.5px]">
+        <select v-model="slicer.bucket" v-fit-select class="h-8 px-3 rounded-[10px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px]">
           <option value="">全部确权状态</option>
           <option value="granted">仅有效确权</option>
           <option value="pending">仅在审 / 复审中</option>
@@ -56,7 +56,7 @@
         <button
           v-if="hasSlicer"
           type="button"
-          class="h-9 px-3 rounded-full bg-[#F5F5F7] hover:bg-[#ECEEF2] text-[12px] font-medium text-[#111111] cursor-pointer"
+          class="h-8 px-3 rounded-full bg-[#F5F5F7] hover:bg-[#ECEEF2] text-[12px] font-medium text-[#111111] cursor-pointer"
           @click="resetSlicer"
         >
           重置切片
@@ -79,7 +79,7 @@
     </div>
 
     <div v-if="loading" class="apple-card py-24 flex flex-col items-center justify-center gap-2.5 text-[#6E6E73] print:hidden">
-      <Loader2 class="w-5 h-5 animate-spin text-[#007AFF]" :stroke-width="1.8" />
+      <Loader2 class="w-5 h-5 animate-spin text-[#4F46E5]" :stroke-width="1.75" />
       <span class="text-[13px]">正在构建全量多维分析模型...</span>
     </div>
 
@@ -141,7 +141,7 @@
           >
             <div class="flex items-center justify-between text-[12px] text-[#6E6E73]">
               <span>主体与法域覆盖度</span>
-              <span class="w-1.5 h-1.5 rounded-full bg-[#007AFF]"></span>
+              <span class="w-1.5 h-1.5 rounded-full bg-[#4F46E5]"></span>
             </div>
             <div class="text-[28px] font-semibold text-[#111111] mt-2 num-tabular">{{ entityCrossTable.length }} 家</div>
             <div class="text-[12px] text-[#6E6E73] mt-1 num-tabular">
@@ -151,15 +151,15 @@
         </div>
 
         <!-- ECharts Row 1 -->
-        <SplitRow storage-key="ip_ana_row1" :default-left="64" :min-left="34" :max-left="75">
+        <SplitRow storage-key="8002_ana_row1" :default-left="64" :min-left="34" :max-left="75">
           <template #left>
-            <div class="h-full apple-card p-6">
+            <div class="h-full apple-card p-5">
               <h2 class="text-[15px] font-semibold text-[#111111] mb-3">历年申请与注册趋势</h2>
               <div ref="trendEl" class="w-full h-[280px]"></div>
             </div>
           </template>
           <template #right>
-            <div class="h-full apple-card p-6">
+            <div class="h-full apple-card p-5">
               <h2 class="text-[15px] font-semibold text-[#111111] mb-3">法律状态分布</h2>
               <div ref="statusEl" class="w-full h-[280px]"></div>
             </div>
@@ -167,12 +167,12 @@
         </SplitRow>
 
         <!-- Row 2: Owner Concentration Top 10 + Core Brand Depth Top 10 -->
-        <SplitRow storage-key="ip_ana_row2" :default-left="50" :min-left="32" :max-left="68">
+        <SplitRow storage-key="8002_ana_row2" :default-left="50" :min-left="32" :max-left="68">
           <template #left>
-            <div class="h-full apple-card p-6">
+            <div class="h-full apple-card p-5">
               <div class="flex items-center justify-between mb-3">
                 <h2 class="text-[15px] font-semibold text-[#111111]">权利主体集中度 Top 10</h2>
-                <button type="button" class="text-[12px] text-[#007AFF] hover:underline whitespace-nowrap cursor-pointer" @click="switchTopic('entity')">全部主体</button>
+                <button type="button" class="text-[12px] text-[#4F46E5] hover:underline whitespace-nowrap cursor-pointer" @click="switchTopic('entity')">全部主体</button>
               </div>
               <div class="space-y-3">
                 <button
@@ -182,15 +182,15 @@
                   class="w-full text-left group cursor-pointer"
                   @click="openDrill(`主体资产：${row.name}`, row.rows)"
                 >
-                  <div class="flex items-center justify-between text-[12.5px] mb-1">
-                    <span class="font-medium text-[#111111] group-hover:text-[#007AFF] truncate max-w-[65%]">{{ row.name }}</span>
+                  <div class="flex items-center justify-between text-[13px] mb-1">
+                    <span class="font-medium text-[#111111] group-hover:text-[#4F46E5] truncate max-w-[65%]">{{ row.name }}</span>
                     <span class="text-[#6E6E73] num-tabular whitespace-nowrap">
                       {{ row.total }} 件（确权 {{ row.granted }} / 在审 {{ row.pending }} / 驳回 {{ row.rejected }}）
                     </span>
                   </div>
                   <div class="h-2.5 rounded-full bg-[#F2F2F7] overflow-hidden flex">
                     <div class="h-full bg-[#34C759]" :style="{ width: `${(row.granted / maxOwnerTotal) * 100}%` }"></div>
-                    <div class="h-full bg-[#007AFF]" :style="{ width: `${(row.pending / maxOwnerTotal) * 100}%` }"></div>
+                    <div class="h-full bg-[#4F46E5]" :style="{ width: `${(row.pending / maxOwnerTotal) * 100}%` }"></div>
                     <div class="h-full bg-[#FF3B30]" :style="{ width: `${(row.rejected / maxOwnerTotal) * 100}%` }"></div>
                   </div>
                 </button>
@@ -199,15 +199,15 @@
           </template>
 
           <template #right>
-            <div class="h-full apple-card p-6">
+            <div class="h-full apple-card p-5">
               <div class="flex items-center justify-between mb-3">
                 <h2 class="text-[15px] font-semibold text-[#111111]">核心品牌保护深度 Top 10</h2>
-                <button type="button" class="text-[12px] text-[#007AFF] hover:underline whitespace-nowrap cursor-pointer" @click="switchTopic('trademark')">查看 45 类分布</button>
+                <button type="button" class="text-[12px] text-[#4F46E5] hover:underline whitespace-nowrap cursor-pointer" @click="switchTopic('trademark')">查看 45 类分布</button>
               </div>
               <div class="overflow-x-auto">
-                <table class="w-full text-left border-collapse text-[12.5px]">
+                <table class="w-full text-left border-collapse text-[13px]">
                   <thead>
-                    <tr class="border-b border-[#EFEFF4] text-[#8E8E93]">
+                    <tr class="border-b border-[#EFEFF4] text-[#6E6E73]">
                       <th class="py-2 pr-2 whitespace-nowrap">核心品牌</th>
                       <th class="py-2 px-2 text-right whitespace-nowrap">件数</th>
                       <th class="py-2 px-2 text-right whitespace-nowrap">已注册</th>
@@ -228,7 +228,7 @@
                       <td class="py-2 px-2 text-right num-tabular text-[#067647]">{{ b.reg }}</td>
                       <td class="py-2 px-2 text-right num-tabular">{{ b.grantRate }}%</td>
                       <td class="py-2 px-2 text-right num-tabular">{{ b.regClasses }} / {{ b.allClasses }}</td>
-                      <td class="py-2 pl-2 text-right num-tabular" :class="b.nonuse ? 'text-[#B42318] font-medium' : 'text-[#8E8E93]'">{{ b.nonuse }}</td>
+                      <td class="py-2 pl-2 text-right num-tabular" :class="b.nonuse ? 'text-[#B42318] font-medium' : 'text-[#6E6E73]'">{{ b.nonuse }}</td>
                     </tr>
                   </tbody>
                 </table>
@@ -240,15 +240,15 @@
 
       <!-- TOPIC 2: Trademark 45 Nice Class Matrix & Brand Ranking -->
       <div v-show="activeTopic === 'trademark'" class="space-y-5 print:hidden">
-        <div class="apple-card p-6 space-y-4">
+        <div class="apple-card p-5 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div class="flex items-baseline gap-3">
               <h2 class="text-[15px] font-semibold text-[#111111]">商标 1–45 类覆盖矩阵</h2>
-              <span class="text-[12px] text-[#8E8E93] num-tabular">
+              <span class="text-[12px] text-[#6E6E73] num-tabular">
                 确权 {{ nice45Summary.granted }} 类 · 在审 {{ nice45Summary.pending }} 类 · 全驳 {{ nice45Summary.rejected }} 类
               </span>
             </div>
-            <div class="flex items-center gap-3 text-[11.5px] text-[#6E6E73]">
+            <div class="flex items-center gap-3 text-[12px] text-[#6E6E73]">
               <span class="inline-flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-sm bg-[#ECFDF3] border border-[#ABEFC6]"></i>已确权</span>
               <span class="inline-flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-sm bg-[#EFF6FF] border border-[#BFDBFE]"></i>在审</span>
               <span class="inline-flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-sm bg-[#FEF3F2] border border-[#FECDCA]"></i>全驳回</span>
@@ -261,11 +261,11 @@
               v-for="c in nice45Matrix"
               :key="c.cls"
               type="button"
-              class="p-2.5 rounded-[12px] border text-left transition cursor-pointer press-detent"
+              class="p-2.5 rounded-[10px] border text-left transition cursor-pointer press-detent"
               :class="c.state === 'granted' ? 'bg-[#ECFDF3] border-[#ABEFC6]' : c.state === 'pending' ? 'bg-[#EFF6FF] border-[#BFDBFE]' : c.state === 'rejected' ? 'bg-[#FEF3F2] border-[#FECDCA]' : 'bg-[#F9FAFB] border-[#EFEFF4] opacity-70'"
               @click="c.total && openDrill(`第 ${c.cls} 类 ${c.label}`, c.rows)"
             >
-              <div class="flex items-center justify-between text-[11.5px] font-semibold num-tabular">
+              <div class="flex items-center justify-between text-[12px] font-semibold num-tabular">
                 <span class="text-[#111111]">{{ c.cls }}类</span>
                 <span class="text-[#6E6E73]">{{ c.total }}</span>
               </div>
@@ -274,7 +274,7 @@
           </div>
         </div>
 
-        <div class="apple-card p-6 space-y-4">
+        <div class="apple-card p-5 space-y-4">
           <div class="flex items-center justify-between">
             <h2 class="text-[15px] font-semibold text-[#111111]">核心品牌保护榜</h2>
             <div ref="classEl" class="hidden"></div>
@@ -302,7 +302,7 @@
                   <td class="py-2.5 px-3 text-right num-tabular text-[#B42318]">{{ b.rej }}</td>
                   <td class="py-2.5 px-3 text-right num-tabular">{{ b.grantRate }}%</td>
                   <td class="py-2.5 px-3 text-right num-tabular">{{ b.regClasses }} / {{ b.allClasses }}</td>
-                  <td class="py-2.5 pl-3 pr-4 text-right num-tabular" :class="b.nonuse ? 'text-[#B42318] font-medium' : 'text-[#8E8E93]'">{{ b.nonuse }}</td>
+                  <td class="py-2.5 pl-3 pr-4 text-right num-tabular" :class="b.nonuse ? 'text-[#B42318] font-medium' : 'text-[#6E6E73]'">{{ b.nonuse }}</td>
                 </tr>
               </tbody>
             </table>
@@ -312,10 +312,10 @@
 
       <!-- TOPIC 3: Entity Cross Matrix & Jurisdictions -->
       <div v-show="activeTopic === 'entity'" class="space-y-5 print:hidden">
-        <div class="apple-card p-6 space-y-4">
+        <div class="apple-card p-5 space-y-4">
           <h2 class="text-[15px] font-semibold text-[#111111]">集团权利主体 × 全类资产交叉矩阵（{{ entityCrossTable.length }} 家主体）</h2>
           <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse text-[12.5px]">
+            <table class="w-full text-left border-collapse text-[13px]">
               <thead>
                 <tr class="bg-[#F9FAFB] border-b border-[#EFEFF4] text-[#6E6E73]">
                   <th class="py-2.5 pl-4 pr-3">权利主体</th>
@@ -350,7 +350,7 @@
           </div>
         </div>
 
-        <div class="apple-card p-6 space-y-4">
+        <div class="apple-card p-5 space-y-4">
           <h2 class="text-[15px] font-semibold text-[#111111]">境内外法域 / 地区资产分布</h2>
           <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse text-[13px]">
@@ -381,11 +381,11 @@
 
       <!-- TOPIC 4: Agency Scorecard -->
       <div v-show="activeTopic === 'agency'" class="space-y-5 print:hidden">
-        <div class="apple-card p-6">
+        <div class="apple-card p-5">
           <h2 class="text-[15px] font-semibold text-[#111111] mb-3">合作代理机构代理量与驳回率双轴对比</h2>
           <div ref="agencyEl" class="w-full h-[300px]"></div>
         </div>
-        <div class="apple-card p-6 space-y-4">
+        <div class="apple-card p-5 space-y-4">
           <h2 class="text-[15px] font-semibold text-[#111111]">代理机构效能评分表（共 {{ agencyScorecard.length }} 家）</h2>
           <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse text-[13px]">
@@ -421,7 +421,7 @@
       <!-- TOPIC 5: Procedures, Licenses & Fees -->
       <div v-show="activeTopic === 'ops'" class="space-y-5 print:hidden">
         <div class="grid grid-cols-1 xl:grid-cols-12 gap-5">
-          <div class="xl:col-span-6 apple-card p-6 space-y-4">
+          <div class="xl:col-span-6 apple-card p-5 space-y-4">
             <h2 class="text-[15px] font-semibold text-[#111111]">官方程序与维权胜诉统计</h2>
             <div class="overflow-x-auto">
               <table class="w-full text-left border-collapse text-[13px]">
@@ -441,7 +441,7 @@
                     <td class="py-2.5 px-2 text-right num-tabular">{{ p.total }}</td>
                     <td class="py-2.5 px-2 text-right num-tabular">{{ p.our }}</td>
                     <td class="py-2.5 px-2 text-right num-tabular">{{ p.opp }}</td>
-                    <td class="py-2.5 px-2 text-right num-tabular text-[#007AFF]">{{ p.active }}</td>
+                    <td class="py-2.5 px-2 text-right num-tabular text-[#4F46E5]">{{ p.active }}</td>
                     <td class="py-2.5 pl-2 pr-3 text-right num-tabular text-[#067647]">{{ p.won }}</td>
                   </tr>
                 </tbody>
@@ -449,7 +449,7 @@
             </div>
           </div>
 
-          <div class="xl:col-span-6 apple-card p-6">
+          <div class="xl:col-span-6 apple-card p-5">
             <h2 class="text-[15px] font-semibold text-[#111111] mb-3">历年知识产权费用支出走势</h2>
             <div ref="feeEl" class="w-full h-[290px]"></div>
           </div>
@@ -470,15 +470,15 @@
                 v-for="a in expiredAssets"
                 :key="a.id"
                 type="button"
-                class="w-full p-3 rounded-[12px] bg-[#FEF3F2] border border-[#FECDCA] text-left cursor-pointer"
+                class="w-full p-3 rounded-[10px] bg-[#FEF3F2] border border-[#FECDCA] text-left cursor-pointer"
                 @click="$emit('open-asset', a.id)"
               >
                 <div class="text-[13px] font-semibold text-[#111111] truncate">{{ a.name }}</div>
-                <div class="text-[11.5px] text-[#B42318] num-tabular mt-0.5">
+                <div class="text-[12px] text-[#B42318] num-tabular mt-0.5">
                   {{ a.reg_no || '无号' }} · 到期 {{ formatDate(a.expire_date) }}（已逾期 {{ Math.abs(a.days_to_expire) }} 天）
                 </div>
               </button>
-              <div v-if="!expiredAssets.length" class="py-10 text-center text-[12.5px] text-[#8E8E93]">暂无已届满资产</div>
+              <div v-if="!expiredAssets.length" class="py-10 text-center text-[13px] text-[#6E6E73]">暂无已届满资产</div>
             </div>
           </div>
 
@@ -493,15 +493,15 @@
                 v-for="a in exp365Assets"
                 :key="a.id"
                 type="button"
-                class="w-full p-3 rounded-[12px] bg-[#FFFAEB] border border-[#FEDF89] text-left cursor-pointer"
+                class="w-full p-3 rounded-[10px] bg-[#FFFAEB] border border-[#FEDF89] text-left cursor-pointer"
                 @click="$emit('open-asset', a.id)"
               >
                 <div class="text-[13px] font-semibold text-[#111111] truncate">{{ a.name }}</div>
-                <div class="text-[11.5px] text-[#B54708] num-tabular mt-0.5">
+                <div class="text-[12px] text-[#B54708] num-tabular mt-0.5">
                   {{ a.tm_class ? `${a.tm_class}类 · ` : '' }}到期 {{ formatDate(a.expire_date) }}（剩 {{ a.days_to_expire }} 天）
                 </div>
               </button>
-              <div v-if="!exp365Assets.length" class="py-10 text-center text-[12.5px] text-[#8E8E93]">1 年内暂无到期续展资产</div>
+              <div v-if="!exp365Assets.length" class="py-10 text-center text-[13px] text-[#6E6E73]">1 年内暂无到期续展资产</div>
             </div>
           </div>
 
@@ -516,15 +516,15 @@
                 v-for="a in nonuseHighRiskAssets"
                 :key="a.id"
                 type="button"
-                class="w-full p-3 rounded-[12px] bg-[#F9FAFB] hover:bg-[#F2F2F7] border border-[#EFEFF4] text-left cursor-pointer"
+                class="w-full p-3 rounded-[10px] bg-[#F9FAFB] hover:bg-[#F2F2F7] border border-[#EFEFF4] text-left cursor-pointer"
                 @click="$emit('open-asset', a.id)"
               >
                 <div class="text-[13px] font-semibold text-[#111111] truncate">{{ a.name }}</div>
-                <div class="text-[11.5px] text-[#6E6E73] num-tabular mt-0.5">
+                <div class="text-[12px] text-[#6E6E73] num-tabular mt-0.5">
                   第 {{ a.tm_class || '—' }} 类 · 满三年 {{ formatDate(a.three_year_date) }} · 证据 {{ a.evidence_count || 0 }} 份
                 </div>
               </button>
-              <div v-if="!nonuseHighRiskAssets.length" class="py-10 text-center text-[12.5px] text-[#8E8E93]">暂无撤三高危资产</div>
+              <div v-if="!nonuseHighRiskAssets.length" class="py-10 text-center text-[13px] text-[#6E6E73]">暂无撤三高危资产</div>
             </div>
           </div>
         </div>
@@ -534,14 +534,14 @@
     <!-- Built-in Drill-down Drawer -->
     <Transition name="drawer-backdrop">
       <div v-if="drill.open" class="fixed inset-0 z-40 bg-black/20 backdrop-blur-[4px] flex justify-end p-3 print:hidden" @click.self="drill.open = false">
-        <aside class="w-full max-w-[540px] h-full bg-white border border-[#E5E7EB] rounded-[22px] shadow-2xl flex flex-col overflow-hidden">
+        <aside class="w-full max-w-[540px] h-full bg-white border border-[#E5E7EB] rounded-[20px] shadow-2xl flex flex-col overflow-hidden">
           <div class="px-6 py-4 border-b border-[#EFEFF4] flex items-center justify-between">
             <div>
               <h3 class="text-[15px] font-semibold text-[#111111]">{{ drill.title }}</h3>
-              <p class="text-[12px] text-[#8E8E93] num-tabular">共 {{ drill.rows.length }} 条资产 · 点击任意条目打开完整档案</p>
+              <p class="text-[12px] text-[#6E6E73] num-tabular">共 {{ drill.rows.length }} 条资产 · 点击任意条目打开完整档案</p>
             </div>
             <button type="button" class="w-8 h-8 rounded-full hover:bg-[#F5F5F7] flex items-center justify-center cursor-pointer" @click="drill.open = false">
-              <X class="w-4 h-4" :stroke-width="1.8" />
+              <X class="w-4 h-4" :stroke-width="1.75" />
             </button>
           </div>
           <div class="flex-1 overflow-y-auto p-4 space-y-2">
@@ -549,12 +549,12 @@
               v-for="item in drill.rows"
               :key="item.id"
               type="button"
-              class="w-full p-3.5 rounded-[14px] bg-[#F9FAFB] hover:bg-[#F2F2F7] border border-[#EFEFF4] flex items-center justify-between gap-3 text-left cursor-pointer"
+              class="w-full p-3.5 rounded-2xl bg-[#F9FAFB] hover:bg-[#F2F2F7] border border-[#EFEFF4] flex items-center justify-between gap-3 text-left cursor-pointer"
               @click="drill.open = false; $emit('open-asset', item.id)"
             >
               <div class="min-w-0">
-                <div class="text-[13.5px] font-medium text-[#111111] truncate">{{ item.name || '未命名' }}</div>
-                <div class="text-[11.5px] text-[#6E6E73] num-tabular truncate mt-0.5">
+                <div class="text-[14px] font-medium text-[#111111] truncate">{{ item.name || '未命名' }}</div>
+                <div class="text-[12px] text-[#6E6E73] num-tabular truncate mt-0.5">
                   {{ assetTypeLabel(item.type) }} {{ item.tm_class ? `· 第${item.tm_class}类` : '' }} · {{ item.reg_no || '无号' }} · {{ item.owner || '—' }}
                 </div>
               </div>

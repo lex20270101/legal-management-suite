@@ -7,56 +7,56 @@
       <div class="flex items-center gap-2">
         <button
           type="button"
-          class="h-9 px-3.5 rounded-full bg-white border border-[#E5E7EB] text-[12.5px] font-medium text-[#374151] hover:bg-zinc-50 inline-flex items-center gap-1.5 cursor-pointer"
+          class="h-8 px-3.5 rounded-full bg-white border border-[#E5E7EB] text-[13px] font-medium text-[#374151] hover:bg-zinc-50 inline-flex items-center gap-1.5 cursor-pointer"
           @click="printAccounts"
         >
-          <Printer class="w-3.5 h-3.5" :stroke-width="1.8" />
+          <Printer class="w-3.5 h-3.5" :stroke-width="1.75" />
           <span>打印</span>
         </button>
         <button
           v-if="editable"
           type="button"
-          class="h-9 px-4 rounded-full bg-[#4F46E5] hover:bg-[#4338CA] text-white text-[12.5px] font-medium inline-flex items-center gap-1.5 press-detent cursor-pointer"
+          class="h-8 px-4 rounded-full bg-[#4F46E5] hover:bg-[#4338CA] text-white text-[13px] font-medium inline-flex items-center gap-1.5 press-detent cursor-pointer"
           @click="openModal(null)"
         >
-          <Plus class="w-3.5 h-3.5" :stroke-width="1.9" />
+          <Plus class="w-3.5 h-3.5" :stroke-width="1.75" />
           <span>新建平台账号</span>
         </button>
       </div>
     </div>
 
     <!-- Filters -->
-    <div class="apple-card p-3.5 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex flex-wrap items-center gap-2 text-[12.5px] text-[#6E6E73] num-tabular">
+    <div class="apple-card p-4.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex flex-wrap items-center gap-2 text-[13px] text-[#6E6E73] num-tabular">
         <span>共 {{ summary.total || items.length }} 个账号 · {{ summary.entity_count || 0 }} 家主体</span>
         <span v-if="summary.cert_warn" class="px-2.5 py-0.5 rounded-full bg-[#FFFAEB] text-[#B54708] border border-[#FEDF89]">
           {{ summary.cert_warn }} 项证书将到期
         </span>
       </div>
       <div class="flex items-center gap-2.5">
-        <select v-model="entityFilter" class="h-9 px-3 rounded-[11px] bg-[#F9FAFB] border border-[#E5E7EB] text-[12.5px]" @change="reload">
+        <select v-model="entityFilter" class="h-8 px-3 rounded-[10px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px]" @change="reload">
           <option value="">全部公司主体</option>
           <option v-for="e in summary.by_entity || []" :key="e.name" :value="e.name">{{ e.name }} ({{ e.count }})</option>
         </select>
         <div class="relative min-w-[220px]">
-          <Search class="w-3.5 h-3.5 text-[#8E8E93] absolute left-3 top-1/2 -translate-y-1/2" :stroke-width="1.8" />
-          <input v-model="kw" type="text" placeholder="搜索平台、账号、保管人..." class="w-full h-9 pl-8.5 pr-3 rounded-[11px] bg-[#F9FAFB] border border-[#E5E7EB] text-[12.5px]" />
+          <Search class="w-3.5 h-3.5 text-[#6E6E73] absolute left-3 top-1/2 -translate-y-1/2" :stroke-width="1.75" />
+          <input v-model="kw" type="text" placeholder="搜索平台、账号、保管人..." class="w-full h-8 pl-8.5 pr-3 rounded-[10px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px]" />
         </div>
       </div>
     </div>
 
     <div v-if="loading" class="apple-card py-20 flex flex-col items-center justify-center gap-2 text-[#6E6E73]">
-      <Loader2 class="w-5 h-5 animate-spin text-[#007AFF]" :stroke-width="1.8" />
+      <Loader2 class="w-5 h-5 animate-spin text-[#4F46E5]" :stroke-width="1.75" />
       <span class="text-[13px]">正在加载账号台账...</span>
     </div>
 
-    <div v-else-if="!items.length" class="apple-card py-16 text-center text-[13.5px] text-[#8E8E93]">
+    <div v-else-if="!items.length" class="apple-card py-16 text-center text-[14px] text-[#6E6E73]">
       暂无外部平台账号记录
     </div>
 
     <div v-else class="apple-card overflow-hidden">
       <div class="overflow-x-auto">
-        <table v-col-resize="'ip_accounts'" class="w-full text-left border-collapse">
+        <table v-col-resize="'8002_accounts'" class="w-full text-left border-collapse">
           <thead>
             <tr class="bg-[#F9FAFB] border-b border-[#EFEFF4] text-[12px] font-medium text-[#6E6E73]">
               <th class="py-3 pl-5 pr-3 whitespace-nowrap">公司主体</th>
@@ -72,11 +72,11 @@
               <td class="py-3 pl-5 pr-3 font-medium text-[#111111] max-w-[180px] truncate">{{ a.entity_name }}</td>
               <td class="py-3 px-3">
                 <div class="text-[#111111]">{{ a.platform_name || a.platform_type }}</div>
-                <a v-if="a.login_url" :href="a.login_url" target="_blank" rel="noreferrer" class="text-[11.5px] text-[#007AFF] hover:underline">访问入口</a>
+                <a v-if="a.login_url" :href="a.login_url" target="_blank" rel="noreferrer" class="text-[12px] text-[#4F46E5] hover:underline">访问入口</a>
               </td>
               <td class="py-3 px-3 num-tabular">
                 <div class="font-medium text-[#111111]">{{ a.account_name }}</div>
-                <div v-if="a.bind_phone" class="text-[11.5px] text-[#8E8E93]">{{ a.bind_phone }}</div>
+                <div v-if="a.bind_phone" class="text-[12px] text-[#6E6E73]">{{ a.bind_phone }}</div>
               </td>
               <td class="py-3 px-3 whitespace-nowrap">
                 <div v-if="revealed[a.id]" class="text-[12px] num-tabular space-y-0.5 whitespace-normal">
@@ -89,19 +89,19 @@
                   class="h-7 px-3 rounded-full bg-[#F5F5F7] hover:bg-[#ECEEF2] text-[12px] font-medium text-[#111111] inline-flex items-center gap-1 whitespace-nowrap shrink-0 cursor-pointer"
                   @click="revealSecret(a.id)"
                 >
-                  <Eye class="w-3.5 h-3.5 shrink-0" :stroke-width="1.7" />
+                  <Eye class="w-3.5 h-3.5 shrink-0" :stroke-width="1.75" />
                   <span>解密查看</span>
                 </button>
-                <span v-else class="text-[12px] text-[#8E8E93]">—</span>
+                <span v-else class="text-[12px] text-[#6E6E73]">—</span>
               </td>
               <td class="py-3 px-3 whitespace-nowrap num-tabular">
                 <div class="text-[#374151]">{{ a.custodian || '—' }}</div>
-                <div v-if="a.cert_expire_date" class="text-[11.5px]" :class="a.cert_alert ? 'text-[#B42318] font-medium' : 'text-[#8E8E93]'">
+                <div v-if="a.cert_expire_date" class="text-[12px]" :class="a.cert_alert ? 'text-[#B42318] font-medium' : 'text-[#6E6E73]'">
                   到期 {{ formatDate(a.cert_expire_date) }}
                 </div>
               </td>
               <td v-if="editable" class="py-3 pl-3 pr-5 text-right whitespace-nowrap">
-                <button type="button" class="text-[12px] text-[#007AFF] hover:underline mr-3 cursor-pointer" @click="openModal(a)">编辑</button>
+                <button type="button" class="text-[12px] text-[#4F46E5] hover:underline mr-3 cursor-pointer" @click="openModal(a)">编辑</button>
                 <button v-if="adminOnly" type="button" class="text-[12px] text-[#B42318] hover:underline cursor-pointer" @click="handleDelete(a)">删除</button>
               </td>
             </tr>
@@ -117,42 +117,42 @@
           <div class="px-6 py-4 border-b border-[#EFEFF4] flex items-center justify-between">
             <h2 class="text-[16px] font-semibold">{{ editTarget ? '编辑平台账号' : '新建平台账号' }}</h2>
             <button type="button" class="w-8 h-8 rounded-full hover:bg-[#F5F5F7] flex items-center justify-center cursor-pointer" @click="modalOpen = false">
-              <X class="w-4 h-4" :stroke-width="1.8" />
+              <X class="w-4 h-4" :stroke-width="1.75" />
             </button>
           </div>
           <form class="p-6 space-y-4 max-h-[75vh] overflow-y-auto" @submit.prevent="handleSave">
             <div class="grid grid-cols-2 gap-4">
               <div>
                 <label class="block text-[12px] font-medium text-[#6E6E73] mb-1">所属主体 *</label>
-                <input v-model.trim="form.entity_name" type="text" required class="w-full h-10 px-3 rounded-[12px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px]" />
+                <input v-model.trim="form.entity_name" type="text" required class="w-full h-10 px-3 rounded-[10px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px]" />
               </div>
               <div>
                 <label class="block text-[12px] font-medium text-[#6E6E73] mb-1">平台类别 *</label>
-                <input v-model.trim="form.platform_type" type="text" required placeholder="商标局 / 专利局 / 版权中心" class="w-full h-10 px-3 rounded-[12px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px]" />
+                <input v-model.trim="form.platform_type" type="text" required placeholder="商标局 / 专利局 / 版权中心" class="w-full h-10 px-3 rounded-[10px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px]" />
               </div>
               <div>
                 <label class="block text-[12px] font-medium text-[#6E6E73] mb-1">平台名称</label>
-                <input v-model.trim="form.platform_name" type="text" class="w-full h-10 px-3 rounded-[12px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px]" />
+                <input v-model.trim="form.platform_name" type="text" class="w-full h-10 px-3 rounded-[10px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px]" />
               </div>
               <div>
                 <label class="block text-[12px] font-medium text-[#6E6E73] mb-1">登录账号 *</label>
-                <input v-model.trim="form.account_name" type="text" required class="w-full h-10 px-3 rounded-[12px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px]" />
+                <input v-model.trim="form.account_name" type="text" required class="w-full h-10 px-3 rounded-[10px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px]" />
               </div>
               <div>
                 <label class="block text-[12px] font-medium text-[#6E6E73] mb-1">{{ editTarget ? '重置登录密码（留空不改）' : '登录密码' }}</label>
-                <input v-model="form.password" type="password" class="w-full h-10 px-3 rounded-[12px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px]" />
+                <input v-model="form.password" type="password" class="w-full h-10 px-3 rounded-[10px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px]" />
               </div>
               <div>
                 <label class="block text-[12px] font-medium text-[#6E6E73] mb-1">绑定手机</label>
-                <input v-model.trim="form.bind_phone" type="text" class="w-full h-10 px-3 rounded-[12px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px]" />
+                <input v-model.trim="form.bind_phone" type="text" class="w-full h-10 px-3 rounded-[10px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px]" />
               </div>
               <div>
                 <label class="block text-[12px] font-medium text-[#6E6E73] mb-1">保管人</label>
-                <input v-model.trim="form.custodian" type="text" class="w-full h-10 px-3 rounded-[12px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px]" />
+                <input v-model.trim="form.custodian" type="text" class="w-full h-10 px-3 rounded-[10px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px]" />
               </div>
               <div>
                 <label class="block text-[12px] font-medium text-[#6E6E73] mb-1">证书到期日</label>
-                <input v-model="form.cert_expire_date" type="date" class="w-full h-10 px-3 rounded-[12px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px]" />
+                <input v-model="form.cert_expire_date" type="date" class="w-full h-10 px-3 rounded-[10px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px]" />
               </div>
             </div>
             <div class="flex justify-end gap-2 pt-2">
