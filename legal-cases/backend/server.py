@@ -31,6 +31,7 @@ from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 
 import database as dbm
+import archive_extractor as _archive_ext
 from database import (
     APP_STARTED_AT,
     APP_VERSION,
@@ -964,6 +965,33 @@ def query_notes_for_case(conn: sqlite3.Connection, cid: int) -> List[Dict[str, A
         (cid,),
     ).fetchall()
     return [dict(r) for r in rows]
+
+
+# ================================================================ 0a. 公盘案卷浏览与智能提取 API
+@app.get('/api/archive/browse')
+def api_archive_browse(
+    request: Request,
+    rel: str = Query(''),
+    q: str = Query(''),
+    raw_path: str = Query(''),
+) -> Dict[str, Any]:
+    require_user(request, roles=('admin', 'editor'))
+    try:
+        return _archive_ext.browse_archive(rel=rel, q=q, raw_path=raw_path)
+    except ValueError as exc:
+        raise APIError(400, str(exc))
+
+
+@app.post('/api/archive/extract')
+async def api_archive_extract(request: Request) -> Dict[str, Any]:
+    require_user(request, roles=('admin', 'editor'))
+    body = await read_body(request)
+    rel = str(body.get('rel') or '').strip()
+    raw_path = str(body.get('raw_path') or '').strip()
+    try:
+        return _archive_ext.extract_case_from_folder(rel=rel, raw_path=raw_path)
+    except ValueError as exc:
+        raise APIError(400, str(exc))
 
 
 # ================================================================ 1. 认证与会话 API

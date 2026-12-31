@@ -1,4 +1,5 @@
 <template>
+  <div>
   <Transition name="drawer-backdrop">
     <div
       v-if="open"
@@ -23,6 +24,88 @@
 
           <!-- Form Body -->
           <form class="flex-1 overflow-y-auto px-6 py-5 space-y-5" @submit.prevent="handleSave">
+            <!-- 公盘知产文件夹自动填表（新建与编辑均可调用，仅只读解析） -->
+            <div class="p-4 rounded-2xl bg-[#F9FAFB] border border-[#E5E7EB] space-y-3">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <div class="flex items-center gap-2 text-[13px] font-semibold text-[#18181B]">
+                  <FolderSearch class="w-4 h-4 text-[#4F46E5] shrink-0" :stroke-width="1.75" />
+                  <span>从公盘知产文件夹自动填表</span>
+                </div>
+                <span class="text-[11px] text-[#6E6E73]">仅本地只读扫描证书、受理通知书等文档并支持核对</span>
+              </div>
+
+              <div class="flex items-center gap-2 flex-wrap sm:flex-nowrap">
+                <input
+                  v-model.trim="directArchivePath"
+                  type="text"
+                  placeholder="可粘贴公盘知产目录路径（如 \\fileserver\legal-archive\ip\...）或点击右侧选择"
+                  class="flex-1 min-w-0 h-9 px-3 rounded-[10px] bg-white border border-[#E5E7EB] text-[12px] text-[#18181B] focus:outline-none focus:border-[#4F46E5]"
+                  @keydown.enter.prevent="extractDirectPath"
+                />
+                <button
+                  type="button"
+                  class="h-9 px-3.5 rounded-full bg-white border border-[#E5E7EB] text-[12px] font-medium text-[#18181B] hover:bg-[#F5F5F7] shrink-0 cursor-pointer inline-flex items-center gap-1.5"
+                  @click="pickerOpen = true"
+                >
+                  <FolderSearch class="w-3.5 h-3.5 text-[#4F46E5]" :stroke-width="1.75" />
+                  <span>选择公盘文件夹</span>
+                </button>
+                <button
+                  v-if="directArchivePath"
+                  type="button"
+                  :disabled="extractingDirect"
+                  class="h-9 px-4 rounded-full bg-[#4F46E5] hover:bg-[#4338CA] disabled:opacity-50 text-white text-[12px] font-medium shrink-0 cursor-pointer inline-flex items-center gap-1.5"
+                  @click="extractDirectPath"
+                >
+                  <Loader2 v-if="extractingDirect" class="w-3.5 h-3.5 animate-spin" :stroke-width="1.75" />
+                  <span>{{ extractingDirect ? '识别中...' : '读取并填表' }}</span>
+                </button>
+              </div>
+
+              <div
+                v-if="extractMeta"
+                class="rounded-[10px] px-3 py-2.5 border flex flex-wrap items-center justify-between gap-2 text-[12px]"
+                :class="extractReviewed ? 'bg-[#F0FDF4] border-[#BBF7D0] text-[#15803D]' : 'bg-[#EEF2FF] border-[#C7D2FE] text-[#3730A3]'"
+              >
+                <div class="flex items-center gap-2 min-w-0">
+                  <CheckCircle2 v-if="extractReviewed" class="w-4 h-4 shrink-0 text-[#15803D]" :stroke-width="1.75" />
+                  <span>
+                    已扫描 {{ extractMeta.scannedCount }} 份文件（{{ extractMeta.elapsedMs }}ms），自动预填 {{ extractMeta.matchedCount }} 项；
+                    <strong class="font-semibold">{{ extractReviewed ? '已完成人工核对' : '请核对下方紫蓝高亮字段' }}</strong>
+                  </span>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <button
+                    v-if="!extractReviewed"
+                    type="button"
+                    class="h-7 px-3 rounded-full bg-[#4F46E5] hover:bg-[#4338CA] text-white text-[11px] font-medium cursor-pointer"
+                    @click="markAllReviewed"
+                  >
+                    确认全部已核对
+                  </button>
+                  <button
+                    type="button"
+                    class="h-7 px-3 rounded-full bg-white border border-[#E5E7EB] hover:bg-[#F5F5F7] text-[#18181B] text-[11px] font-medium cursor-pointer inline-flex items-center gap-1"
+                    @click="undoExtract"
+                  >
+                    <RotateCcw class="w-3 h-3" :stroke-width="1.75" />
+                    <span>撤销填充</span>
+                  </button>
+                </div>
+              </div>
+
+              <div
+                v-if="extractMeta?.ocrNeededFiles?.length"
+                class="rounded-[10px] px-3 py-2 bg-[#FFFAEB] border border-[#FEDF89] text-[12px] text-[#92400E] flex items-start gap-2"
+              >
+                <AlertTriangle class="w-4 h-4 text-[#B45309] shrink-0 mt-0.5" :stroke-width="1.75" />
+                <div>
+                  <span class="font-semibold">扫描件提示：</span>
+                  以下文件为纯图片扫描件（暂未提取文字），对应要素请对照原件核对补全：{{ extractMeta.ocrNeededFiles.slice(0, 4).join('；') }}{{ extractMeta.ocrNeededFiles.length > 4 ? ` 等 ${extractMeta.ocrNeededFiles.length} 份` : '' }}
+                </div>
+              </div>
+            </div>
+
             <!-- Type & Basic -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
@@ -31,6 +114,8 @@
                   v-model="form.type"
                   :disabled="isEdit"
                   class="w-full h-10 px-3 rounded-[10px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px] text-[#111111] disabled:opacity-60 focus:outline-none focus:bg-white focus:border-[#4F46E5]"
+                  :class="autoFilledClass('type')"
+                  :title="autoFilledTitle('type')"
                 >
                   <option v-for="(label, key) in assetTypes" :key="key" :value="key">{{ label }}</option>
                 </select>
@@ -41,6 +126,8 @@
                 <select
                   v-model="form.status"
                   class="w-full h-10 px-3 rounded-[10px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px] text-[#111111] focus:outline-none focus:bg-white focus:border-[#4F46E5]"
+                  :class="autoFilledClass('status')"
+                  :title="autoFilledTitle('status')"
                 >
                   <option value="">未填写</option>
                   <option v-for="s in statuses" :key="s" :value="s">{{ s }}</option>
@@ -55,6 +142,8 @@
                   required
                   placeholder="请输入商标名称、专利名称或作品名称"
                   class="w-full h-10 px-3 rounded-[10px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px] text-[#111111] focus:outline-none focus:bg-white focus:border-[#4F46E5]"
+                  :class="autoFilledClass('name')"
+                  :title="autoFilledTitle('name')"
                 />
                 <div
                   v-if="dupWarning.length"
@@ -77,6 +166,8 @@
                   type="text"
                   placeholder="如：65432100"
                   class="w-full h-10 px-3 rounded-[10px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px] text-[#111111] num-tabular focus:outline-none focus:bg-white focus:border-[#4F46E5]"
+                  :class="autoFilledClass('reg_no')"
+                  :title="autoFilledTitle('reg_no')"
                 />
               </div>
 
@@ -88,6 +179,8 @@
                   type="text"
                   placeholder="选择或输入权利人"
                   class="w-full h-10 px-3 rounded-[10px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px] text-[#111111] focus:outline-none focus:bg-white focus:border-[#4F46E5]"
+                  :class="autoFilledClass('owner')"
+                  :title="autoFilledTitle('owner')"
                 />
                 <datalist id="ip-owners-list">
                   <option v-for="o in owners" :key="o" :value="o" />
@@ -101,6 +194,8 @@
                   type="text"
                   placeholder="若与权利人不同可填写"
                   class="w-full h-10 px-3 rounded-[10px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px] text-[#111111] focus:outline-none focus:bg-white focus:border-[#4F46E5]"
+                  :class="autoFilledClass('applicant')"
+                  :title="autoFilledTitle('applicant')"
                 />
               </div>
 
@@ -109,6 +204,8 @@
                 <select
                   v-model="form.region"
                   class="w-full h-10 px-3 rounded-[10px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px] text-[#111111] focus:outline-none focus:bg-white focus:border-[#4F46E5]"
+                  :class="autoFilledClass('region')"
+                  :title="autoFilledTitle('region')"
                 >
                   <option value="">默认</option>
                   <option v-for="r in regions" :key="r" :value="r">{{ r }}</option>
@@ -120,6 +217,8 @@
                 <select
                   v-model="form.acquire"
                   class="w-full h-10 px-3 rounded-[10px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px] text-[#111111] focus:outline-none focus:bg-white focus:border-[#4F46E5]"
+                  :class="autoFilledClass('acquire')"
+                  :title="autoFilledTitle('acquire')"
                 >
                   <option value="">未填写</option>
                   <option v-for="a in acquires" :key="a" :value="a">{{ a }}</option>
@@ -134,6 +233,8 @@
                   type="text"
                   placeholder="选择或输入代理机构"
                   class="w-full h-10 px-3 rounded-[10px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px] text-[#111111] focus:outline-none focus:bg-white focus:border-[#4F46E5]"
+                  :class="autoFilledClass('agency')"
+                  :title="autoFilledTitle('agency')"
                 />
                 <datalist id="ip-agencies-list">
                   <option v-for="ag in agencies" :key="ag" :value="ag" />
@@ -146,6 +247,8 @@
                   v-model="form.apply_date"
                   type="date"
                   class="w-full h-10 px-3 rounded-[10px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px] text-[#111111] num-tabular focus:outline-none focus:bg-white focus:border-[#4F46E5]"
+                  :class="autoFilledClass('apply_date')"
+                  :title="autoFilledTitle('apply_date')"
                 />
               </div>
 
@@ -155,6 +258,8 @@
                   v-model="form.grant_date"
                   type="date"
                   class="w-full h-10 px-3 rounded-[10px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px] text-[#111111] num-tabular focus:outline-none focus:bg-white focus:border-[#4F46E5]"
+                  :class="autoFilledClass('grant_date')"
+                  :title="autoFilledTitle('grant_date')"
                 />
               </div>
 
@@ -164,6 +269,8 @@
                   v-model="form.expire_date"
                   type="date"
                   class="w-full h-10 px-3 rounded-[10px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px] text-[#111111] num-tabular focus:outline-none focus:bg-white focus:border-[#4F46E5]"
+                  :class="autoFilledClass('expire_date')"
+                  :title="autoFilledTitle('expire_date')"
                 />
               </div>
             </div>
@@ -177,6 +284,8 @@
                   <select
                     v-model.number="form.tm_class"
                     class="w-full h-10 px-3 rounded-[10px] bg-white border border-[#E5E7EB] text-[13px] text-[#111111] focus:outline-none focus:border-[#4F46E5]"
+                    :class="autoFilledClass('tm_class')"
+                    :title="autoFilledTitle('tm_class')"
                   >
                     <option value="">请选择分类</option>
                     <option v-for="c in tmClasses" :key="c.id" :value="c.id">{{ c.name }}</option>
@@ -188,6 +297,8 @@
                     v-model="form.prelim_date"
                     type="date"
                     class="w-full h-10 px-3 rounded-[10px] bg-white border border-[#E5E7EB] text-[13px] text-[#111111] num-tabular focus:outline-none focus:border-[#4F46E5]"
+                    :class="autoFilledClass('prelim_date')"
+                    :title="autoFilledTitle('prelim_date')"
                   />
                 </div>
                 <div class="sm:col-span-2">
@@ -201,6 +312,8 @@
                     rows="2"
                     placeholder="填写核准注册的商品或服务小项（支持 1. / 2. 自动续编）"
                     class="w-full p-3 rounded-[10px] bg-white border border-[#E5E7EB] text-[13px] text-[#111111] focus:outline-none focus:border-[#4F46E5]"
+                    :class="autoFilledClass('goods')"
+                    :title="autoFilledTitle('goods')"
                     @blur="formatAssetField('goods')"
                     @keydown.enter="onAssetNumberedEnter('goods', $event)"
                   ></textarea>
@@ -216,6 +329,8 @@
                   <select
                     v-model="form.patent_type"
                     class="w-full h-10 px-3 rounded-[10px] bg-white border border-[#E5E7EB] text-[13px] text-[#111111] focus:outline-none focus:border-[#4F46E5]"
+                    :class="autoFilledClass('patent_type')"
+                    :title="autoFilledTitle('patent_type')"
                   >
                     <option value="">请选择</option>
                     <option value="发明专利">发明专利</option>
@@ -291,6 +406,8 @@
                 rows="2"
                 placeholder="补充其他跟进信息或限制条件（支持 1. / 2. 自动续编）"
                 class="w-full p-3 rounded-[10px] bg-[#F9FAFB] border border-[#E5E7EB] text-[13px] text-[#111111] focus:outline-none focus:bg-white focus:border-[#4F46E5]"
+                :class="autoFilledClass('remark')"
+                :title="autoFilledTitle('remark')"
                 @blur="formatAssetField('remark')"
                 @keydown.enter="onAssetNumberedEnter('remark', $event)"
               ></textarea>
@@ -332,13 +449,20 @@
       </Transition>
     </div>
   </Transition>
+  <ArchiveFolderPickerModal
+    :open="pickerOpen"
+    @close="pickerOpen = false"
+    @extracted="applyExtracted"
+  />
+  </div>
 </template>
 
 <script setup>
 import { computed, nextTick, reactive, ref, watch } from 'vue';
-import { AlertTriangle, Loader2, X } from 'lucide-vue-next';
+import { AlertTriangle, CheckCircle2, FolderSearch, Loader2, RotateCcw, X } from 'lucide-vue-next';
 import { apiFetch, authState, notify } from '../api/client';
 import { auditAssetRecord, normalizeNumberedText } from '../utils/assetValidation';
+import ArchiveFolderPickerModal from './ArchiveFolderPickerModal.vue';
 
 const props = defineProps({
   open: Boolean,
@@ -351,6 +475,24 @@ const errorMsg = ref('');
 const dupWarning = ref([]);
 const goodsInputEl = ref(null);
 const remarkInputEl = ref(null);
+const pickerOpen = ref(false);
+const directArchivePath = ref('');
+const extractingDirect = ref(false);
+const extractMeta = ref(null);
+const extractReviewed = ref(false);
+const preExtractSnapshot = ref(null);
+const autoFilledFields = reactive({});
+
+function autoFilledClass(field) {
+  if (autoFilledFields[field] && !extractReviewed.value) {
+    return '!bg-indigo-50/40 !border-[#4F46E5] ring-1 ring-indigo-200';
+  }
+  return '';
+}
+
+function autoFilledTitle(field) {
+  return autoFilledFields[field] ? `自动识别来源：${autoFilledFields[field]}` : undefined;
+}
 
 function formatAssetField(key) {
   if (form[key]) form[key] = normalizeNumberedText(form[key]);
@@ -420,6 +562,12 @@ watch(
     if (!props.open) return;
     errorMsg.value = '';
     dupWarning.value = [];
+    pickerOpen.value = false;
+    directArchivePath.value = '';
+    extractMeta.value = null;
+    extractReviewed.value = false;
+    preExtractSnapshot.value = null;
+    for (const k of Object.keys(autoFilledFields)) delete autoFilledFields[k];
     const a = props.asset;
     form.type = a?.type || 'trademark';
     form.name = a?.name || '';
@@ -468,6 +616,76 @@ watch(
     }, 300);
   }
 );
+
+function applyExtracted(res) {
+  if (!res || typeof res !== 'object') return;
+  errorMsg.value = '';
+  preExtractSnapshot.value = { ...form };
+  for (const k of Object.keys(autoFilledFields)) delete autoFilledFields[k];
+  extractReviewed.value = false;
+
+  const f = res.fields || {};
+  const sources = res.sources || {};
+  const strKeys = ['type', 'name', 'reg_no', 'owner', 'applicant', 'region', 'status', 'acquire', 'agency', 'apply_date', 'grant_date', 'expire_date', 'prelim_date', 'goods', 'patent_type', 'annual_fee_md', 'short_name', 'version_no', 'url', 'icp_no', 'remark'];
+  let filledCnt = 0;
+  for (const k of strKeys) {
+    if (f[k] !== undefined && f[k] !== null && String(f[k]).trim() !== '') {
+      form[k] = String(f[k]).trim();
+      autoFilledFields[k] = sources[k] || '公盘文档识别';
+      filledCnt += 1;
+    }
+  }
+  if (f.tm_class !== undefined && f.tm_class !== null && f.tm_class !== '') {
+    form.tm_class = Number(f.tm_class);
+    autoFilledFields.tm_class = sources.tm_class || '公盘文档识别';
+    filledCnt += 1;
+  }
+  if (res.folder_path) directArchivePath.value = res.folder_path;
+  extractMeta.value = {
+    folderPath: res.folder_path || res.rel || '',
+    scannedCount: (res.scanned_files || []).length,
+    matchedCount: filledCnt,
+    elapsedMs: res.elapsed_ms || 0,
+    ocrNeededFiles: res.ocr_needed_files || [],
+  };
+  notify(`已自动预填 ${filledCnt} 项字段，请核对高亮内容`, 'success');
+}
+
+async function extractDirectPath() {
+  if (!directArchivePath.value) {
+    pickerOpen.value = true;
+    return;
+  }
+  extractingDirect.value = true;
+  errorMsg.value = '';
+  try {
+    const res = await apiFetch('/api/archive/extract', {
+      method: 'POST',
+      body: { raw_path: directArchivePath.value },
+    });
+    applyExtracted(res);
+  } catch (err) {
+    errorMsg.value = err.message || '读取公盘路径失败';
+  } finally {
+    extractingDirect.value = false;
+  }
+}
+
+function undoExtract() {
+  if (preExtractSnapshot.value) {
+    Object.assign(form, preExtractSnapshot.value);
+  }
+  for (const k of Object.keys(autoFilledFields)) delete autoFilledFields[k];
+  preExtractSnapshot.value = null;
+  extractMeta.value = null;
+  extractReviewed.value = false;
+  notify('已撤销自动预填内容', 'info');
+}
+
+function markAllReviewed() {
+  extractReviewed.value = true;
+  notify('已确认全部预填字段核对无误', 'success');
+}
 
 async function handleSave() {
   if (!form.name.trim()) return;

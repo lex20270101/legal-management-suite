@@ -34,6 +34,7 @@ from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
 import database as dbm
+import archive_extractor as _archive_ext
 from database import (
     ALL_EXT,
     APP_NAME,
@@ -3942,6 +3943,33 @@ def api_backup_impact(request: Request, name: str = Query('')) -> Dict[str, Any]
             (ts, *_IMPACT_SKIP_ACTIONS))]
     return {'name': clean, 'ts': ts, 'snapshot_count': snap_count, 'current_count': cur_count,
             'unit_label': _MAIN_UNIT, 'ops_count': n, 'ops': ops}
+
+
+# ================================================================ 6a. 公盘知产档案浏览与智能提取 API
+@app.get('/api/archive/browse')
+def api_archive_browse(
+    request: Request,
+    rel: str = Query(''),
+    q: str = Query(''),
+    raw_path: str = Query(''),
+) -> Dict[str, Any]:
+    require_user(request, roles=('admin', 'editor'))
+    try:
+        return _archive_ext.browse_archive(rel=rel, q=q, raw_path=raw_path)
+    except ValueError as exc:
+        raise APIError(400, str(exc))
+
+
+@app.post('/api/archive/extract')
+async def api_archive_extract(request: Request) -> Dict[str, Any]:
+    require_user(request, roles=('admin', 'editor'))
+    body = await read_body(request)
+    rel = str(body.get('rel') or '').strip()
+    raw_path = str(body.get('raw_path') or '').strip()
+    try:
+        return _archive_ext.extract_asset_from_folder(rel=rel, raw_path=raw_path)
+    except ValueError as exc:
+        raise APIError(400, str(exc))
 
 
 # ================================================================ 7. 通用子资源 CRUD API
